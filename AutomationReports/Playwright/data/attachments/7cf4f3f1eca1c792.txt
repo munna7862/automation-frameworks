@@ -1,0 +1,2 @@
+[2026-11-29 19:31:30] INFO: Inventory report request took: 3008 ms
+[2026-11-29 19:31:30] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1795942887707-6a0462fe

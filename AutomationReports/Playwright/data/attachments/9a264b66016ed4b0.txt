@@ -1,0 +1,3 @@
+[2026-11-29 19:31:27] INFO: Verifying status code is 400 Bad Request
+[2026-11-29 19:31:27] INFO: Verifying error response body contains exact same correlationId
+[2026-11-29 19:31:27] INFO: Cleaned up ephemeral API test session: pw-api-w0-0-1795942887835-168e6151
