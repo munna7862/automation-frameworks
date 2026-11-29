@@ -1,0 +1,17 @@
+[2026-11-29 19:32:10] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1795942930648-1442d429
+[2026-11-29 19:32:10] INFO: Network interception enabled with mode: api-only
+[2026-11-29 19:32:11] INFO: Clicking on Sign Up link
+[2026-11-29 19:32:11] INFO: Entering full name: Full refresh_ui_user_yQzmT
+[2026-11-29 19:32:11] INFO: Entering username: refresh_ui_user_yQzmT
+[2026-11-29 19:32:11] INFO: Entering password: Password123!
+[2026-11-29 19:32:12] INFO: Entering confirming password: Password123!
+[2026-11-29 19:32:12] INFO: Clicking on Create Account button
+[2026-11-29 19:32:12] INFO: Verifying landing on Checkout Page
+[2026-11-29 19:32:12] INFO: Checking if Checkout label is visible
+[2026-11-29 19:32:12] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-11-29 19:32:15] INFO: Clicking on Profile navbar link
+[2026-11-29 19:32:15] INFO: Getting profile avatar preview image src
+[2026-11-29 19:32:20] INFO: Verifying profile page opened successfully post silent token refresh - Condition met (true)
+[2026-11-29 19:32:20] INFO: Verifying user is retained on profile page without logout - Condition met (true)
+[2026-11-29 19:32:20] INFO: Captured 13 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Refresh-Test_006_JwtRefres-ba952-nt-Request-Retry-regression-chrome/network-log.json
+[2026-11-29 19:32:20] INFO: Cleaned up ephemeral test session: pw-w4-3-1795942930648-1442d429
