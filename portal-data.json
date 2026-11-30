@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-11-29T09:07:08.192Z",
+  "generatedAt": "2026-11-30T10:14:05.478Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "06c568d",
     "branch": "main",
     "message": "docs(readme): plain-language readme with current status and badges (#84)",
-    "ciRun": "55"
+    "ciRun": "56"
   },
   "kpis": {
-    "totalTests": 735,
-    "totalPassed": 732,
+    "totalTests": 793,
+    "totalPassed": 790,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 557949,
+    "totalDurationMs": 507719,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,12 +38,12 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 172,
-        "passed": 171,
+        "total": 230,
+        "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 150889,
-        "passRate": "99.4%"
+        "durationMs": 100659,
+        "passRate": "99.6%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
