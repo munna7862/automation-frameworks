@@ -1,0 +1,4 @@
+[2026-11-30 20:39:46] INFO: Verifying Set-Cookie contains access token
+[2026-11-30 20:39:46] INFO: Verifying Set-Cookie contains refresh token
+[2026-11-30 20:39:46] INFO: Verifying Set-Cookie includes HttpOnly security flag
+[2026-11-30 20:39:46] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1796033386067-ef8cd0d0
