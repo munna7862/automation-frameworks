@@ -1,0 +1,3 @@
+[2026-12-02 04:14:43] INFO: Verifying POST /api/auth/refresh returns 200 OK
+[2026-12-02 04:14:43] INFO: Verifying new access token issued in Set-Cookie
+[2026-12-02 04:14:43] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1796147083038-79d48514
