@@ -1,0 +1,5 @@
+[2026-12-03 09:31:59] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w1-0-1796252519619-48ff2a41
+[2026-12-03 09:31:59] INFO: Network interception enabled with mode: api-only
+[2026-12-03 09:32:03] INFO: Verifying visual pixel diff detected under chaos mode - Matched: [true]
+[2026-12-03 09:32:03] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_010_-9331e-Pixel-Diff-regression-chaos-chrome/network-log.json
+[2026-12-03 09:32:03] INFO: Cleaned up ephemeral test session: pw-w1-0-1796252519619-48ff2a41
