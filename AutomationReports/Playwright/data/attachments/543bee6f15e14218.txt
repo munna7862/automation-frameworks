@@ -1,0 +1,11 @@
+[2026-12-04 12:58:17] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1796351297581-4ec8d171
+[2026-12-04 12:58:17] INFO: Network interception enabled with mode: api-only
+[2026-12-04 12:58:18] INFO: Clicking on Sign Up link
+[2026-12-04 12:58:18] INFO: Entering password: 123
+[2026-12-04 12:58:18] INFO: Getting password strength text
+[2026-12-04 12:58:18] INFO: Verifying if password strength is Weak - Matched: [Weak]
+[2026-12-04 12:58:18] INFO: Entering password: ComplexPass123!
+[2026-12-04 12:58:19] INFO: Getting password strength text
+[2026-12-04 12:58:19] INFO: Verifying if password strength is Strong - Matched: [Strong]
+[2026-12-04 12:58:19] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_001_Re-15364-rength-Indicator-regression-chrome/network-log.json
+[2026-12-04 12:58:19] INFO: Cleaned up ephemeral test session: pw-w2-1-1796351297581-4ec8d171
