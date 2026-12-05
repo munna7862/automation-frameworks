@@ -1,0 +1,2 @@
+[2026-12-05 19:58:01] INFO:  Security status for SQL injection pattern in username Success !! Actual and Expected Values are:: true
+[2026-12-05 19:58:01] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1796462881327-5a4ae1fd
