@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-05T09:31:19.668Z",
+  "generatedAt": "2026-12-05T09:33:28.216Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -16,13 +16,13 @@
     "ciRun": "60"
   },
   "kpis": {
-    "totalTests": 558,
-    "totalPassed": 555,
+    "totalTests": 620,
+    "totalPassed": 617,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 1079068,
+    "totalDurationMs": 1133034,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,12 +89,12 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 115,
-        "passed": 114,
+        "total": 177,
+        "passed": 176,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 56400,
-        "passRate": "99.1%"
+        "durationMs": 110366,
+        "passRate": "99.4%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
