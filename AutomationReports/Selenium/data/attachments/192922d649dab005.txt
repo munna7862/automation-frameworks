@@ -1,0 +1,3 @@
+[2026-12-05 19:58:01] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+[2026-12-05 19:58:01] INFO:  Status code for missing username Success !! Actual and Expected Values are:: true
+[2026-12-05 19:58:01] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1796462881660-38b38a19
