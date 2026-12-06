@@ -1,0 +1,4 @@
+[2026-12-06 19:39:18] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1796548158002-4e7b0fe3
+[2026-12-06 19:39:18] INFO: Network interception enabled with mode: api-only
+[2026-12-06 19:39:18] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Security-Test_001_StoredXs-867c0--browser-security-owasp-a03-chrome/network-log.json
+[2026-12-06 19:39:18] INFO: Cleaned up ephemeral test session: pw-w4-3-1796548158002-4e7b0fe3

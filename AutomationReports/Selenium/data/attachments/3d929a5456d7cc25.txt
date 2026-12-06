@@ -1,0 +1,15 @@
+[2026-12-06 19:39:14] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1796548154586-1d49887d
+[2026-12-06 19:39:14] INFO: Network interception enabled with mode: api-only
+[2026-12-06 19:39:15] INFO: Clicking on Sign Up link
+[2026-12-06 19:39:15] INFO: Entering full name: Full refresh_ui_user_VevOd
+[2026-12-06 19:39:16] INFO: Entering username: refresh_ui_user_VevOd
+[2026-12-06 19:39:16] INFO: Entering password: Password123!
+[2026-12-06 19:39:16] INFO: Entering confirming password: Password123!
+[2026-12-06 19:39:16] INFO: Clicking on Create Account button
+[2026-12-06 19:39:16] INFO: Verifying landing on Checkout Page
+[2026-12-06 19:39:16] INFO: Checking if Checkout label is visible
+[2026-12-06 19:39:16] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-06 19:39:17] INFO: Clicking on Profile navbar link
+[2026-12-06 19:39:17] INFO: Verifying unauthenticated access redirects user to /login page - Condition met (true)
+[2026-12-06 19:39:17] INFO: Captured 10 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Refresh-Test_006_JwtRefres-85e86-edirection-smoke-regression-chrome/network-log.json
+[2026-12-06 19:39:17] INFO: Cleaned up ephemeral test session: pw-w4-3-1796548154586-1d49887d
