@@ -1,0 +1,1 @@
+[2026-12-06 19:38:28] INFO: Verifying 401 Unauthorized for unauthenticated upload request

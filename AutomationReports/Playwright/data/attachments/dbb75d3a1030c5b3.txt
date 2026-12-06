@@ -1,0 +1,14 @@
+[2026-12-06 19:39:20] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1796548160884-f78ad49f
+[2026-12-06 19:39:20] INFO: Network interception enabled with mode: api-only
+[2026-12-06 19:39:21] INFO: Clicking on Sign Up link
+[2026-12-06 19:39:22] INFO: Entering full name: autoTestUsertctRM
+[2026-12-06 19:39:22] INFO: Entering username: autoTestUser98ekK
+[2026-12-06 19:39:22] INFO: Entering password: AutoTest@123
+[2026-12-06 19:39:22] INFO: Entering confirming password: AutoTest@123
+[2026-12-06 19:39:22] INFO: Clicking on Create Account button
+[2026-12-06 19:39:23] INFO: Verifying landing on Checkout Page
+[2026-12-06 19:39:23] INFO: Checking if Checkout label is visible
+[2026-12-06 19:39:23] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-06 19:39:23] INFO: Verifying if user registered successfully - Matched: [true]
+[2026-12-06 19:39:23] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_001_Re-35c76-r-New-User-smoke-regression-chrome/network-log.json
+[2026-12-06 19:39:23] INFO: Cleaned up ephemeral test session: pw-w4-3-1796548160884-f78ad49f

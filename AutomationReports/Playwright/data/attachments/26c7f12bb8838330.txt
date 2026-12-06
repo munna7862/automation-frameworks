@@ -1,0 +1,3 @@
+[2026-12-06 19:38:27] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+[2026-12-06 19:38:27] INFO:  Unsupported login content type status Success !! Actual and Expected Values are:: true
+[2026-12-06 19:38:27] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1796548107770-0a1a06aa
