@@ -1,0 +1,25 @@
+[2026-12-06 19:39:23] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w1-0-1796548163080-fbf492d8
+[2026-12-06 19:39:23] INFO: Network interception enabled with mode: api-only
+[2026-12-06 19:39:23] INFO: Clicking on Sign Up link
+[2026-12-06 19:39:24] INFO: Entering full name: autoTestUser7ndD9
+[2026-12-06 19:39:24] INFO: Entering username: autoTestUser7h4Kb
+[2026-12-06 19:39:24] INFO: Entering password: AutoTest@123
+[2026-12-06 19:39:24] INFO: Entering confirming password: AutoTest@123
+[2026-12-06 19:39:24] INFO: Clicking on Create Account button
+[2026-12-06 19:39:25] INFO: Verifying landing on Checkout Page
+[2026-12-06 19:39:25] INFO: Checking if Checkout label is visible
+[2026-12-06 19:39:25] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-06 19:39:25] INFO: Clicking on Logout button
+[2026-12-06 19:39:26] INFO: Clicking on Login link
+[2026-12-06 19:39:26] INFO: Entering username: autoTestUser7h4Kb
+[2026-12-06 19:39:26] INFO: Entering password: AutoTest@123
+[2026-12-06 19:39:26] INFO: Clicking on Sign In button
+[2026-12-06 19:39:27] INFO: Verifying landing on Checkout Page
+[2026-12-06 19:39:27] INFO: Checking if Checkout label is visible
+[2026-12-06 19:39:27] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-06 19:39:27] INFO: Verifying if user logged in successfully - Matched: [true]
+[2026-12-06 19:39:27] INFO: Clicking on Logout button
+[2026-12-06 19:39:27] INFO: Checking if Login link is visible on Catalog page - Element is visible
+[2026-12-06 19:39:27] INFO: Verifying if user logged out successfully - Matched: [true]
+[2026-12-06 19:39:27] INFO: Captured 15 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_001_Re-e41e4-and-Logout-smoke-regression-chrome/network-log.json
+[2026-12-06 19:39:27] INFO: Cleaned up ephemeral test session: pw-w1-0-1796548163080-fbf492d8
