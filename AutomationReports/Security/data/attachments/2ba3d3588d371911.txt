@@ -1,0 +1,3 @@
+[2026-12-08 22:33:37] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+[2026-12-08 22:33:37] INFO:  Unsupported login method status Success !! Actual and Expected Values are:: true
+[2026-12-08 22:33:37] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1796731417809-92c35c87

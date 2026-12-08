@@ -1,0 +1,3 @@
+[2026-12-08 22:33:37] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+[2026-12-08 22:33:37] INFO:  Status code for unregistered user Success !! Actual and Expected Values are:: true
+[2026-12-08 22:33:37] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1796731417600-49983299
