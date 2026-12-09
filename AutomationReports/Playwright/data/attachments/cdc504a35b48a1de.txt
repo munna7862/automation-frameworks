@@ -1,0 +1,6 @@
+[2026-12-09 23:40:07] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1796821807234-c25ebacb
+[2026-12-09 23:40:07] INFO: Network interception enabled with mode: api-only
+[2026-12-09 23:40:07] INFO: Clicking on WebSocket Notification Bell button
+[2026-12-09 23:40:08] INFO: Verifying live updates notification dropdown is visible upon clicking bell icon - Matched: [true]
+[2026-12-09 23:40:08] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/WebSockets-Test_008_WebSoc-5393b--Reception-smoke-regression-chrome/network-log.json
+[2026-12-09 23:40:08] INFO: Cleaned up ephemeral test session: pw-w4-3-1796821807234-c25ebacb
