@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-12T15:54:00.885Z",
+  "generatedAt": "2026-12-12T15:54:36.111Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -16,13 +16,13 @@
     "ciRun": "68"
   },
   "kpis": {
-    "totalTests": 740,
-    "totalPassed": 737,
+    "totalTests": 732,
+    "totalPassed": 729,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 551823,
+    "totalDurationMs": 420871,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 177,
-        "passed": 176,
+        "total": 173,
+        "passed": 172,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 110812,
+        "durationMs": 45336,
         "passRate": "99.4%"
       },
       "highlights": [
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 177,
-        "passed": 176,
+        "total": 173,
+        "passed": 172,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 110812,
+        "durationMs": 45336,
         "passRate": "99.4%"
       },
       "highlights": [
