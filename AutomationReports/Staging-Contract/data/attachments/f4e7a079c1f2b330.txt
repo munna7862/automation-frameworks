@@ -1,0 +1,2 @@
+[2026-12-12 21:02:42] INFO:  Status code for missing username Success !! Actual and Expected Values are:: true
+[2026-12-12 21:02:42] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797071562546-7f35b707
