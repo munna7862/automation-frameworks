@@ -1,0 +1,2 @@
+[2026-12-12 21:01:42] INFO:  Security status for script tag in fullName Success !! Actual and Expected Values are:: true
+[2026-12-12 21:01:42] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797071502317-f3ed3147

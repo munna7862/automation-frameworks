@@ -1,0 +1,16 @@
+[2026-12-12 21:03:13] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797071593390-4b3819a8
+[2026-12-12 21:03:13] INFO: Network interception enabled with mode: api-only
+[2026-12-12 21:03:14] INFO: Navigating to catalog page: http://localhost:5173
+[2026-12-12 21:03:15] INFO: Clicking on Login link
+[2026-12-12 21:03:15] INFO: Entering username: deondre_w2_mxka101w_8dab81_1
+[2026-12-12 21:03:15] INFO: Entering password: Password123!
+[2026-12-12 21:03:15] INFO: Clicking on Sign In button
+[2026-12-12 21:03:16] INFO: Verifying landing on Checkout Page
+[2026-12-12 21:03:16] INFO: Checking if Checkout label is visible
+[2026-12-12 21:03:16] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-12 21:03:16] INFO: Clicking on Profile navbar link
+[2026-12-12 21:03:17] INFO: Getting profile info section text
+[2026-12-12 21:03:17] INFO: Getting profile avatar preview image src
+[2026-12-12 21:03:22] INFO: Verifying profile page renders registered full name, username, and avatar preview - Condition met (true)
+[2026-12-12 21:03:22] INFO: Captured 12 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Profile-Test_006_ProfileSu-b3f10--correctly-smoke-regression-chrome/network-log.json
+[2026-12-12 21:03:22] INFO: Cleaned up ephemeral test session: pw-w2-1-1797071593390-4b3819a8

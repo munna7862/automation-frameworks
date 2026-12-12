@@ -1,0 +1,2 @@
+[2026-12-12 21:02:22] INFO:  Status code should be 200 when Content-Type header is missing Success !! Actual and Expected Values are:: 200
+[2026-12-12 21:02:22] INFO: Cleaned up ephemeral API test session: pw-api-w1-1-1797071542518-de31df32

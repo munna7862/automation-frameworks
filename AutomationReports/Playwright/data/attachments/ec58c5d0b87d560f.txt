@@ -1,0 +1,4 @@
+[2026-12-12 21:02:22] INFO:  Status code should be 200 when no query parameters are provided Success !! Actual and Expected Values are:: 200
+[2026-12-12 21:02:22] INFO:  should provide all books count 15 Success !! Actual and Expected Values are:: 15
+[2026-12-12 21:02:22] INFO:  Response should be an array Success !! Actual and Expected Values are:: true
+[2026-12-12 21:02:22] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797071542521-5a59f4bf

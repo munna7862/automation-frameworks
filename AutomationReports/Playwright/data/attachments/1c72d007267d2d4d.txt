@@ -1,0 +1,2 @@
+[2026-12-12 21:01:45] INFO: Verifying 403 Forbidden returned for expired token
+[2026-12-12 21:01:45] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797071503158-9a7f05f5

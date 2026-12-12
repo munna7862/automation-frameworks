@@ -1,0 +1,10 @@
+[2026-12-12 21:03:31] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797071611870-27a2dce4
+[2026-12-12 21:03:31] INFO: Network interception enabled with mode: api-only
+[2026-12-12 21:03:32] INFO: Clicking on Login link
+[2026-12-12 21:03:33] INFO: Entering username: admin
+[2026-12-12 21:03:33] INFO: Entering password: wrongPassword123@
+[2026-12-12 21:03:33] INFO: Clicking on Sign In button
+[2026-12-12 21:03:34] INFO: Getting error banner text
+[2026-12-12 21:03:34] INFO: Verifying if error message is correct - Matched: [Unauthorized: Invalid credentials]
+[2026-12-12 21:03:34] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_002_Lo-aafd7-alidation-Errors-regression-chrome/network-log.json
+[2026-12-12 21:03:34] INFO: Cleaned up ephemeral test session: pw-w4-3-1797071611870-27a2dce4

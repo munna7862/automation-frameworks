@@ -1,0 +1,6 @@
+[2026-12-12 21:02:23] INFO: Verifying user registration status is 201
+[2026-12-12 21:02:23] INFO: Verifying user login status is 200
+[2026-12-12 21:02:23] INFO: Verifying add to cart status is 200
+[2026-12-12 21:02:23] INFO: Verifying process checkout status is 200
+[2026-12-12 21:02:23] INFO: Verifying correlation ID preserved in checkout response
+[2026-12-12 21:02:23] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797071543600-54cbce28
