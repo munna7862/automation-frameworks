@@ -17,7 +17,7 @@ Prior to Sprint 5.1, each framework generated its own reporting artifacts in inc
 2. **Generates Standardized Metadata**: Populates `environment.properties` with uniform browser, driver, OS, and staging environment details.
 3. **Preserves Historical Trends**: Seamlessly injects historical trend files (`history/`) from previous CI deployments to maintain unbroken pass-rate and duration charts.
 4. **Partitions Namespaces on GitHub Pages**: Deploys all reports under dedicated paths (`AutomationReports/<Framework>/`) using `peaceiris/actions-gh-pages@v3` with `keep_files: true`, preventing cross-framework data loss.
-5. **Prevents Deployment Race Conditions**: Employs GitHub Actions concurrency groups (`pages-deploy-allure`) to ensure sequential, collision-free updates to `gh-pages`.
+5. **Prevents Deployment Race Conditions**: Serializes deploys per report namespace (`pages-deploy-allure-<namespace>` in `_reusable-e2e.yml`, `pages-deploy-allure` for Mobile and JMeter) and retries each `gh-pages` push up to twice on a fresh clone.
 
 ---
 
@@ -177,9 +177,9 @@ with:
 
 | Workflow File | Target Framework | Destination Namespace | History Preserved | Concurrency Group |
 | :--- | :--- | :--- | :---: | :--- |
-| [`.github/workflows/playwright-ci.yml`](../../.github/workflows/playwright-ci.yml) | Playwright (Chrome UI + API) | `AutomationReports/Playwright` | Yes | `pages-deploy-allure` |
-| [`.github/workflows/selenium-ci.yml`](../../.github/workflows/selenium-ci.yml) | Selenium WebDriver | `AutomationReports/Selenium` | Yes | `pages-deploy-allure` |
-| [`.github/workflows/wdio-ci.yml`](../../.github/workflows/wdio-ci.yml) | WebdriverIO E2E | `AutomationReports/WDIO` | Yes | `pages-deploy-allure` |
+| [`.github/workflows/playwright-ci.yml`](../../.github/workflows/playwright-ci.yml) | Playwright (Chrome UI + API) | `AutomationReports/Playwright` | Yes | `pages-deploy-allure-<namespace>` + push retry |
+| [`.github/workflows/selenium-ci.yml`](../../.github/workflows/selenium-ci.yml) | Selenium WebDriver | `AutomationReports/Selenium` | Yes | `pages-deploy-allure-<namespace>` + push retry |
+| [`.github/workflows/wdio-ci.yml`](../../.github/workflows/wdio-ci.yml) | WebdriverIO E2E | `AutomationReports/WDIO` | Yes | `pages-deploy-allure-<namespace>` + push retry |
 | [`.github/workflows/mobile-ci.yml`](../../.github/workflows/mobile-ci.yml) | Appium 3.x Mobile | `AutomationReports/Mobile` | Yes | `pages-deploy-allure` |
 | [`.github/workflows/jmeter-performance.yaml`](../../.github/workflows/jmeter-performance.yaml) | Apache JMeter 5.6+ | `AutomationReports/JMeter` | N/A (Static HTML) | `pages-deploy-allure` |
 
@@ -196,6 +196,7 @@ Two distinct concurrency groups protect repository infrastructure from race cond
    ```
    - `group: pages-deploy-allure`: Ensures all report deployment jobs share a single mutex queue.
    - `cancel-in-progress: false`: Ensures pending deployments wait their turn rather than canceling previous builds, guaranteeing that every completed run publishes its results.
+   - **Reusable E2E pipeline exception**: GitHub keeps only one running and one pending job per concurrency group and cancels any older pending job. The nightly suite fans out 5 deploys at once, so one shared group cancelled 2–3 of them every night and the whole run ended `cancelled`. `_reusable-e2e.yml` therefore uses one group per namespace (`pages-deploy-allure-${{ inputs.allure-namespace }}`) and retries each `peaceiris/actions-gh-pages` push up to twice, after a short random wait, to absorb `non-fast-forward` races between namespaces.
 
 2. **Staging Environment Mutex (`buggybooks-staging-state`)**:
    Established in Sprint 6.1. All CI test jobs that interact with or mutate shared staging state (via `/api/test/config`, `/api/test/reset`, user registration, or inventory manipulation) declare:
