@@ -1,0 +1,5 @@
+[2026-12-12 21:03:27] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w3-2-1797071607641-3720e199
+[2026-12-12 21:03:27] INFO: Network interception enabled with mode: api-only
+[2026-12-12 21:03:28] INFO: Verifying WebSocket status dot has status-connected class - Matched: [true]
+[2026-12-12 21:03:28] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/WebSockets-Test_008_WebSoc-d0077--Indicator-smoke-regression-chrome/network-log.json
+[2026-12-12 21:03:28] INFO: Cleaned up ephemeral test session: pw-w3-2-1797071607641-3720e199
