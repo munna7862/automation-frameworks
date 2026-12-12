@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-12T10:28:24.385Z",
+  "generatedAt": "2026-12-12T10:35:41.550Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "868bb0f",
-    "branch": "fix/nightly-wdio-runner",
-    "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other",
+    "commit": "e91a2a9",
+    "branch": "main",
+    "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other (#94)",
     "ciRun": "18"
   },
   "kpis": {
-    "totalTests": 586,
-    "totalPassed": 583,
+    "totalTests": 453,
+    "totalPassed": 451,
     "totalFailed": 0,
-    "totalSkipped": 3,
+    "totalSkipped": 2,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 334088,
+    "totalDurationMs": 321253,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -113,12 +113,12 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 138,
-        "passed": 137,
+        "total": 5,
+        "passed": 5,
         "failed": 0,
-        "skipped": 1,
-        "durationMs": 22522,
-        "passRate": "99.3%"
+        "skipped": 0,
+        "durationMs": 9687,
+        "passRate": "100.0%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
