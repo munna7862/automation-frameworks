@@ -5,6 +5,13 @@ All notable changes to the AutomationFrameworks monorepo will be documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.1.0...automation-frameworks-monorepo-v1.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other ([#94](https://github.com/munna7862/automation-frameworks/issues/94)) ([e91a2a9](https://github.com/munna7862/automation-frameworks/commit/e91a2a902c57b31f4f0c0546d879ef4e353cd289))
+
 ## [1.1.0](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.0.0...automation-frameworks-monorepo-v1.1.0) (2026-10-31)
 
 
