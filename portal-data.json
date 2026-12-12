@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-12T10:37:33.983Z",
+  "generatedAt": "2026-12-12T10:39:52.923Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "e91a2a9",
     "branch": "main",
     "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other (#94)",
-    "ciRun": "19"
+    "ciRun": "50"
   },
   "kpis": {
-    "totalTests": 281,
-    "totalPassed": 280,
+    "totalTests": 515,
+    "totalPassed": 513,
     "totalFailed": 0,
-    "totalSkipped": 1,
+    "totalSkipped": 2,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 232035,
+    "totalDurationMs": 425810,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,12 +38,12 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 115,
-        "passed": 114,
+        "total": 177,
+        "passed": 176,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 19983,
-        "passRate": "99.1%"
+        "durationMs": 110812,
+        "passRate": "99.4%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
@@ -89,12 +89,12 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 5,
-        "passed": 5,
+        "total": 177,
+        "passed": 176,
         "failed": 0,
-        "skipped": 0,
-        "durationMs": 7365,
-        "passRate": "100.0%"
+        "skipped": 1,
+        "durationMs": 110812,
+        "passRate": "99.4%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
@@ -117,7 +117,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 9687,
+        "durationMs": 9186,
         "passRate": "100.0%"
       },
       "highlights": [
