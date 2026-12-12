@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-12T10:38:16.907Z",
+  "generatedAt": "2026-12-12T10:37:33.983Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "e91a2a9",
     "branch": "main",
     "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other (#94)",
-    "ciRun": "67"
+    "ciRun": "19"
   },
   "kpis": {
     "totalTests": 281,
