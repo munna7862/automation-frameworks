@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-11T16:55:21.437Z",
+  "generatedAt": "2026-12-12T10:28:24.385Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "06c568d",
-    "branch": "main",
-    "message": "docs(readme): plain-language readme with current status and badges (#84)",
-    "ciRun": "66"
+    "commit": "868bb0f",
+    "branch": "fix/nightly-wdio-runner",
+    "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other",
+    "ciRun": "18"
   },
   "kpis": {
-    "totalTests": 609,
-    "totalPassed": 606,
+    "totalTests": 586,
+    "totalPassed": 583,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 336627,
+    "totalDurationMs": 334088,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,12 +38,12 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 138,
-        "passed": 137,
+        "total": 115,
+        "passed": 114,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 22522,
-        "passRate": "99.3%"
+        "durationMs": 19983,
+        "passRate": "99.1%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
