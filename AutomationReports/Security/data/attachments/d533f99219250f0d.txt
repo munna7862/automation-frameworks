@@ -1,0 +1,16 @@
+[2026-12-12 21:03:19] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w1-0-1797071599945-bdc94061
+[2026-12-12 21:03:19] INFO: Network interception enabled with mode: api-only
+[2026-12-12 21:03:20] INFO: Clicking on Login link
+[2026-12-12 21:03:20] INFO: Entering username: admin
+[2026-12-12 21:03:20] INFO: Entering password: password123
+[2026-12-12 21:03:20] INFO: Clicking on Sign In button
+[2026-12-12 21:03:21] INFO: Verifying landing on Checkout Page
+[2026-12-12 21:03:21] INFO: Checking if Checkout label is visible
+[2026-12-12 21:03:21] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-12 21:03:21] INFO: Verifying if user logged in successfully - Matched: [true]
+[2026-12-12 21:03:21] INFO: ✅ Authentication state saved to: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/.auth/user.json
+[2026-12-12 21:03:22] INFO: Clicking on Logout button
+[2026-12-12 21:03:22] INFO: Checking if Login link is visible on Catalog page - Element is visible
+[2026-12-12 21:03:22] INFO: Verifying if user logged out successfully - Matched: [true]
+[2026-12-12 21:03:22] INFO: Captured 10 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_002_Lo-5491b-sting-User-smoke-regression-chrome/network-log.json
+[2026-12-12 21:03:22] INFO: Cleaned up ephemeral test session: pw-w1-0-1797071599945-bdc94061
