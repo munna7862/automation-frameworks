@@ -566,7 +566,7 @@ jobs:
       # One group per namespace. A single shared group cancelled deploys: GitHub keeps only one
       # running + one pending job per group, so the nightly's 5 suites cancelled each other's
       # deploys and every nightly ended "cancelled". Cross-namespace pushes to gh-pages can now
-      # race, so each push below retries on a fresh clone.
+      # race, so scripts/publish-gh-pages.sh re-clones the newest tip and retries until it lands.
       group: pages-deploy-allure-${{ inputs.allure-namespace }}
       cancel-in-progress: false
     permissions:
@@ -630,47 +630,11 @@ jobs:
           allure generate consolidated-allure-results --clean -o final-allure-report
 
       - name: Deploy Allure Report to GitHub Pages
-        id: deploy-allure-1
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: final-allure-report
-          destination_dir: AutomationReports/${{ inputs.allure-namespace }}
-          keep_files: true
-
-      - name: Wait before retrying Allure report push
-        if: steps.deploy-allure-1.outcome == 'failure'
         shell: bash
-        run: sleep $((RANDOM % 20 + 10))
-
-      - name: Deploy Allure Report to GitHub Pages (retry 1)
-        id: deploy-allure-2
-        if: steps.deploy-allure-1.outcome == 'failure'
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: final-allure-report
-          destination_dir: AutomationReports/${{ inputs.allure-namespace }}
-          keep_files: true
-
-      - name: Wait before final Allure report push
-        if: steps.deploy-allure-2.outcome == 'failure'
-        shell: bash
-        run: sleep $((RANDOM % 30 + 20))
-
-      - name: Deploy Allure Report to GitHub Pages (retry 2)
-        if: steps.deploy-allure-2.outcome == 'failure'
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: final-allure-report
-          destination_dir: AutomationReports/${{ inputs.allure-namespace }}
-          keep_files: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALLURE_NS: ${{ inputs.allure-namespace }}
+        run: scripts/publish-gh-pages.sh final-allure-report "AutomationReports/${ALLURE_NS}"
 
       - name: Generate Portal Metadata
         shell: bash
@@ -678,44 +642,10 @@ jobs:
           node scripts/generate-portal-metadata.js --gh-pages-dir=gh-pages-branch --output=docs/portal/portal-data.json
 
       - name: Deploy Executive Portal to GitHub Pages Root
-        id: deploy-portal-1
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: docs/portal
-          keep_files: true
-
-      - name: Wait before retrying portal push
-        if: steps.deploy-portal-1.outcome == 'failure'
         shell: bash
-        run: sleep $((RANDOM % 20 + 10))
-
-      - name: Deploy Executive Portal to GitHub Pages Root (retry 1)
-        id: deploy-portal-2
-        if: steps.deploy-portal-1.outcome == 'failure'
-        continue-on-error: true
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: docs/portal
-          keep_files: true
-
-      - name: Wait before final portal push
-        if: steps.deploy-portal-2.outcome == 'failure'
-        shell: bash
-        run: sleep $((RANDOM % 30 + 20))
-
-      - name: Deploy Executive Portal to GitHub Pages Root (retry 2)
-        if: steps.deploy-portal-2.outcome == 'failure'
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: docs/portal
-          keep_files: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-gh-pages.sh docs/portal
 
       - name: Append Quality Gate Step Summary
         shell: bash
