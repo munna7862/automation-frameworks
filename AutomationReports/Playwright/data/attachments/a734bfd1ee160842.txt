@@ -1,0 +1,3 @@
+[2026-12-15 02:30:43] INFO:  Initial registration response status Success !! Actual and Expected Values are:: 201
+[2026-12-15 02:30:43] INFO:  Duplicate registration status Success !! Actual and Expected Values are:: true
+[2026-12-15 02:30:43] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797264043500-d6f2d66a
