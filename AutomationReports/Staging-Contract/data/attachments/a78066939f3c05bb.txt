@@ -1,0 +1,2 @@
+[2026-12-15 02:30:44] INFO: Inventory report request took: 3004 ms
+[2026-12-15 02:30:44] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797264041825-9a0485b7
