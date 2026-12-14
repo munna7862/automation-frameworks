@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-13T14:51:03.538Z",
+  "generatedAt": "2026-12-14T16:04:25.505Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "e91a2a9",
     "branch": "main",
     "message": "fix(ci): run WDIO on ubuntu-24.04 and stop nightly report deploys cancelling each other (#94)",
-    "ciRun": "69"
+    "ciRun": "70"
   },
   "kpis": {
-    "totalTests": 622,
-    "totalPassed": 619,
+    "totalTests": 516,
+    "totalPassed": 513,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 335665,
+    "totalDurationMs": 344979,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,12 +38,12 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 173,
-        "passed": 172,
+        "total": 120,
+        "passed": 119,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 45336,
-        "passRate": "99.4%"
+        "durationMs": 49993,
+        "passRate": "99.2%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
@@ -113,12 +113,12 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 173,
-        "passed": 172,
+        "total": 120,
+        "passed": 119,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 45336,
-        "passRate": "99.4%"
+        "durationMs": 49993,
+        "passRate": "99.2%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
