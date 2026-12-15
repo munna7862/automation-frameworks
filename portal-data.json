@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T21:38:40.042Z",
+  "generatedAt": "2026-12-15T21:56:48.340Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,9 +10,9 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "def030c",
+    "commit": "e423699",
     "branch": "main",
-    "message": "fix(utils): [Claude Duet] make Allure failure categories agree with the analytics (#138)",
+    "message": "test(playwright): [Claude Duet] component snapshots with baselines, Sprint 10.2 ticks (#140)",
     "ciRun": "76"
   },
   "kpis": {
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 302929,
+    "totalDurationMs": 306482,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 80684,
+        "durationMs": 84237,
         "passRate": "99.6%"
       },
       "highlights": [
