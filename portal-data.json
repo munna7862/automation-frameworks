@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T16:40:01.195Z",
+  "generatedAt": "2026-12-15T16:46:38.799Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "275f4d6",
+    "commit": "5344ead",
     "branch": "main",
-    "message": "chore(deps): bump rimraf from 5.0.10 to 6.1.4 (#110)",
-    "ciRun": "24"
+    "message": "feat(playwright): [Claude Duet] Chrome viewport matrix for catalog layout (#108)",
+    "ciRun": "61"
   },
   "kpis": {
     "totalTests": 396,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 291478,
+    "totalDurationMs": 292199,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -93,7 +93,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 8320,
+        "durationMs": 9041,
         "passRate": "100.0%"
       },
       "highlights": [
