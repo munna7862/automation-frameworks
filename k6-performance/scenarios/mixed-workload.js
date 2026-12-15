@@ -71,6 +71,14 @@ export const options = {
   }
 };
 
+function readToken(res) {
+  try {
+    return JSON.parse(res.body).token || '';
+  } catch {
+    return '';
+  }
+}
+
 // Logs the first failure per request name, so a red run shows why in the job log.
 const reported = {};
 function noteFailure(res, name) {
@@ -81,7 +89,10 @@ function noteFailure(res, name) {
 }
 
 function headers() {
-  return getStandardHeaders(SESSION_ID);
+  const base = getStandardHeaders(SESSION_ID);
+  // The API reads a bearer token; k6's cookie jar doesn't carry the session on plain http.
+  if (authToken) base.Authorization = `Bearer ${authToken}`;
+  return base;
 }
 
 export function setup() {
@@ -101,10 +112,11 @@ export function setup() {
 }
 
 // One synthetic account per VU, registered and signed in on its first cart or
-// checkout iteration. The VU's cookie jar keeps the session for later iterations.
+// checkout iteration. The login token rides on every later request from that VU.
 // Register answers 201 Created; a VU tries once so a failure can't snowball.
 let signInTried = false;
 let signedIn = false;
+let authToken = '';
 
 function ensureSignedIn(data) {
   if (signInTried) return signedIn;
@@ -127,7 +139,10 @@ function ensureSignedIn(data) {
     JSON.stringify(credentials),
     withEndpointTag({ headers: headers() }, LOGIN)
   );
-  signedIn = check(login, { 'login: synthetic user signed in': (r) => r.status === 200 });
+  signedIn = check(login, {
+    'login: synthetic user signed in': (r) => r.status === 200 && !!readToken(r)
+  });
+  authToken = readToken(login);
   if (!signedIn) console.warn(`mixed: login failed for VU ${__VU} with HTTP ${login.status}`);
   return signedIn;
 }
