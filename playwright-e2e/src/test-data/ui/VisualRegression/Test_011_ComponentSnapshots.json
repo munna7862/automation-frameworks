@@ -1,0 +1,14 @@
+{
+  "user": {
+    "fullName": "Visual Snapshot User",
+    "password": "Password123!"
+  },
+  "book": {
+    "searchTerm": "Mockingbird",
+    "bookId": 2
+  },
+  "shipping": {
+    "firstName": "Alex",
+    "lastName": "Rivera"
+  }
+}

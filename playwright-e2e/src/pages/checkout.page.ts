@@ -84,6 +84,11 @@ export class CheckoutPage extends BasePage {
     super(page);
   }
 
+  /** The `<order-summary-box>` Web Component (open Shadow DOM) shown beside the wizard. */
+  public getOrderSummaryBox(): Locator {
+    return this.page.locator('order-summary-box');
+  }
+
   // Actions and Interaction Methods
   public async getOrderTotalAmountText(): Promise<string> {
     await this.logMessage('INFO', 'Getting checkout order total amount');
