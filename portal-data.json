@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T18:57:19.497Z",
+  "generatedAt": "2026-12-15T18:58:35.192Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "8ebf180",
     "branch": "main",
     "message": "ci(ci): [Claude Duet] AI triage on failed DOCKER Playwright shards (US-AF-1222) (#122)",
-    "ciRun": "78"
+    "ciRun": "72"
   },
   "kpis": {
     "totalTests": 412,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 306979,
+    "totalDurationMs": 310703,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -93,7 +93,7 @@
         "passed": 6,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 8156,
+        "durationMs": 10523,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 6,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10751,
+        "durationMs": 12108,
         "passRate": "100.0%"
       },
       "highlights": [
