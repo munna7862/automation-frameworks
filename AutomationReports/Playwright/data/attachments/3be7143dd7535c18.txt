@@ -1,0 +1,16 @@
+[2026-12-16 03:30:03] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797354003117-941468da
+[2026-12-16 03:30:03] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:30:04] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:04] INFO: Entering username: admin
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:04] INFO: Entering password: wrongPassword123@
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:04] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:05] INFO: Getting error banner text
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:05] INFO: Verifying if error message is correct - Matched: [Unauthorized: Invalid credentials]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:30:05] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_002_Lo-aafd7-alidation-Errors-regression-chrome/network-log.json
+[2026-12-16 03:30:05] INFO: Cleaned up ephemeral test session: pw-w2-1-1797354003117-941468da

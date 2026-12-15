@@ -1,0 +1,32 @@
+[2026-12-16 03:29:43] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w3-2-1797353983038-3e8d2623
+[2026-12-16 03:29:43] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:29:43] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:44] INFO: Entering full name: Full profile_user_YQ7vY
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:44] INFO: Entering username: profile_user_YQ7vY
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:44] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:44] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:44] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Clicking on Profile navbar link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Selecting file for avatar upload: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/src/test-data/ui/Profile/valid_avatar.png
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:45] INFO: Clicking Upload Image button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:46] INFO: Getting upload error message text
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:46] INFO: Verifying upload chaos 500 error message - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:46] INFO: Captured 12 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Profile-Test_005_ProfilePi-c5438-e-Recovery-regression-chaos-chrome/network-log.json
+[2026-12-16 03:29:46] INFO: Cleaned up ephemeral test session: pw-w3-2-1797353983038-3e8d2623
