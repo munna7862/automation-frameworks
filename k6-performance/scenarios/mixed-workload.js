@@ -29,6 +29,7 @@ const CART_GET = 'GET /api/cart';
 const CART_ADD = 'POST /api/cart';
 const CHECKOUT = 'POST /api/checkout/process';
 const REGISTER = 'POST /api/register';
+const LOGIN = 'POST /api/login';
 
 function rateFor(share) {
   return Math.max(1, Math.round(TOTAL_RATE * share));
@@ -88,23 +89,36 @@ export function setup() {
   return { runId: String(Date.now()).slice(-7) };
 }
 
-// One synthetic account per VU, registered on its first signed-in iteration.
-// The VU's cookie jar keeps the session for later iterations.
-let registered = false;
+// One synthetic account per VU, registered and signed in on its first cart or
+// checkout iteration. The VU's cookie jar keeps the session for later iterations.
+// Register answers 201 Created; a VU tries once so a failure can't snowball.
+let signInTried = false;
+let signedIn = false;
 
 function ensureSignedIn(data) {
-  if (registered) return true;
-  const res = http.post(
+  if (signInTried) return signedIn;
+  signInTried = true;
+  const credentials = { username: `mix${data.runId}v${__VU}`, password: 'SyntheticPerf9!' };
+  const reg = http.post(
     `${BASE_URL}/api/register`,
-    JSON.stringify({
-      username: `mix${data.runId}v${__VU}`,
-      password: 'SyntheticPerf9!',
-      fullName: `Mixed Load VU ${__VU}`
-    }),
+    JSON.stringify(Object.assign({ fullName: `Mixed Load VU ${__VU}` }, credentials)),
     withEndpointTag({ headers: headers() }, REGISTER)
   );
-  registered = check(res, { 'register: synthetic user created': (r) => r.status === 200 });
-  return registered;
+  const registered = check(reg, {
+    'register: synthetic user created': (r) => r.status === 201 || r.status === 200
+  });
+  if (!registered) {
+    console.warn(`mixed: register failed for VU ${__VU} with HTTP ${reg.status}`);
+    return false;
+  }
+  const login = http.post(
+    `${BASE_URL}/api/login`,
+    JSON.stringify(credentials),
+    withEndpointTag({ headers: headers() }, LOGIN)
+  );
+  signedIn = check(login, { 'login: synthetic user signed in': (r) => r.status === 200 });
+  if (!signedIn) console.warn(`mixed: login failed for VU ${__VU} with HTTP ${login.status}`);
+  return signedIn;
 }
 
 export function browse() {
