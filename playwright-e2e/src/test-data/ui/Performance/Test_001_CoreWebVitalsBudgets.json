@@ -1,0 +1,11 @@
+{
+  "SEARCH_TERM": "Mockingbird",
+  "BOOK_ID": 1,
+  "LATE_CONTENT_HEIGHT_PX": 300,
+  "SLOW_4G": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  }
+}

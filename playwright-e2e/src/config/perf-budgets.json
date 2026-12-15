@@ -1,0 +1,10 @@
+{
+  "_comment": "Core Web Vitals CI budgets for ENV=DOCKER (Sprint 10.2, US-AF-1022). Values are the Google 'good' thresholds. Metrics are the median of the runs.",
+  "runs": 3,
+  "budgets": {
+    "lcp": 2500,
+    "cls": 0.1,
+    "inp": 200,
+    "ttfb": 800
+  }
+}
