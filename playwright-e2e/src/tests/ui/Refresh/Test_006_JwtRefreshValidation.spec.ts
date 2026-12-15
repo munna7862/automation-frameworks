@@ -97,7 +97,23 @@ test.describe('JWT Expiration & Silent Refresh UI Suite', () => {
     });
 
     await test.step('Attempt protected UI action (open profile page via navbar)', async () => {
-      await profilePage.clickProfileLink();
+      // With the cookies gone, a background request from the catalog can get a 401 first. The
+      // app then logs the user out and redirects to /login before the click, and the Profile
+      // link disappears. That redirect is the outcome under test, so accept whichever comes first.
+      const redirected = page
+        .waitForURL((url) => url.pathname.includes('/login'), { timeout: 15000 })
+        .then(() => 'redirected' as const);
+      const clicked = profilePage.clickProfileLink().then(() => 'clicked' as const);
+      redirected.catch(() => undefined);
+      clicked.catch(() => undefined);
+      const first = await Promise.race([redirected, clicked]);
+      test.info().annotations.push({
+        type: 'session-expiry-path',
+        description:
+          first === 'clicked'
+            ? 'Clicked the Profile link after the session was cleared'
+            : 'App redirected to /login before the Profile link was clicked'
+      });
     });
 
     await test.step('Verify user is redirected to /login page', async () => {
