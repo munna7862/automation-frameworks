@@ -87,6 +87,10 @@ export default defineConfig({
             style: { background: '#d63384', color: '#fff' },
             description: 'AppSec & DAST Security Tests'
           },
+          'perf-ui': {
+            style: { background: '#fd7e14', color: '#fff' },
+            description: 'Core Web Vitals Budgets'
+          },
           quarantine: {
             style: { background: '#6c757d', color: '#fff' },
             description: 'Quarantined Tests'

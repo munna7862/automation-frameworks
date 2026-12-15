@@ -1,0 +1,12 @@
+{
+  "SEARCH_TERM": "Mockingbird",
+  "BOOK_ID": 1,
+  "ENABLE_VISUAL_CHAOS": { "visualChaos": true },
+  "DISABLE_VISUAL_CHAOS": { "visualChaos": false },
+  "SLOW_4G": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  }
+}
