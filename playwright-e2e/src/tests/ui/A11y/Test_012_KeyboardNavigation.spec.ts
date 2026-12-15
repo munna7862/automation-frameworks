@@ -26,12 +26,24 @@ function expectAccessibleStops(where: string, stops: FocusStop[]): void {
 /**
  * Presses Space on Complete Payment until the order is confirmed. The payment API is
  * intentionally flaky, so a failed attempt is retried by keyboard too.
+ *
+ * BuggyBooks can submit the payment as soon as Enter is pressed on the payment step's
+ * Next Step (the button becomes the form's submit button mid-keypress), so a payment
+ * may already be in flight here. Each attempt first waits for the checkout to settle:
+ * either the order is confirmed or Complete Payment is back on screen (while a payment
+ * is processing the button reads "Processing..." instead).
  */
 async function payByKeyboard(kb: KeyboardNavigator, checkoutPage: CheckoutPage): Promise<void> {
+  const complete = checkoutPage.getCompletePaymentTarget();
   for (let attempt = 1; attempt <= TestData.MAX_PAYMENT_ATTEMPTS; attempt++) {
+    await expect
+      .poll(
+        async () =>
+          (await checkoutPage.isOrderConfirmationVisible()) || (await complete.isVisible()),
+        { timeout: 20000 }
+      )
+      .toBe(true);
     if (await checkoutPage.isOrderConfirmationVisible()) return;
-    const complete = checkoutPage.getCompletePaymentTarget();
-    await expect.poll(() => complete.isVisible()).toBe(true);
     if (!(await kb.isFocused(complete))) {
       const forward = await kb.tabTo(complete).catch(() => null);
       const stops = forward ?? (await kb.tabTo(complete, { reverse: true }));
