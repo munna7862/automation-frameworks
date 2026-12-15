@@ -1,0 +1,2 @@
+[2026-12-15 14:06:27] INFO: Verifying GET /api/orders returns 200 OK and non-empty array of placed orders
+[2026-12-15 14:06:27] INFO: Cleaned up ephemeral API test session: pw-api-w1-1-1797305787271-646e4a05

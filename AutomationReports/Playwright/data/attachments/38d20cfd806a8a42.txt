@@ -1,0 +1,4 @@
+[2026-12-15 14:06:27] INFO:  Status code should be 200 for Minimum limit Success !! Actual and Expected Values are:: 200
+[2026-12-15 14:06:27] INFO:  Response page should be 1 for Minimum limit Success !! Actual and Expected Values are:: 1
+[2026-12-15 14:06:27] INFO:  Books array length should be less than or equal to limit 1 Success !! Actual and Expected Values are:: true
+[2026-12-15 14:06:27] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797305787085-30c8500c
