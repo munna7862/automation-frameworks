@@ -10,7 +10,10 @@ import TestData from '../../../test-data/ui/A11y/Test_013_A11yPageCoverage.json'
 // state never leaks between parallel tests.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-/** Fails once, after every scan has run, listing each page's critical/serious violations. */
+/**
+ * Fails once, after every scan has run, listing each page's critical/serious violations
+ * that are not on src/config/a11y-known-defects.json (those show as annotations).
+ */
 function expectNoBlockingViolations(results: A11yScanResult[]): void {
   const failing = results.filter((r) => r.blocking.length > 0);
   expect(

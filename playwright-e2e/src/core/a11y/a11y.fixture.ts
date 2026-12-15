@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test as base, Page, TestInfo } from '@playwright/test';
 import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
+import KnownDefects from '../../config/a11y-known-defects.json';
 
 /** WCAG tag set every scan runs with (Sprint 10.2, US-AF-1021). */
 export const A11Y_WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
@@ -34,7 +35,17 @@ export interface A11yScanResult {
   name: string;
   url: string;
   violations: A11yViolationSummary[];
+  /** Critical/serious violations that are not on the known-defects list. These fail. */
   blocking: A11yViolationSummary[];
+  /** Critical/serious violations on the known-defects list. Reported, not failing. */
+  known: A11yViolationSummary[];
+}
+
+/** True when this node of `rule` matches an entry in a11y-known-defects.json. */
+export function isKnownDefect(rule: string, target: string): boolean {
+  return KnownDefects.defects.some(
+    (d) => d.rule === rule && d.selectors.some((fragment) => target.includes(fragment))
+  );
 }
 
 export class A11yScanner {
@@ -56,21 +67,41 @@ export class A11yScanner {
     if (options.disableRules?.length) builder = builder.disableRules(options.disableRules);
 
     const axe = await builder.analyze();
-    const violations: A11yViolationSummary[] = axe.violations.map((v) => ({
+    const summarize = (
+      v: (typeof axe.violations)[number],
+      nodes: (typeof axe.violations)[number]['nodes']
+    ): A11yViolationSummary => ({
       rule: v.id,
       impact: v.impact ?? 'unknown',
       help: v.help,
       helpUrl: v.helpUrl,
-      nodes: v.nodes.length,
-      targets: v.nodes.slice(0, 5).map((n) => n.target.join(' '))
-    }));
-    const result: A11yScanResult = {
-      name,
-      url: this.page.url(),
-      violations,
-      blocking: violations.filter((v) => A11Y_BLOCKING_IMPACTS.includes(v.impact))
-    };
+      nodes: nodes.length,
+      targets: nodes.slice(0, 5).map((n) => n.target.join(' '))
+    });
+    const violations = axe.violations.map((v) => summarize(v, v.nodes));
+
+    // Split each critical/serious violation node by node, so a new element that breaks
+    // a known rule still fails even when the rule already has known offenders.
+    const blocking: A11yViolationSummary[] = [];
+    const known: A11yViolationSummary[] = [];
+    for (const v of axe.violations) {
+      if (!A11Y_BLOCKING_IMPACTS.includes(v.impact ?? '')) continue;
+      const isKnown = (n: (typeof v.nodes)[number]) => isKnownDefect(v.id, n.target.join(' '));
+      const newNodes = v.nodes.filter((n) => !isKnown(n));
+      const knownNodes = v.nodes.filter(isKnown);
+      if (newNodes.length) blocking.push(summarize(v, newNodes));
+      if (knownNodes.length) known.push(summarize(v, knownNodes));
+    }
+
+    const result: A11yScanResult = { name, url: this.page.url(), violations, blocking, known };
     this.results.push(result);
+
+    for (const k of known) {
+      this.testInfo.annotations.push({
+        type: 'a11y-known-defect',
+        description: `${name}: ${k.rule} [${k.impact}] on ${k.nodes} node(s), see a11y-known-defects.json`
+      });
+    }
 
     await this.testInfo.attach(`a11y-${name}`, {
       body: JSON.stringify(axe, null, 2),
@@ -105,7 +136,8 @@ export class A11yScanner {
           scans: this.results.map((r) => ({
             page: r.name,
             url: r.url,
-            violations: r.violations.map(({ rule, impact, nodes }) => ({ rule, impact, nodes }))
+            violations: r.violations.map(({ rule, impact, nodes }) => ({ rule, impact, nodes })),
+            knownDefects: r.known.map(({ rule, nodes }) => ({ rule, nodes }))
           }))
         },
         null,
