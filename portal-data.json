@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T17:02:42.780Z",
+  "generatedAt": "2026-12-15T17:03:30.668Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "cdb8dcc",
     "branch": "main",
     "message": "ci(ci): [Claude Duet] collect normalised results and publish the results history (#115)",
-    "ciRun": "72"
+    "ciRun": "65"
   },
   "kpis": {
-    "totalTests": 404,
-    "totalPassed": 403,
+    "totalTests": 583,
+    "totalPassed": 581,
     "totalFailed": 0,
-    "totalSkipped": 1,
+    "totalSkipped": 2,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 271400,
+    "totalDurationMs": 324485,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -113,12 +113,12 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 5,
-        "passed": 5,
+        "total": 184,
+        "passed": 183,
         "failed": 0,
-        "skipped": 0,
-        "durationMs": 8860,
-        "passRate": "100.0%"
+        "skipped": 1,
+        "durationMs": 61945,
+        "passRate": "99.5%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
