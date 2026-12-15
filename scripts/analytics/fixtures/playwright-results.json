@@ -1,0 +1,129 @@
+{
+  "stats": { "startTime": "2026-12-15T01:30:00.000Z", "duration": 120000 },
+  "suites": [
+    {
+      "title": "Checkout",
+      "file": "ui/Checkout/Test_001.spec.ts",
+      "specs": [],
+      "suites": [
+        {
+          "title": "Checkout Suite",
+          "specs": [
+            {
+              "title": "UI-CHK-001: Complete checkout @smoke",
+              "file": "ui/Checkout/Test_001.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chrome",
+                  "status": "expected",
+                  "expectedStatus": "passed",
+                  "results": [{ "status": "passed", "retry": 0, "duration": 8000 }]
+                }
+              ]
+            },
+            {
+              "title": "UI-CHK-002: Flaky toast",
+              "file": "ui/Checkout/Test_001.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chrome",
+                  "status": "flaky",
+                  "expectedStatus": "passed",
+                  "results": [
+                    {
+                      "status": "failed",
+                      "retry": 0,
+                      "duration": 15000,
+                      "error": {
+                        "message": "\u001b[31mTimeoutError: locator.click: Timeout 15000ms exceeded.\u001b[39m\nCall log: waiting for locator('#add-to-cart-42')"
+                      }
+                    },
+                    { "status": "passed", "retry": 1, "duration": 5000 }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Totals add up",
+              "file": "ui/Checkout/Test_001.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chrome",
+                  "status": "unexpected",
+                  "expectedStatus": "passed",
+                  "results": [
+                    {
+                      "status": "failed",
+                      "retry": 0,
+                      "duration": 3000,
+                      "error": {
+                        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 42.5\nReceived: 40"
+                      }
+                    },
+                    {
+                      "status": "failed",
+                      "retry": 1,
+                      "duration": 3000,
+                      "error": { "message": "Error: expect(received).toBe(expected)" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "API_ORD_09: Backend down",
+              "file": "api/Orders/Test_009.spec.ts",
+              "tests": [
+                {
+                  "projectName": "api",
+                  "status": "unexpected",
+                  "expectedStatus": "passed",
+                  "results": [
+                    {
+                      "status": "failed",
+                      "retry": 0,
+                      "duration": 100,
+                      "error": { "message": "Error: connect ECONNREFUSED 127.0.0.1:4000" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "BUG_07: Known discount bug",
+              "file": "ui/Checkout/Test_001.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chrome",
+                  "status": "unexpected",
+                  "expectedStatus": "passed",
+                  "annotations": [{ "type": "intentional-bug" }],
+                  "results": [
+                    {
+                      "status": "failed",
+                      "retry": 0,
+                      "duration": 900,
+                      "error": { "message": "Error: expect(received).toBe(expected)" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Skipped on CI",
+              "file": "ui/Checkout/Test_001.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chrome",
+                  "status": "skipped",
+                  "expectedStatus": "skipped",
+                  "results": [{ "status": "skipped", "retry": 0, "duration": 0 }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

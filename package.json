@@ -27,6 +27,7 @@
     "generate-portal:metadata": "node scripts/generate-portal-metadata.js",
     "test:portal": "node scripts/test-portal.js",
     "test:verify-catalog": "tsx scripts/verify-catalog-sync.ts",
+    "test:analytics": "tsc -p scripts/analytics && tsx --test scripts/analytics/analytics.test.ts && tsx scripts/analytics/write-allure-categories.ts --check",
     "test:api-coverage": "tsx scripts/api-coverage.ts",
     "openapi:generate": "tsx scripts/generate-openapi.ts",
     "openapi:lint": "redocly lint docs/api/openapi.yaml",

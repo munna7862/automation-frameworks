@@ -1,0 +1,8 @@
+{
+  "name": "SEL-CRT-02: Add to cart",
+  "historyId": "h2",
+  "status": "passed",
+  "start": 1765762216000,
+  "stop": 1765762220000,
+  "labels": [{ "name": "suite", "value": "Cart" }]
+}

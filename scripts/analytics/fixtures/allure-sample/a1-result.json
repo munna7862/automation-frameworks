@@ -1,0 +1,8 @@
+{
+  "name": "SEL-CAT-01: Catalog loads",
+  "historyId": "h1",
+  "status": "passed",
+  "start": 1765762200000,
+  "stop": 1765762204000,
+  "labels": [{ "name": "suite", "value": "Catalog" }]
+}

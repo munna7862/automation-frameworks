@@ -1,0 +1,8 @@
+{
+  "metrics": {
+    "http_req_duration": { "thresholds": { "p(95)<500": false, "p(99)<1500": true } },
+    "http_req_failed": { "thresholds": { "rate<0.01": { "ok": true } } },
+    "iterations": {}
+  },
+  "state": { "testRunDurationMs": 60000 }
+}
