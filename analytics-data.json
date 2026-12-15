@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T20:40:18.060Z",
+  "generatedAt": "2026-12-15T20:40:41.423Z",
   "windowDays": 30,
   "runCount": 24,
   "frameworks": [
@@ -22,20 +22,20 @@
     "wdio": [
       {
         "date": "2026-12-15",
-        "passed": 58,
+        "passed": 51,
         "failed": 0,
         "flaky": 0,
-        "total": 58,
+        "total": 51,
         "passRate": 1
       }
     ],
     "playwright": [
       {
         "date": "2026-12-15",
-        "passed": 2026,
+        "passed": 2032,
         "failed": 0,
         "flaky": 0,
-        "total": 2026,
+        "total": 2032,
         "passRate": 1
       }
     ]
