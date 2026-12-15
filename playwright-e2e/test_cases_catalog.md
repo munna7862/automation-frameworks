@@ -695,6 +695,7 @@ These test suites provide W3C-standard Selenium WebDriver TypeScript E2E automat
 | **TC-SEL-003** | Cart State Management | Verify adding items to cart, cart badge counter incrementation, item quantity adjustments, and cart item deletion in Selenium WebDriver. | High | Selenium WebDriver (`selenium-e2e`) | `@cart` `@selenium` | **Planned**<br>- Future roadmap parity expansion |
 | **TC-SEL-004** | Complete Order Checkout | Verify multi-step checkout form input (shipping, payment), W3C shadow root retrieval on `<order-summary-box>`, and successful order confirmation placement. | Critical | Selenium WebDriver (`selenium-e2e`) | `@checkout` `@shadow-dom` `@selenium` | **Planned**<br>- Future roadmap parity expansion |
 | **TC-SEL-005** | Search and Open Book Detail | Search for one seeded match, open its detail, and verify the title, author, price, and description. | Smoke | Selenium | `@smoke` `@catalog` `PAR-05` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_002_Selenium_Catalog.spec.ts`<br>- Test: `TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog` |
+| **TC-SEL-006** | Register New User | Submit an isolated synthetic registration and verify the signed-in catalog. | Smoke | Selenium | `@smoke` `@auth` `PAR-01` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_003_Selenium_Register.spec.ts`<br>- Test: `TC-SEL-006 PAR-01: Register a new user @smoke @auth` |
 
 ---
 
@@ -713,6 +714,7 @@ These test suites provide modern WebdriverIO TypeScript E2E automation for the B
 | **TC-WDIO-004** | Complete Order Checkout Flow | Navigate multi-step checkout wizard (shipping address, credit card payment details), submit final order, and assert order confirmation view. | Critical | WebdriverIO (`wdio-e2e`) | `@smoke` `@checkout` `@wdio` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_002_WDIO_CartAndCheckout.spec.ts`<br>- Page Objects: `wdio-e2e/src/pages/CheckoutPage.ts`<br>- Runner: `npm run test:wdio:smoke` |
 | **TC-WDIO-005** | Shadow DOM Piercing (`<order-summary-box>`) | Pierce autonomous native `<order-summary-box>` Web Component using WebdriverIO native `shadow$` locator syntax and assert order summary total visibility and value. | High | WebdriverIO (`wdio-e2e`) | `@smoke` `@shadow-dom` `@wdio` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_002_WDIO_CartAndCheckout.spec.ts`<br>- Page Objects: `wdio-e2e/src/pages/CheckoutPage.ts`<br>- Runner: `npm run test:wdio:smoke` |
 | **TC-WDIO-006** | Search and Open Book Detail | Search for one seeded match, open its detail, and verify the title, author, price, and description. | Smoke | WebdriverIO | `@smoke` `@catalog` `PAR-05` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_001_WDIO_AuthAndCatalog.spec.ts`<br>- Test: `TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog` |
+| **TC-WDIO-007** | Register New User | Submit an isolated synthetic registration and verify the signed-in catalog. | Smoke | WebdriverIO | `@smoke` `@auth` `PAR-01` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_003_WDIO_Register.spec.ts`<br>- Test: `TC-WDIO-007 PAR-01: Register a new user @smoke @auth` |
 
 ---
 
