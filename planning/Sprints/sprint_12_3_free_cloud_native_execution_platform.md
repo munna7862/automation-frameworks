@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.3-FREE-CLOUD-NATIVE-PLATFORM`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: In Progress (US-AF-1231 Helm chart done)
 **Branch**: `feat/sprint-12.3-kind-k8s-platform`
 **Depends On**: Sprint 7.1 (GHCR images), Sprint 11.1 (k6 scenarios)
 **Sprint Goal**: Demonstrate cloud-native test execution at zero cost: a Kubernetes cluster (kind) inside GitHub Actions, BuggyBooks deployed by Helm from GHCR, Playwright shards running as a Kubernetes Indexed Job, and distributed k6 load through k6-operator.
@@ -46,8 +46,8 @@ infra/images/test-runner/Dockerfile        # FROM mcr.microsoft.com/playwright:v
 ## 3. Sprint Backlog & User Stories
 
 ### US-AF-1231: Helm chart for BuggyBooks (1 SP)
-- [ ] Chart with values: image repos/tags (default GHCR `latest` / `k8s`), replicas, resources (small requests: 100m CPU / 128Mi), `JWT_SECRET` from a Kubernetes Secret (value injected from a GitHub secret at install time, local default for kind), readiness/liveness probes on `/api/health` and `/`.
-- [ ] `helm lint` + `helm template | kubeconform -strict` in the PR gate static job (only when `infra/k8s/**` changes).
+- [x] Chart with values: image repos/tags (default GHCR `latest` / `k8s`), replicas, resources (small requests: 100m CPU / 128Mi), `JWT_SECRET` from a Kubernetes Secret (value injected from a GitHub secret at install time, local default for kind), readiness/liveness probes on `/api/health` and `/`. *(`infra/k8s/charts/buggybooks`; the chart refuses to render with no JWT secret.)*
+- [x] `helm lint` + `helm template | kubeconform -strict` in the PR gate static job (only when `infra/k8s/**` changes). *(Its own path-filtered `k8s-lint.yml`, so other PRs don't install Helm.)*
 
 ### US-AF-1232: Test-runner image & Playwright Indexed Job (1.5 SP)
 - [ ] `infra/images/test-runner/Dockerfile` — based on the pinned Playwright image, installs **Google Chrome** (`npx playwright install chrome`), copies the repo, runs `npm ci`. Built in the workflow and loaded into kind with `kind load docker-image` (no registry push needed); optionally published to GHCR.
@@ -87,7 +87,7 @@ kind delete cluster --name buggybooks
 
 ## 5. Code Review Checklist
 
-- [ ] Helm chart passes `helm lint` and `kubeconform -strict`; resources and probes set.
+- [x] Helm chart passes `helm lint` and `kubeconform -strict`; resources and probes set.
 - [ ] Test-runner image uses **Google Chrome** and the pinned Playwright version (1.58.0) matching `package.json`.
 - [ ] Shard math correct (`JOB_COMPLETION_INDEX` is 0-based → `+1`).
 - [ ] No secrets baked into images; the Secret is created at install time.

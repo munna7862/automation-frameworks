@@ -1,0 +1,60 @@
+# BuggyBooks Helm values (Sprint 12.3, US-AF-1231).
+# Service names are <release>-backend and <release>-frontend, so installing the release as
+# "buggybooks" gives the in-cluster URLs http://buggybooks-backend:4000 and http://buggybooks-frontend.
+
+backend:
+  image:
+    repository: ghcr.io/munna7862/buggy-books-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 4000
+  env:
+    NODE_ENV: production
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+frontend:
+  image:
+    repository: ghcr.io/munna7862/buggy-books-frontend
+    # The frontend bakes its API URL at build time. "k8s" is the tag built with
+    # VITE_API_URL=http://buggybooks-backend:4000/api for in-cluster browsers; it is published
+    # from the buggy-books repository. Use "ci-localhost" only with a port-forward on :4000.
+    tag: k8s
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 80
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+service:
+  type: ClusterIP
+
+jwt:
+  # Name of an existing Secret with a JWT_SECRET key. When set, the chart creates no Secret.
+  existingSecret: ''
+  # Used only when existingSecret is empty. Synthetic, for local kind clusters; in CI pass a
+  # value from a GitHub secret with --set-string jwt.secret=... at install time.
+  secret: kind-local-not-a-real-secret
+
+probes:
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  failureThreshold: 12
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false

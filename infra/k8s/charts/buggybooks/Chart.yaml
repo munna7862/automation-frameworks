@@ -1,0 +1,11 @@
+apiVersion: v2
+name: buggybooks
+description: BuggyBooks (Express API + Nginx SPA) for in-cluster test runs on kind or any Kubernetes cluster.
+type: application
+version: 0.1.0
+appVersion: 'latest'
+home: https://github.com/munna7862/automation-frameworks
+keywords:
+  - buggybooks
+  - testing
+  - kind
