@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T22:00:32.654Z",
+  "generatedAt": "2026-12-15T22:05:28.119Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "e423699",
     "branch": "main",
     "message": "test(playwright): [Claude Duet] component snapshots with baselines, Sprint 10.2 ticks (#140)",
-    "ciRun": "76"
+    "ciRun": "77"
   },
   "kpis": {
     "totalTests": 417,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 318247,
+    "totalDurationMs": 319741,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 244,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 101693,
+        "durationMs": 103187,
         "passRate": "99.6%"
       },
       "highlights": [
