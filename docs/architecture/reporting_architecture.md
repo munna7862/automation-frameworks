@@ -214,6 +214,12 @@ All test workflows incorporate an honest, auto-detecting test summarizer:
 - **Output**: Formats a Markdown summary table (Total, Passed, Failed, Flaky, Skipped, Duration) appended to `$GITHUB_STEP_SUMMARY`, along with the top 10 failing test titles when failures occur.
 - **Fail-Safe**: Always exits with code 0 so reporting pipelines never halt unexpectedly, while explicit job gates (`steps.tests.outcome == 'failure'`) enforce build failures.
 
+### D. Results History & Failure Categories (Sprint 12.1)
+Every reusable-workflow run is also saved as data, so trends and flakiness can be measured across runs and frameworks.
+- **Normaliser** (`scripts/analytics/normalize-results.ts`): turns Playwright JSON, Allure results (Playwright, Selenium, WDIO, Mobile) and k6 summaries into one `NormalizedRun` file (`schemaVersion: 1`). Each test gets its catalog ID, a status (`passed`, `failed`, `flaky` for failed-then-passed, `skipped`), retries, duration, a stable error signature, and a failure category.
+- **Failure categories** (`scripts/analytics/classify.ts`): `environment` (connection refused or reset, 502/503/504, `net::ERR_`), `intentional-bug` (tests annotated as a known BuggyBooks bug), `test-defect` (strict mode, locator timeouts, screenshot diffs, closed targets, stale or missing Selenium elements) and `product-defect` (assertion failures and anything else). The same rules are written to `scripts/analytics/allure-categories.json`, which `scripts/generate-allure-environment.js` copies into every `allure-results/categories.json`, so the Allure "Categories" tab and the analytics agree. `npm run test:analytics` keeps the file in sync and runs the unit tests in the PR gate.
+- **Collection**: the `merge-reports` job normalises the consolidated Allure results and uploads them as the `normalized-results` artifact. When the suite publishes to Pages, `deploy-report` adds them to `gh-pages` under `results-history/YYYY/MM/<run_id>-<attempt>-<namespace>.json`, and runs on `main` also refresh `results-history/latest/main-<namespace>.json` (the baseline for PR comparisons). Files are only added, through `scripts/publish-gh-pages.sh`, so the Allure folders are never touched.
+
 ---
 
 ## 6. Local Development & Verification Guide
