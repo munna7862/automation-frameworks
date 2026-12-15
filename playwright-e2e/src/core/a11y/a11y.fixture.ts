@@ -57,6 +57,29 @@ export class A11yScanner {
   ) {}
 
   /**
+   * Runs `fn` with CSS animations and transitions finished. BuggyBooks fades panels in
+   * (the notification centre's slideUpFade), and axe measures colour contrast on the
+   * half-transparent text it sees mid-fade, which failed about 1 scan in 5 on CI.
+   * The style is removed again so the rest of the test sees the page as it was.
+   */
+  private async withAnimationsSettled<T>(fn: () => Promise<T>): Promise<T> {
+    const style = await this.page.addStyleTag({
+      content:
+        '*, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }'
+    });
+    try {
+      // Let the browser apply the style and finish any running animation.
+      await this.page.evaluate(
+        () =>
+          new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+      );
+      return await fn();
+    } finally {
+      await style.evaluate((el) => (el as Element).remove()).catch(() => undefined);
+    }
+  }
+
+  /**
    * Runs axe with the WCAG 2.x A/AA tags on the current page state, attaches the full
    * axe JSON to the report, and returns the violations. Use `expectNoBlocking` to fail.
    */
@@ -66,7 +89,7 @@ export class A11yScanner {
     for (const selector of options.exclude ?? []) builder = builder.exclude(selector);
     if (options.disableRules?.length) builder = builder.disableRules(options.disableRules);
 
-    const axe = await builder.analyze();
+    const axe = await this.withAnimationsSettled(() => builder.analyze());
     const summarize = (
       v: (typeof axe.violations)[number],
       nodes: (typeof axe.violations)[number]['nodes']
