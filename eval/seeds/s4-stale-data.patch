@@ -1,0 +1,13 @@
+diff --git a/playwright-e2e/src/test-data/ui/Checkout/Test_001_CompleteBookPurchase.json b/playwright-e2e/src/test-data/ui/Checkout/Test_001_CompleteBookPurchase.json
+index 3baf8a384..0cf9722f7 100644
+--- a/playwright-e2e/src/test-data/ui/Checkout/Test_001_CompleteBookPurchase.json
++++ b/playwright-e2e/src/test-data/ui/Checkout/Test_001_CompleteBookPurchase.json
+@@ -9,7 +9,7 @@
+   },
+   "expected": {
+     "addToCartMessage": "Added to cart!",
+-    "bookPrice": "$10.99",
++    "bookPrice": "$12.99",
+     "cartTotal": "Total: $10.99",
+     "checkoutTotal": "$10.99",
+     "paymentSuccessMessage": "Payment Successful! Thank you for your order."

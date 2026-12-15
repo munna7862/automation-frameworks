@@ -1,0 +1,13 @@
+diff --git a/playwright-e2e/src/pages/profile.page.ts b/playwright-e2e/src/pages/profile.page.ts
+index 509095c2f..50e3e0f12 100644
+--- a/playwright-e2e/src/pages/profile.page.ts
++++ b/playwright-e2e/src/pages/profile.page.ts
+@@ -32,7 +32,7 @@ export class ProfilePage extends BasePage {
+   }
+ 
+   private get profileInfoSection(): Locator {
+-    return this.page.locator('.profile-info-section');
++    return this.page.locator('.profile-info-panel');
+   }
+ 
+   constructor(page: Page) {

@@ -1,0 +1,104 @@
+# Throwaway workflow for US-AF-1224 (Sprint 12.2 evaluation). It lives only on the
+# claude/eval-seeded-failures branch and is never merged. Each matrix job applies ONE seeded
+# failure to a clean checkout, so seeds in shared page objects cannot leak into other specs.
+name: AI Triage Evaluation (seeded failures)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/eval-seeded-failures
+    paths:
+      - 'eval/**'
+      - '.github/workflows/eval-seeded-failures.yml'
+
+permissions: {}
+
+jobs:
+  evaluate:
+    name: ${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      models: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: s1-locator-profile
+            spec: src/tests/ui/Profile/Test_006_ProfileSummaryAndOrderHistory.spec.ts
+            api_base_url: http://localhost:4000
+          - seed: s2-locator-search
+            spec: src/tests/ui/BookCatalog/Test_002_SearchAndDetailCatalog.spec.ts
+            api_base_url: http://localhost:4000
+          - seed: s3-removed-wait
+            spec: src/tests/ui/BookCatalog/Test_001_InitialCatalog.spec.ts
+            api_base_url: http://localhost:4000
+          - seed: s4-stale-data
+            spec: src/tests/ui/Checkout/Test_001_CompleteBookPurchase.spec.ts
+            api_base_url: http://localhost:4000
+          - seed: s5-env-outage
+            spec: src/tests/api/BookCatalog/Test_001_BooksApi.spec.ts
+            api_base_url: http://localhost:4999
+          - seed: s6-product-bug
+            spec: src/tests/ui/A11y/Test_013_A11yPageCoverage.spec.ts
+            api_base_url: http://localhost:4000
+    env:
+      ENVIRONMENT: DOCKER
+      ENV: DOCKER
+      TARGET_ENV: DOCKER
+      HEADLESS: 'true'
+      BASE_URL: http://localhost:5173
+      API_BASE_URL: http://localhost:4000
+      TZ: Australia/Adelaide
+      CI: 'true'
+      SEED: ${{ matrix.seed }}
+      SPEC: ${{ matrix.spec }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Apply only this seed
+        shell: bash
+        run: |
+          if [ -f "eval/seeds/${SEED}.patch" ]; then git apply "eval/seeds/${SEED}.patch"; fi
+          git diff --stat
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'true'
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Run the seeded spec
+        continue-on-error: true
+        shell: bash
+        working-directory: playwright-e2e
+        env:
+          API_BASE_URL: ${{ matrix.api_base_url }}
+        run: npx playwright test "$SPEC" --config=src/config/playwright.config.ts --retries=0
+
+      - name: Collect and triage
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f playwright-e2e/test-results/results.json ]; then echo "no results.json"; exit 0; fi
+          npx tsx scripts/ai/collect-failure-context.ts --results playwright-e2e/test-results/results.json --out ai-context
+          AI_PROVIDER=none npx tsx scripts/ai/triage.ts --context ai-context --out triage-none.json
+          AI_PROVIDER=github-models npx tsx scripts/ai/triage.ts --context ai-context --out triage-model.json || true
+          for f in triage-none.json triage-model.json; do
+            [ -f "$f" ] || continue
+            echo "===== $SEED $f"
+            jq -c '.results[] | {testId, provider, fallbackReason, category: .triage.category, kind: .triage.suggestedFix.kind, error: (.triage.evidence[0] // "")[0:160]}' "$f"
+          done
+
+      - name: Stop BuggyBooks
+        if: always()
+        uses: ./.github/actions/buggybooks-down

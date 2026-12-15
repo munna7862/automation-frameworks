@@ -1,0 +1,20 @@
+diff --git a/playwright-e2e/src/pages/catalog.page.ts b/playwright-e2e/src/pages/catalog.page.ts
+index f8e98696e..dd4fc5500 100644
+--- a/playwright-e2e/src/pages/catalog.page.ts
++++ b/playwright-e2e/src/pages/catalog.page.ts
+@@ -149,15 +149,8 @@ export class CatalogPage extends BasePage {
+   }
+ 
+   public async clickPaginationButton(btnNumber: number) {
+-    const responsePromise = this.page.waitForResponse(
+-      (res) => res.url().includes('/api/books') && res.status() === 200
+-    );
+     const btn = this.getpaginationButton(btnNumber);
+     await this.doClick(btn, `Clicking on Pagination button number ${btnNumber}`);
+-    await responsePromise;
+-    await expect(btn)
+-      .toHaveClass(/active/, { timeout: 10000 })
+-      .catch(() => undefined);
+   }
+ 
+   public async searchBooks(term: string): Promise<void> {

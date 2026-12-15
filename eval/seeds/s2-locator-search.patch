@@ -1,0 +1,13 @@
+diff --git a/playwright-e2e/src/pages/catalog.page.ts b/playwright-e2e/src/pages/catalog.page.ts
+index f8e98696e..eee1871c9 100644
+--- a/playwright-e2e/src/pages/catalog.page.ts
++++ b/playwright-e2e/src/pages/catalog.page.ts
+@@ -28,7 +28,7 @@ export class CatalogPage extends BasePage {
+   }
+ 
+   private get inputSearch(): Locator {
+-    return this.page.locator('#book-search-input');
++    return this.page.locator('#book-search-field');
+   }
+ 
+   private get btnSearch(): Locator {
