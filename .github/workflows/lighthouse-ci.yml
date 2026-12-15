@@ -1,0 +1,105 @@
+# ==============================================================================
+# BuggyBooks — Lighthouse CI on Google Chrome (Sprint 10.2, US-AF-1023)
+#
+# Audits catalog, book detail and login on the hermetic DOCKER stack with
+# Google Chrome stable (lighthouserc.json: 3 runs, median-run assertions).
+# Runs nightly, on demand, and on PRs that change page objects or this config.
+# Reports: always uploaded as an artifact; nightly and manual runs on main also
+# publish them to gh-pages under AutomationReports/Lighthouse/<run id>/.
+# @lhci/cli is pinned in tools/lighthouse (own lockfile, outside the workspaces).
+# ==============================================================================
+
+name: Lighthouse CI
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'playwright-e2e/src/pages/**'
+      - 'lighthouserc.json'
+      - 'tools/lighthouse/**'
+      - '.github/workflows/lighthouse-ci.yml'
+
+concurrency:
+  group: lighthouse-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  lighthouse:
+    name: Lighthouse CI (Google Chrome, DOCKER)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+
+      - name: Install Lighthouse CI
+        working-directory: tools/lighthouse
+        run: npm ci --no-audit --no-fund
+
+      - name: Launch BuggyBooks (DOCKER)
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Show Google Chrome version
+        run: /usr/bin/google-chrome --version
+
+      - name: Run Lighthouse CI
+        id: lhci
+        working-directory: tools/lighthouse
+        run: npm run lhci
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: lighthouse-reports
+          path: tools/lighthouse/reports/lighthouse
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Tear down BuggyBooks
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+
+  publish:
+    name: Publish Lighthouse reports to GitHub Pages
+    needs: lighthouse
+    if: always() && !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (needs.lighthouse.result == 'success' || needs.lighthouse.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages-deploy-allure-Lighthouse
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Download Lighthouse reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports
+
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+        run: scripts/publish-gh-pages.sh lighthouse-reports "AutomationReports/Lighthouse/${RUN_ID}"
