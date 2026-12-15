@@ -1,0 +1,11 @@
+[2026-12-16 05:06:42] INFO: Verifying user registration status is 201
+no test runtime is found. Please check test framework configuration
+[2026-12-16 05:06:42] INFO: Verifying user login status is 200
+no test runtime is found. Please check test framework configuration
+[2026-12-16 05:06:42] INFO: Verifying add to cart status is 200
+no test runtime is found. Please check test framework configuration
+[2026-12-16 05:06:42] INFO: Verifying process checkout status is 200
+no test runtime is found. Please check test framework configuration
+[2026-12-16 05:06:42] INFO: Verifying correlation ID preserved in checkout response
+no test runtime is found. Please check test framework configuration
+[2026-12-16 05:06:42] INFO: Cleaned up ephemeral API test session: pw-api-w0-0-1797359802307-443b0a11
