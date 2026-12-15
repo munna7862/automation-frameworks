@@ -21,7 +21,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^25.0.10",
+    "@types/node": "^24.10.0",
     "@wdio/allure-reporter": "^10.2.0",
     "@wdio/cli": "^10.2.0",
     "@wdio/globals": "^10.2.0",
