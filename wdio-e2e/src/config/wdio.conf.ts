@@ -75,7 +75,7 @@ export const config = {
       const props =
         [
           `Framework=WebdriverIO (TypeScript + Mocha)`,
-          `Framework.Version=^9.0.0`,
+          `Framework.Version=^10.2.0`,
           `Test.Environment=${envConfig.env || 'STAGING'}`,
           `Base.URL=${envConfig.baseUrl}`,
           `Browser.Target=Google Chrome (DevTools/WebDriver)`,
