@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.2-AI-TRIAGE-AND-HEALER-LOOP`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: In Progress (US-AF-1221 done)
 **Branch**: `feat/sprint-12.2-ai-triage`
 **Depends On**: Sprint 6.1 (redaction), Sprint 12.1 (classification + signatures)
 **Sprint Goal**: Use free LLM inference to turn failed runs into actionable root-cause hypotheses, and run a human-in-the-loop healer workflow that proposes fixes as draft PRs — measured, redacted, never auto-merged.
@@ -37,12 +37,13 @@
 ## 3. Sprint Backlog & User Stories
 
 ### US-AF-1221: Failure context collector (1 SP)
-- [ ] `scripts/ai/collect-failure-context.ts` — for each failed test (max 5 per run):
+- [x] `scripts/ai/collect-failure-context.ts` — for each failed test (max 5 per run):
   - Error message + stack (first 30 lines), test source excerpt (±20 lines around the failing line), the step list from the Playwright JSON, `errorSignature` + `category` from 12.1.
   - DOM excerpt: the aria snapshot (`page.accessibility`/Playwright `ariaSnapshot` captured by the failure hook) — **not** full HTML.
   - Network: the last 10 API calls from `network-log.json` (already redacted by 6.1), bodies truncated to 1 KB.
   - **Second redaction pass** with `redact()` over the whole bundle; hard cap of ~12k characters per test.
-- [ ] Output `ai-context/<test-id>.json`; never includes storage state, cookies, `.env` or screenshots.
+- [x] Output `ai-context/<test-id>.json`; never includes storage state, cookies, `.env` or screenshots.
+- Notes: the failure hook now also attaches each failed test's ARIA snapshot as `aria-snapshot`, so the collector reads it per test. Network calls keep method, URL, status, timing and bodies; headers are dropped. Unit tests: `npm run test:ai` (planted JWT, password and cookie never reach the bundle; cap and the 5-test limit).
 
 ### US-AF-1222: Pluggable triage summariser (1 SP)
 - [ ] `scripts/ai/triage.ts` with a `Provider` interface: `GitHubModelsProvider` (OpenAI-compatible chat completions with a small model available in GitHub Models), `OllamaProvider`, `NoneProvider`. Selected by `AI_PROVIDER` env.
