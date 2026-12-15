@@ -15,7 +15,6 @@ const errorRate = new Rate('api_error_rate');
 const heapUsedTrend = new Trend('node_heap_used_mb', true);
 const rssTrend = new Trend('node_rss_mb', true);
 const heapDriftTrend = new Trend('node_heap_drift_percent', true);
-const memoryLeakRate = new Rate('memory_leak_detected');
 
 // Node.js runtime telemetry & event loop observability
 const eventLoopLagTrend = new Trend('node_event_loop_lag_ms', true);
@@ -36,6 +35,8 @@ const HEAP_GROWTH_MAX = parseFloat(__ENV.SOAK_HEAP_GROWTH_MAX || '30');
 
 const heapGrowthGauge = new Gauge('soak_heap_growth_percent');
 
+const STEADY_START_SEC = toSeconds(SOAK_RAMP);
+const STEADY_END_SEC = STEADY_START_SEC + toSeconds(SOAK_DURATION);
 const TOTAL_SECONDS = toSeconds(SOAK_RAMP) + toSeconds(SOAK_DURATION) + toSeconds(SOAK_RAMP_DOWN);
 
 export const options = {
@@ -69,7 +70,6 @@ export const options = {
     soak_req_duration: ['p(95)<300'],
     http_req_failed: ['rate<0.01'],
     api_error_rate: ['rate<0.01'],
-    memory_leak_detected: ['rate<0.01'],
     node_event_loop_lag_ms: ['p(95)<50'],
     // Soak verdict: heap growth from the first to the last window stays under the limit.
     soak_heap_growth_percent: [`value<${HEAP_GROWTH_MAX}`]
@@ -216,7 +216,11 @@ export function sampleMetrics() {
     const heapMb = data.memory.heapUsed / (1024 * 1024);
     heapUsedTrend.add(heapMb);
     rssTrend.add(data.memory.rss / (1024 * 1024));
-    heapSamples.push({ t: loopStart, heapMb });
+    // Only steady-phase samples count: ramp-up heap is idle heap, not a leak signal.
+    const elapsedSec = (loopStart - samplerStart) / 1000;
+    if (elapsedSec >= STEADY_START_SEC && elapsedSec <= STEADY_END_SEC) {
+      heapSamples.push({ t: loopStart, heapMb });
+    }
     const growth = heapGrowthPercent(heapSamples, toSeconds(SOAK_WINDOW) * 1000, loopStart);
     if (growth !== null) {
       heapGrowthGauge.add(growth);
@@ -272,14 +276,9 @@ export function teardown(data) {
 
   heapDriftTrend.add(heapDriftPercent);
 
-  // Assert memory leak tripwire: heapUsed drift must not exceed 30%
-  const isMemoryStable = heapDriftPercent <= 30.0;
-  memoryLeakRate.add(!isMemoryStable);
-
-  check(finalRes, {
-    'heapUsed memory drift within 30% threshold': () => isMemoryStable,
-    'backend health status is ok': (r) => r.status === 200
-  });
+  // Two single heap readings swing with GC, so this drift is informational only.
+  // The verdict is soak_heap_growth_percent (steady-phase window averages, see sampleMetrics).
+  check(finalRes, { 'backend health status is ok': (r) => r.status === 200 });
 
   const initHeapMb = (initialHeap / (1024 * 1024)).toFixed(2);
   const finHeapMb = (finalHeap / (1024 * 1024)).toFixed(2);
@@ -292,11 +291,11 @@ export function teardown(data) {
 ================================================================================
 Initial heapUsed : ${initHeapMb} MB
 Final heapUsed   : ${finHeapMb} MB
-Heap Drift       : ${heapDriftPercent >= 0 ? '+' : ''}${heapDriftPercent.toFixed(2)}% (Max Threshold: +30.00%)
+Heap Drift       : ${heapDriftPercent >= 0 ? '+' : ''}${heapDriftPercent.toFixed(2)}% (single reading, informational)
 Initial RSS      : ${initRssMb} MB
 Final RSS        : ${finRssMb} MB
 RSS Drift        : ${rssDriftPercent >= 0 ? '+' : ''}${rssDriftPercent.toFixed(2)}%
-Memory Stability : ${isMemoryStable ? 'PASSED 🟢 (No memory leak detected)' : 'FAILED 🔴 (Memory leak threshold exceeded)'}
+Verdict          : see soak_heap_growth_percent (steady-phase window growth < ${HEAP_GROWTH_MAX}%)
 ================================================================================
 `);
 }
