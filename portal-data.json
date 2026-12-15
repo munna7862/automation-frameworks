@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T18:10:37.375Z",
+  "generatedAt": "2026-12-15T18:11:06.768Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "adaf874",
     "branch": "main",
     "message": "fix(ci): [Claude Duet] keep the big Allure report from losing gh-pages push races (#119)",
-    "ciRun": "30"
+    "ciRun": "74"
   },
   "kpis": {
     "totalTests": 412,
