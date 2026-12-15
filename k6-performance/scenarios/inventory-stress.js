@@ -23,7 +23,7 @@ export const options = {
     // Inventory reporting delayed endpoint throughput thresholds
     http_req_duration: [`p(95)<${P95_INV_LIMIT}`, 'p(99)<3000'],
     inventory_duration: [`p(95)<${P95_INV_LIMIT}`],
-    http_req_failed: ['rate<0.02'],
+    http_req_failed: [{ threshold: 'rate<0.02', abortOnFail: true, delayAbortEval: '10s' }],
     inventory_success_rate: ['rate>0.98']
   }
 };

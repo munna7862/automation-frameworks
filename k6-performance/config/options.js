@@ -53,7 +53,8 @@ export const topologies = {
     ],
     thresholds: {
       http_req_duration: ['p(95)<1200', 'p(99)<2500'],
-      http_req_failed: ['rate<0.05']
+      // Stop early once the API is clearly failing; latency keeps running for the report
+      http_req_failed: [{ threshold: 'rate<0.05', abortOnFail: true, delayAbortEval: '10s' }]
     }
   },
 

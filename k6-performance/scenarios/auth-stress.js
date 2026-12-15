@@ -28,7 +28,7 @@ export const options = {
     http_req_duration: [`p(95)<${P95_AUTH_LIMIT}`, 'p(99)<1500'],
     auth_login_duration: [`p(95)<${P95_AUTH_LIMIT}`, 'p(99)<1500'],
     auth_refresh_duration: ['p(95)<500'],
-    http_req_failed: ['rate<0.02'],
+    http_req_failed: [{ threshold: 'rate<0.02', abortOnFail: true, delayAbortEval: '10s' }],
     auth_error_rate: ['rate<0.02']
   }
 };
