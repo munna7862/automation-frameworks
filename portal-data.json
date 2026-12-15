@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T20:06:53.403Z",
+  "generatedAt": "2026-12-15T20:07:25.195Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "656bc36",
     "branch": "main",
     "message": "feat(infra): [Claude Duet] BuggyBooks Helm chart for kind with lint checks (US-AF-1231) (#129)",
-    "ciRun": "32"
+    "ciRun": "83"
   },
   "kpis": {
-    "totalTests": 412,
-    "totalPassed": 411,
+    "totalTests": 413,
+    "totalPassed": 412,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 287383,
+    "totalDurationMs": 285620,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 6,
-        "passed": 6,
+        "total": 7,
+        "passed": 7,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10523,
+        "durationMs": 8760,
         "passRate": "100.0%"
       },
       "highlights": [
