@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.3-FREE-CLOUD-NATIVE-PLATFORM`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1231 Helm chart done)
+**Sprint Status**: In Progress (US-AF-1231 Helm chart and US-AF-1232 shard Job done)
 **Branch**: `feat/sprint-12.3-kind-k8s-platform`
 **Depends On**: Sprint 7.1 (GHCR images), Sprint 11.1 (k6 scenarios)
 **Sprint Goal**: Demonstrate cloud-native test execution at zero cost: a Kubernetes cluster (kind) inside GitHub Actions, BuggyBooks deployed by Helm from GHCR, Playwright shards running as a Kubernetes Indexed Job, and distributed k6 load through k6-operator.
@@ -50,11 +50,11 @@ infra/images/test-runner/Dockerfile        # FROM mcr.microsoft.com/playwright:v
 - [x] `helm lint` + `helm template | kubeconform -strict` in the PR gate static job (only when `infra/k8s/**` changes). *(Its own path-filtered `k8s-lint.yml`, so other PRs don't install Helm.)*
 
 ### US-AF-1232: Test-runner image & Playwright Indexed Job (1.5 SP)
-- [ ] `infra/images/test-runner/Dockerfile` — based on the pinned Playwright image, installs **Google Chrome** (`npx playwright install chrome`), copies the repo, runs `npm ci`. Built in the workflow and loaded into kind with `kind load docker-image` (no registry push needed); optionally published to GHCR.
-- [ ] `jobs/playwright-shards.yaml` — `completionMode: Indexed`, `completions: 4`, `parallelism: 4`; the container runs
+- [x] `infra/images/test-runner/Dockerfile` — based on the pinned Playwright image, installs **Google Chrome** (`npx playwright install chrome`), copies the repo, runs `npm ci`. Built in the workflow and loaded into kind with `kind load docker-image` (no registry push needed); optionally published to GHCR. *(Same `v1.58.0-jammy` base the DOCKER nightly uses; the npm Playwright is 1.65 and installs Chrome itself.)*
+- [x] `jobs/playwright-shards.yaml` — `completionMode: Indexed`, `completions: 4`, `parallelism: 4`; the container runs
   `npx playwright test --config=src/config/playwright.config.ts --shard=$((JOB_COMPLETION_INDEX+1))/4 --reporter=blob`
-  with `ENV=DOCKER`-equivalent `BASE_URL=http://buggybooks-frontend`, `API_BASE_URL=http://buggybooks-backend:4000`.
-- [ ] Results: each pod writes its blob report to an `emptyDir` and a final `kubectl cp` (or a sidecar uploading to a shared PVC from kind's local-path provisioner) collects them. Then `npx playwright merge-reports` runs on the runner and the merged report is uploaded as an artifact + Step Summary.
+  with `ENV=DOCKER`-equivalent `BASE_URL=http://buggybooks-frontend`, `API_BASE_URL=http://buggybooks-backend:4000`. *(Built as one release per shard plus a port-proxy sidecar, so each shard keeps `ENV=DOCKER` with `localhost:5173`/`localhost:4000` pointing at its own isolated release, and the existing `ci-localhost` frontend image works without a new `k8s` tag.)*
+- [x] Results: each pod writes its blob report to an `emptyDir` and a final `kubectl cp` (or a sidecar uploading to a shared PVC from kind's local-path provisioner) collects them. Then `npx playwright merge-reports` runs on the runner and the merged report is uploaded as an artifact + Step Summary.
 
 ### US-AF-1233: Distributed load with k6-operator (1 SP)
 - [ ] Install k6-operator (pinned release manifest or Helm chart `grafana/k6-operator`).
@@ -89,9 +89,9 @@ kind delete cluster --name buggybooks
 
 - [x] Helm chart passes `helm lint` and `kubeconform -strict`; resources and probes set.
 - [ ] Test-runner image uses **Google Chrome** and the pinned Playwright version (1.58.0) matching `package.json`.
-- [ ] Shard math correct (`JOB_COMPLETION_INDEX` is 0-based → `+1`).
-- [ ] No secrets baked into images; the Secret is created at install time.
-- [ ] The workflow always collects diagnostics (events, logs) on failure and deletes the cluster at the end.
+- [x] Shard math correct (`JOB_COMPLETION_INDEX` is 0-based → `+1`).
+- [x] No secrets baked into images; the Secret is created at install time.
+- [x] The workflow always collects diagnostics (events, logs) on failure and deletes the cluster at the end.
 - [ ] Total Playwright test count across shards equals the non-k8s run (110, or the documented exclusions).
 
 ---

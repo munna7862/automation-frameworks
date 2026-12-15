@@ -1,0 +1,131 @@
+# ==============================================================================
+# Playwright regression as a Kubernetes Indexed Job (Sprint 12.3, US-AF-1232).
+#
+# Four pods, one per shard. Each pod talks only to its own BuggyBooks release
+# (buggybooks-0 ... buggybooks-3, installed from charts/buggybooks), so shards never share
+# state, exactly like the DOCKER nightly's per-shard containers. A port-proxy sidecar maps
+# localhost:4000 and localhost:5173 to that release, so the suite runs unchanged in DOCKER
+# mode. Results go to /results/shard-N on the kind node, which kind-config.yaml mounts
+# from the runner. The test container always exits 0 and records the real exit code in
+# /results/shard-N/exit-code, so every shard's report is collected; the workflow decides
+# pass or fail from the merged report.
+# ==============================================================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: playwright-shards
+  labels:
+    app.kubernetes.io/name: playwright-shards
+    app.kubernetes.io/part-of: buggybooks-tests
+spec:
+  completionMode: Indexed
+  completions: 4
+  parallelism: 4
+  backoffLimit: 0
+  activeDeadlineSeconds: 2400
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: playwright-shards
+        app.kubernetes.io/part-of: buggybooks-tests
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      initContainers:
+        # Native sidecar (restartPolicy: Always): starts first, stays up while the tests run,
+        # and is stopped when the test container finishes.
+        - name: port-proxy
+          image: af-test-runner:local
+          imagePullPolicy: Never
+          restartPolicy: Always
+          env:
+            - name: SHARD_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+          command:
+            - sh
+            - -c
+            - >-
+              exec node infra/images/test-runner/port-proxy.js
+              "4000=buggybooks-${SHARD_INDEX}-backend:4000"
+              "5173=buggybooks-${SHARD_INDEX}-frontend:80"
+          startupProbe:
+            exec:
+              command:
+                - node
+                - -e
+                - >-
+                  const n=require('net');let ok=0;for(const p of [4000,5173]){n.connect(p,'127.0.0.1')
+                  .on('connect',function(){this.destroy();if(++ok===2)process.exit(0)})
+                  .on('error',()=>process.exit(1))}
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+      containers:
+        - name: playwright
+          image: af-test-runner:local
+          imagePullPolicy: Never
+          env:
+            - name: SHARD_TOTAL
+              value: '4'
+            - name: ENV
+              value: DOCKER
+            - name: TARGET_ENV
+              value: DOCKER
+            - name: BASE_URL
+              value: http://localhost:5173
+            - name: API_BASE_URL
+              value: http://localhost:4000
+            - name: TZ
+              value: Australia/Adelaide
+            - name: CI
+              value: 'true'
+          command:
+            - bash
+            - -c
+            - |
+              set -uo pipefail
+              SHARD=$((JOB_COMPLETION_INDEX + 1))
+              OUT="/results/shard-${SHARD}"
+              mkdir -p "${OUT}/blob"
+              cd /app/playwright-e2e
+              echo "Shard ${SHARD}/${SHARD_TOTAL} against buggybooks-${JOB_COMPLETION_INDEX}"
+              npx playwright test --config=src/config/playwright.config.ts \
+                --shard="${SHARD}/${SHARD_TOTAL}" --workers=2 2>&1 | tee "${OUT}/output.log"
+              echo "${PIPESTATUS[0]}" > "${OUT}/exit-code"
+              cp -r blob-report/. "${OUT}/blob/" 2>/dev/null || true
+              cp test-results/results.json "${OUT}/results.json" 2>/dev/null || true
+              echo "Shard ${SHARD} finished with exit code $(cat "${OUT}/exit-code")"
+              exit 0
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 3Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: results
+              mountPath: /results
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: results
+          hostPath:
+            path: /results
+            type: DirectoryOrCreate
+        # Chrome needs more shared memory than the container default.
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
