@@ -65,3 +65,12 @@ Classify before editing:
 5. Run `npm run finalize-spec -- <target-spec-path> run`. For intermittent failures, rerun repeatedly without adding arbitrary sleeps.
 6. Stop after three unsuccessful repair iterations and report the blocker with evidence.
 7. Report root cause, evidence used, fix location, changed files, commands, result, and confidence.
+
+## CI healer (same guardrails)
+
+The `AI Test Healer` workflow (`.github/workflows/healer.yml`, Sprint 12.2) heals one spec in CI with the prompt in `.github/prompts/test-healer.prompt.md`. Use that prompt's rules here too, so interactive and CI healing behave the same:
+
+- Change only the failing spec or existing page objects under `playwright-e2e/src/pages/`; never create, delete or rename files. `scripts/ai/heal.ts` rejects any other diff.
+- Keep the change small (the CI healer caps it at 60 changed lines).
+- Never weaken an assertion, skip a test or add hard waits; a product, environment or intentional bug gets no fix.
+- A fix counts only after lint, typecheck and 5 passing runs in a row with `--retries=0`, and it goes up as a draft PR for a person to review.
