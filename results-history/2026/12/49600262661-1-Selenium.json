@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "runId": "49600262661",
+  "runAttempt": 1,
+  "workflow": "Selenium Automation CI",
+  "project": "all",
+  "targetEnv": "DOCKER",
+  "commit": "f5670cb",
+  "branch": "main",
+  "event": "push",
+  "framework": "selenium",
+  "startedAt": "2026-12-15T17:18:30.598Z",
+  "durationMs": 6537,
+  "tests": [
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
+      "title": "TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 620
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1330
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "title": "TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2548
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 873
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
+      "title": "TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 948
+    }
+  ]
+}
