@@ -2,8 +2,18 @@ import { expect } from '@playwright/test';
 import { test } from '../../../core/base/base.fixture';
 import { envConfig } from '../../../config/env.config';
 import TestData from '../../../test-data/ui/WebSockets/Test_008_WebSocketResilienceValidation.json';
+import { BookstoreEvent, SocketEventInjector } from '../../../core/network/socket-event.injector';
 
 const CONFIG_URL = `${envConfig.apiBaseUrl}/api/test/config`;
+
+function buildEvent(type: BookstoreEvent['type'], message: string): BookstoreEvent {
+  return {
+    id: `evt-test-${type}-${Date.now()}`,
+    type,
+    message,
+    timestamp: new Date().toISOString()
+  };
+}
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -51,48 +61,53 @@ test.describe('WebSockets Event & Resilience Suite', () => {
   });
 
   test('WS_EVENT_02: Hot-Toast Alert Trigger @regression', async ({
-    signUpPage,
-    catalogPage,
-    cartPage,
-    checkoutPage,
     notificationCenter,
     commonFunctions,
     page
   }) => {
-    const testUser = TestData.USER_PREFIX + commonFunctions.generateRandomString(5);
+    // The backend broadcasts bookstore-event from a random 8 s timer, so the purchase/sale
+    // event is pushed through the proxied socket at a known moment instead of waited for.
+    const socket = new SocketEventInjector(page);
+    const runId = commonFunctions.generateRandomString(6);
+    const purchase = TestData.TOAST_EVENTS.PURCHASE.replace('{runId}', runId);
+    const sale = TestData.TOAST_EVENTS.SALE.replace('{runId}', runId);
+    const views = TestData.TOAST_EVENTS.VIEWS.replace('{runId}', runId);
 
-    await test.step('Register new user and navigate to catalog', async () => {
+    await test.step('Proxy the Socket.IO connection and open the home page', async () => {
+      await socket.attach();
       await page.goto(envConfig.baseUrl);
-      await signUpPage.clickSignUp();
-      await signUpPage.registerNewUser(
-        `Full ${testUser}`,
-        testUser,
-        TestData.PASSWORD,
-        TestData.PASSWORD
-      );
-    });
-
-    await test.step('Add first book to cart and proceed to checkout', async () => {
-      await page.goto(envConfig.baseUrl);
-      await catalogPage.addBookToCart(1);
-      await cartPage.openCart();
-      await cartPage.clickProceedToCheckout();
-    });
-
-    await test.step('Complete purchase checkout form', async () => {
-      await checkoutPage.completePaymentSuccessfully(
-        TestData.SHIPPING_DATA.firstName,
-        TestData.SHIPPING_DATA.lastName,
-        TestData.SHIPPING_DATA.cardNumber,
-        'Thank you for your order'
-      );
-    });
-
-    await test.step('Verify purchase event hot-toast alert is displayed', async () => {
       await commonFunctions.verifyValue(
-        await notificationCenter.isToastNotificationVisible(),
+        await notificationCenter.isStatusConnected(),
+        true,
+        'Verifying WebSocket status dot is connected before injecting events'
+      );
+      await socket.waitForUpgrade();
+    });
+
+    await test.step('Purchase event renders a hot-toast alert', async () => {
+      await socket.emitBookstoreEvent(buildEvent('purchase', purchase));
+      await commonFunctions.verifyValue(
+        await notificationCenter.isToastWithTextVisible(purchase),
         true,
         'Verifying hot-toast alert banner is rendered for purchase socket event'
+      );
+    });
+
+    await test.step('Sale event renders a hot-toast alert', async () => {
+      await socket.emitBookstoreEvent(buildEvent('sale', sale));
+      await commonFunctions.verifyValue(
+        await notificationCenter.isToastWithTextVisible(sale),
+        true,
+        'Verifying hot-toast alert banner is rendered for sale socket event'
+      );
+    });
+
+    await test.step('Views event does not render a hot-toast alert', async () => {
+      await socket.emitBookstoreEvent(buildEvent('views', views));
+      await commonFunctions.verifyValue(
+        await notificationCenter.isToastWithTextVisible(views, 3000),
+        false,
+        'Verifying no hot-toast alert is rendered for a views socket event'
       );
     });
   });

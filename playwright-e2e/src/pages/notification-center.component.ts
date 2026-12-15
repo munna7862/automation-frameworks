@@ -70,4 +70,18 @@ export class NotificationCenterComponent extends BasePage {
       return false;
     }
   }
+
+  /** Visible react-hot-toast whose text contains the given message (e.g. a purchase alert). */
+  public async isToastWithTextVisible(text: string, timeoutMs = 10000): Promise<boolean> {
+    try {
+      await this.page
+        .locator('div[role="status"]')
+        .filter({ hasText: text })
+        .first()
+        .waitFor({ state: 'visible', timeout: timeoutMs });
+      return true;
+    } catch {
+      return false;
+    }
+  }
 }
