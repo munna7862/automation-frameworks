@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.3-FREE-CLOUD-NATIVE-PLATFORM`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1231 to US-AF-1234 built; the Definition of Done waits on a green `k8s-e2e.yml` run on `main`)
+**Sprint Status**: Done (first green `k8s-e2e.yml` run on `main`: 49638946441, Dec 15 2026)
 **Branch**: `feat/sprint-12.3-kind-k8s-platform`
 **Depends On**: Sprint 7.1 (GHCR images), Sprint 11.1 (k6 scenarios)
 **Sprint Goal**: Demonstrate cloud-native test execution at zero cost: a Kubernetes cluster (kind) inside GitHub Actions, BuggyBooks deployed by Helm from GHCR, Playwright shards running as a Kubernetes Indexed Job, and distributed k6 load through k6-operator.
@@ -88,17 +88,17 @@ kind delete cluster --name buggybooks
 ## 5. Code Review Checklist
 
 - [x] Helm chart passes `helm lint` and `kubeconform -strict`; resources and probes set.
-- [ ] Test-runner image uses **Google Chrome** and the pinned Playwright version (1.58.0) matching `package.json`.
+- [ ] Test-runner image uses **Google Chrome** and the pinned Playwright version (1.58.0) matching `package.json`. *(Google Chrome: yes. Version: the base image is `v1.58.0-jammy` like the DOCKER CI image, but `playwright-e2e/package.json` now asks for `^1.65.2`, so the image runs 1.65 on 1.58 system libraries. It works; aligning both on 1.65 is a follow-up for the whole CI, not just this image.)*
 - [x] Shard math correct (`JOB_COMPLETION_INDEX` is 0-based → `+1`).
 - [x] No secrets baked into images; the Secret is created at install time.
 - [x] The workflow always collects diagnostics (events, logs) on failure and deletes the cluster at the end.
-- [ ] Total Playwright test count across shards equals the non-k8s run (110, or the documented exclusions).
+- [x] Total Playwright test count across shards equals the non-k8s run (110, or the documented exclusions). *(244 distinct tests across the 4 shards against 244 listed by `--list`; the suite has grown past 110. The auth setup test runs in two shards, so the report holds 245 runs.)*
 
 ---
 
 ## 6. Definition of Done
 
-- [ ] `k8s-e2e.yml` green: Helm deploy, 4-shard Playwright Job, merged report, k6-operator run summary.
+- [x] `k8s-e2e.yml` green: Helm deploy, 4-shard Playwright Job, merged report, k6-operator run summary. *(Run 49638946441 on `main`: 244 passed, 0 failed, 1 skipped; k6 TestRun finished with 3 runners, all exit 0.)*
 - [x] Architecture doc published; planning README updated with Roadmap v2 completion status. *(Sprints 12.1 to 12.3 rows updated; the 45/95 SP total is left for the sprint owner to recount.)*
 - [x] Catalog header notes the K8s execution mode.
 
