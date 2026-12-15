@@ -39,6 +39,11 @@ export class CartPage extends BasePage {
     super(page);
   }
 
+  /** The cart page's main region: item rows, total and checkout button (component snapshots). */
+  public getCartSummaryRegion(): Locator {
+    return this.page.getByRole('main');
+  }
+
   // Actions and Interaction Methods
   public async clickCartLink(): Promise<void> {
     await this.ensureNavElementVisible(this.cartLink);

@@ -1,0 +1,10 @@
+/*
+ * Applied only while Test_011_ComponentSnapshots takes its screenshots (`stylePath`).
+ * The sticky nav bar can sit over an element that the screenshot scrolls under it, and the
+ * live bookstore toasts slide in over the cart at unpredictable times.
+ */
+header.glass-nav,
+div:has(> div[role='status']),
+div[role='status'] {
+  visibility: hidden !important;
+}
