@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T18:11:35.168Z",
+  "generatedAt": "2026-12-15T18:11:16.235Z",
   "windowDays": 30,
   "runCount": 11,
   "frameworks": [
@@ -32,10 +32,10 @@
     "playwright": [
       {
         "date": "2026-12-15",
-        "passed": 331,
+        "passed": 407,
         "failed": 0,
         "flaky": 0,
-        "total": 331,
+        "total": 407,
         "passRate": 1
       }
     ]
