@@ -105,7 +105,7 @@ test('playwright adapter can keep one project only', () => {
 });
 
 test('allure adapter: groups retries by historyId and ignores other files', () => {
-  const run = fromAllure(readAllureDir(fixture('allure-results')), 'selenium', meta);
+  const run = fromAllure(readAllureDir(fixture('allure-sample')), 'selenium', meta);
   assert.equal(run.tests.length, 3);
   const byId = Object.fromEntries(run.tests.map((t) => [t.id, t]));
   assert.equal(byId['SEL-CAT-01'].status, 'passed');
