@@ -1,0 +1,31 @@
+{
+  "BOOK_ID": 1,
+  "NAV_LINKS": ["Catalog", "Login", "Sign Up"],
+  "VIEWPORTS": [
+    {
+      "id": "UI-RESP-01",
+      "label": "desktop 1440x900",
+      "width": 1440,
+      "height": 900,
+      "collapsed": false
+    },
+    {
+      "id": "UI-RESP-02",
+      "label": "tablet 1024x768",
+      "width": 1024,
+      "height": 768,
+      "collapsed": false
+    },
+    {
+      "id": "UI-RESP-03",
+      "label": "mobile 390x844",
+      "width": 390,
+      "height": 844,
+      "collapsed": true
+    }
+  ],
+  "MOBILE": {
+    "width": 390,
+    "height": 844
+  }
+}

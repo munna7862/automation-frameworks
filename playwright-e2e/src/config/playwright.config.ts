@@ -94,6 +94,10 @@ export default defineConfig({
             style: { background: '#fd7e14', color: '#fff' },
             description: 'Core Web Vitals Budgets'
           },
+          responsive: {
+            style: { background: '#20c997', color: '#fff' },
+            description: 'Chrome Viewport Layouts'
+          },
           quarantine: {
             style: { background: '#6c757d', color: '#fff' },
             description: 'Quarantined Tests'
