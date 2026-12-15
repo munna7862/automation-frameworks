@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T03:43:57.394Z",
+  "generatedAt": "2026-12-15T03:44:36.919Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "5105ee3",
     "branch": "main",
     "message": "fix(ci): publish gh-pages reports with a rebuild-and-retry loop (#97)",
-    "ciRun": "19"
+    "ciRun": "20"
   },
   "kpis": {
     "totalTests": 846,
