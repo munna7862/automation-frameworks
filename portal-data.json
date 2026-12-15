@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T21:58:32.392Z",
+  "generatedAt": "2026-12-15T21:59:11.183Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "e423699",
     "branch": "main",
     "message": "test(playwright): [Claude Duet] component snapshots with baselines, Sprint 10.2 ticks (#140)",
-    "ciRun": "77"
+    "ciRun": "76"
   },
   "kpis": {
     "totalTests": 416,
