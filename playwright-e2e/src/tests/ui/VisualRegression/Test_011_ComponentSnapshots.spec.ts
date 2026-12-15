@@ -25,10 +25,18 @@ const TestData = require(
 const CONFIG_URL = `${envConfig.apiBaseUrl}/api/test/config`;
 const RESET_URL = `${envConfig.apiBaseUrl}/api/test/reset`;
 
+// Hidden only while the screenshot is taken: the sticky nav bar can sit over an element that
+// the screenshot scrolls under it, and toasts slide in over the cart at unpredictable times.
+const SNAPSHOT_STYLE = [
+  'header.glass-nav { visibility: hidden !important; }',
+  'div:has(> div[role="status"]), div[role="status"] { visibility: hidden !important; }'
+].join('\n');
+
 const SNAPSHOT_OPTIONS = {
   maxDiffPixelRatio: 0.05,
   threshold: 0.2,
-  animations: 'disabled'
+  animations: 'disabled',
+  style: SNAPSHOT_STYLE
 } as const;
 
 async function ensureVisualChaosOff(request: APIRequestContext): Promise<void> {
