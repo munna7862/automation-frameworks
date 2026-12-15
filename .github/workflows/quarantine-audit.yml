@@ -67,6 +67,33 @@ jobs:
         run: |
           npm run test:quarantine:audit
 
+      # Sprint 12.1 (US-AF-1212): new candidates come from the published flakiness index.
+      - name: Suggest New Quarantine Candidates
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          OWNER="${GITHUB_REPOSITORY%/*}"
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          DATA_URL="https://${OWNER}.github.io/${REPO_NAME}/analytics-data.json"
+          {
+            echo "## 🧪 New Quarantine Candidates (flakiness index > 10%)"
+            if curl -fsSL --max-time 30 "$DATA_URL" -o analytics-data.json; then
+              COUNT=$(jq '.quarantineCandidates | length' analytics-data.json)
+              if [ "$COUNT" = "0" ]; then
+                echo "No new candidates in the last $(jq '.windowDays' analytics-data.json) days."
+              else
+                echo "| Test | Framework | Flaky / runs | Index |"
+                echo "| :--- | :--- | ---: | ---: |"
+                jq -r '.quarantineCandidates[] | "| `\(.id)` \(.title | gsub("[|`]"; " ")) | \(.framework) | \(.flakyRuns) / \(.runs) | \((.index * 1000 | round) / 10)% |"' analytics-data.json
+                echo ""
+                echo "Tag a candidate with \`@quarantine\` only after checking its failures; see the [analytics page](https://${OWNER}.github.io/${REPO_NAME}/analytics.html)."
+              fi
+            else
+              echo "Analytics data is not published yet; it appears after the next nightly regression run."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload Quarantine Audit Artifacts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1

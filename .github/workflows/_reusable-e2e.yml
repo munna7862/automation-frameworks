@@ -681,6 +681,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: scripts/publish-gh-pages.sh analytics-results results-history
 
+      # Sprint 12.1 (US-AF-1212): KPIs for docs/portal/analytics.html, from the published
+      # history plus this run's own records. The portal deploy below publishes the result.
+      - name: Compute Analytics KPIs
+        continue-on-error: true
+        shell: bash
+        run: |
+          HISTORY_DIR="$(mktemp -d)"
+          if [ -d gh-pages-branch/results-history ]; then cp -a gh-pages-branch/results-history/. "$HISTORY_DIR/"; fi
+          if [ -d analytics-results ]; then cp -a analytics-results/. "$HISTORY_DIR/"; fi
+          npx tsx scripts/analytics/compute-kpis.ts --history "$HISTORY_DIR" --out docs/portal/analytics-data.json
+
       - name: Generate Portal Metadata
         shell: bash
         run: |

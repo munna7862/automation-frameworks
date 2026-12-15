@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T06:00:00.000Z",
+  "windowDays": 30,
+  "runCount": 10,
+  "frameworks": ["playwright", "selenium", "wdio"],
+  "passRateTrend": {
+    "playwright": [
+      {
+        "date": "2026-12-05",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-06",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-07",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-08",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-09",
+        "passed": 19,
+        "failed": 1,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 0.95
+      },
+      {
+        "date": "2026-12-10",
+        "passed": 19,
+        "failed": 1,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 0.95
+      },
+      {
+        "date": "2026-12-11",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-12",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-13",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-14",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      }
+    ],
+    "selenium": [
+      {
+        "date": "2026-12-05",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-06",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-07",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-08",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-09",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-10",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-11",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-12",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-13",
+        "passed": 19,
+        "failed": 1,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 0.95
+      },
+      {
+        "date": "2026-12-14",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      }
+    ],
+    "wdio": [
+      {
+        "date": "2026-12-05",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-06",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-07",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-08",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-09",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-10",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-11",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-12",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-13",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "total": 20,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-14",
+        "passed": 19,
+        "failed": 0,
+        "flaky": 1,
+        "total": 20,
+        "passRate": 1
+      }
+    ]
+  },
+  "flakiness": [
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "playwright",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    },
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "selenium",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    },
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "wdio",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    }
+  ],
+  "quarantineCandidates": [
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "playwright",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    },
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "selenium",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    },
+    {
+      "id": "SYN-03",
+      "title": "Synthetic test 3",
+      "framework": "wdio",
+      "runs": 10,
+      "flakyRuns": 4,
+      "index": 0.4
+    }
+  ],
+  "mttr": {
+    "meanHours": 36,
+    "open": false,
+    "incidents": [
+      {
+        "workflow": "Nightly Regression",
+        "redAt": "2026-12-09T03:00:00.000Z",
+        "greenAt": "2026-12-11T03:00:00.000Z",
+        "hours": 48
+      },
+      {
+        "workflow": "Nightly Regression",
+        "redAt": "2026-12-13T03:00:00.000Z",
+        "greenAt": "2026-12-14T03:00:00.000Z",
+        "hours": 24
+      }
+    ]
+  },
+  "slowest": [
+    {
+      "id": "SYN-20",
+      "title": "Synthetic test 20",
+      "framework": "playwright",
+      "avgMs": 8045,
+      "runs": 10
+    },
+    {
+      "id": "SYN-20",
+      "title": "Synthetic test 20",
+      "framework": "selenium",
+      "avgMs": 8045,
+      "runs": 10
+    },
+    {
+      "id": "SYN-20",
+      "title": "Synthetic test 20",
+      "framework": "wdio",
+      "avgMs": 8045,
+      "runs": 10
+    },
+    {
+      "id": "SYN-19",
+      "title": "Synthetic test 19",
+      "framework": "playwright",
+      "avgMs": 7645,
+      "runs": 10
+    },
+    {
+      "id": "SYN-19",
+      "title": "Synthetic test 19",
+      "framework": "selenium",
+      "avgMs": 7645,
+      "runs": 10
+    },
+    {
+      "id": "SYN-19",
+      "title": "Synthetic test 19",
+      "framework": "wdio",
+      "avgMs": 7645,
+      "runs": 10
+    },
+    {
+      "id": "SYN-18",
+      "title": "Synthetic test 18",
+      "framework": "playwright",
+      "avgMs": 7245,
+      "runs": 10
+    },
+    {
+      "id": "SYN-18",
+      "title": "Synthetic test 18",
+      "framework": "selenium",
+      "avgMs": 7245,
+      "runs": 10
+    },
+    {
+      "id": "SYN-18",
+      "title": "Synthetic test 18",
+      "framework": "wdio",
+      "avgMs": 7245,
+      "runs": 10
+    },
+    {
+      "id": "SYN-17",
+      "title": "Synthetic test 17",
+      "framework": "playwright",
+      "avgMs": 6845,
+      "runs": 10
+    }
+  ],
+  "topErrors": [
+    {
+      "signature": "expect(received).toBe(expected)",
+      "category": "product-defect",
+      "count": 2,
+      "tests": 1
+    },
+    {
+      "signature": "Error: connect ECONNREFUSED <ip>:<n>",
+      "category": "environment",
+      "count": 1,
+      "tests": 1
+    }
+  ],
+  "quarantine": {
+    "policyDays": 14,
+    "tests": [
+      {
+        "file": "playwright-e2e/src/tests/ui/Test_099_Synthetic.spec.ts",
+        "line": 12,
+        "title": "SYN-99 synthetic quarantined test @quarantine",
+        "since": "2026-11-20T00:00:00.000Z",
+        "ageDays": 25,
+        "overPolicy": true
+      }
+    ]
+  },
+  "a11y": null,
+  "security": null
+}
