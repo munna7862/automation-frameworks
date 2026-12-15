@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T15:46:44.599Z",
+  "generatedAt": "2026-12-15T15:57:16.410Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "6a07d9e",
+    "commit": "0c1ef00",
     "branch": "main",
-    "message": "chore(ci): bump the github-actions group across 1 directory with 9 updates (#96)",
-    "ciRun": "20"
+    "message": "fix(deps): [Claude Duet] upgrade zod to v4 and migrate env schema (#100)",
+    "ciRun": "53"
   },
   "kpis": {
     "totalTests": 396,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 392836,
+    "totalDurationMs": 305869,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 179699,
+        "durationMs": 90888,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 8363,
+        "durationMs": 8584,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 9774,
+        "durationMs": 11397,
         "passRate": "100.0%"
       },
       "highlights": [
