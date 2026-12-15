@@ -1,0 +1,20 @@
+[2026-12-16 03:41:09] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797354669559-bed139b4
+[2026-12-16 03:41:09] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:41:09] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:10] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:10] INFO: Entering username: estel_w2_mxoykaxi_9d1d5c_2
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:10] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:10] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:11] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:11] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:11] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:41:13] INFO: Captured 48 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Performance-Test_001_CoreW-81b9b--budgets-perf-ui-regression-chrome/network-log.json
+[2026-12-16 03:41:13] INFO: Cleaned up ephemeral test session: pw-w2-1-1797354669559-bed139b4
