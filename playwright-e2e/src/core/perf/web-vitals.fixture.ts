@@ -80,6 +80,19 @@ export class WebVitals {
     this.installed = true;
   }
 
+  /**
+   * Pushes the page down by inserting a block of `heightPx` at the top of <body>, the way a
+   * late cookie banner or ad slot does. Used to prove the CLS budget catches real shifts.
+   */
+  public async simulateLateContent(heightPx: number): Promise<void> {
+    await this.page.evaluate((height) => {
+      const block = document.createElement('div');
+      block.setAttribute('data-testid', 'cls-probe-late-content');
+      block.style.height = `${height}px`;
+      document.body.prepend(block);
+    }, heightPx);
+  }
+
   /** Reads the vitals of the current page so far, plus CDP heap and layout metrics. */
   public async read(): Promise<VitalsSample> {
     const vitals = await this.page.evaluate(() => {
