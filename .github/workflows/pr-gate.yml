@@ -58,6 +58,10 @@ jobs:
         id: ai_context
         run: npm run test:ai
 
+      - name: k6 Report Unit Tests
+        id: k6_unit
+        run: npm test --workspace=k6-performance
+
       - name: OpenAPI Specification Lint & Drift Gate
         id: openapi
         run: |
@@ -75,6 +79,7 @@ jobs:
           echo "- **Dual-Catalog Parity**: ${{ steps.catalog.outcome == 'success' && '✅ 100% byte-for-byte verified (docs vs playwright-e2e)' || '❌ Out of sync' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Results Analytics**: ${{ steps.analytics.outcome == 'success' && '✅ Normaliser and classifier tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **AI Failure Context**: ${{ steps.ai_context.outcome == 'success' && '✅ Collector and redaction tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **k6 Report Helpers**: ${{ steps.k6_unit.outcome == 'success' && '✅ Summary handler, HTML reporter and history tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **OpenAPI 3.1 Spec**: ${{ steps.openapi.outcome == 'success' && '✅ Lint clean (Redocly) and zero drift' || '❌ Drift or lint failure' }}" >> $GITHUB_STEP_SUMMARY
 
   commitlint:

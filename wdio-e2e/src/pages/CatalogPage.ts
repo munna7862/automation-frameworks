@@ -252,6 +252,7 @@ export class CatalogPage extends BasePage {
     const button = $('button[id^="add-to-cart-"]');
     await this.waitForClickable(button);
     await this.doClick(button, 'Adding the matching book to the cart');
-    await this.waitForVisible($('//*[normalize-space()="Added to cart!"]'), 15000);
+    // The app disables this button until the cart request settles.
+    await button.waitForEnabled({ timeout: 15000 });
   }
 }

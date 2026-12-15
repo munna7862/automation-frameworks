@@ -53,7 +53,8 @@ export const topologies = {
     ],
     thresholds: {
       http_req_duration: ['p(95)<1200', 'p(99)<2500'],
-      http_req_failed: ['rate<0.05']
+      // Stop early once the API is clearly failing; latency keeps running for the report
+      http_req_failed: [{ threshold: 'rate<0.05', abortOnFail: true, delayAbortEval: '10s' }]
     }
   },
 
@@ -105,4 +106,39 @@ export function getStandardHeaders(sessionId = 'k6-perf-vu', bypassChaos = true)
   }
 
   return headers;
+}
+
+/**
+ * Stable request names for per-endpoint tags and thresholds (Sprint 11.1, US-AF-1112).
+ * k6 groups URLs by this `name` tag, so query strings and ids don't split the metrics.
+ */
+export const ENDPOINTS = {
+  catalog: 'GET /api/books',
+  search: 'GET /api/books?q',
+  detail: 'GET /api/books/:id'
+};
+
+/**
+ * Returns request params with the k6 `name` tag set.
+ *
+ * @param {Object} params Existing request params (headers etc.)
+ * @param {string} name One of the ENDPOINTS values
+ * @returns {Object} New params object with tags.name set
+ */
+export function withEndpointTag(params, name) {
+  return Object.assign({}, params, { tags: Object.assign({}, params.tags, { name }) });
+}
+
+/**
+ * Builds per-endpoint p95 thresholds, e.g. 'http_req_duration{name:GET /api/books}'.
+ *
+ * @param {Object<string, string|number>} limitsByName Map of endpoint name to p95 limit in ms
+ * @returns {Object} k6 thresholds entries
+ */
+export function endpointThresholds(limitsByName) {
+  const thresholds = {};
+  for (const name of Object.keys(limitsByName)) {
+    thresholds[`http_req_duration{name:${name}}`] = [`p(95)<${limitsByName[name]}`];
+  }
+  return thresholds;
 }

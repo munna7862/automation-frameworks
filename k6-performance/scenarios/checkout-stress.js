@@ -32,7 +32,7 @@ export const options = {
   },
   thresholds: {
     // TC-PERF-004: Checkout Chaos k6 Resilience (< 2000ms p95)
-    checkout_crashes_total: ['count==0'],
+    checkout_crashes_total: [{ threshold: 'count==0', abortOnFail: true, delayAbortEval: '10s' }],
     checkout_overselling_count: ['count==0'],
     checkout_duration: ['p(95)<2000'],
     checkout_contention_duration: ['p(95)<1500']
