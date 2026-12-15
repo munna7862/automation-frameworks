@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T17:06:23.049Z",
+  "generatedAt": "2026-12-15T17:13:34.223Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "cdb8dcc",
+    "commit": "aea576a",
     "branch": "main",
-    "message": "ci(ci): [Claude Duet] collect normalised results and publish the results history (#115)",
-    "ciRun": "72"
+    "message": "feat(utils): [Claude Duet] Sprint 12.1 analytics KPIs and portal analytics page (#116)",
+    "ciRun": "27"
   },
   "kpis": {
     "totalTests": 529,
@@ -22,7 +22,7 @@
     "totalSkipped": 2,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 325387,
+    "totalDurationMs": 330193,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,12 +89,12 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 5,
-        "passed": 5,
+        "total": 184,
+        "passed": 183,
         "failed": 0,
-        "skipped": 0,
-        "durationMs": 6497,
-        "passRate": "100.0%"
+        "skipped": 1,
+        "durationMs": 61945,
+        "passRate": "99.5%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
@@ -113,12 +113,12 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 184,
-        "passed": 183,
+        "total": 5,
+        "passed": 5,
         "failed": 0,
-        "skipped": 1,
-        "durationMs": 61945,
-        "passRate": "99.5%"
+        "skipped": 0,
+        "durationMs": 11303,
+        "passRate": "100.0%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",

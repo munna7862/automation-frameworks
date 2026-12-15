@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T17:13:34.135Z",
+  "windowDays": 30,
+  "runCount": 4,
+  "frameworks": [
+    "selenium",
+    "wdio"
+  ],
+  "passRateTrend": {
+    "selenium": [
+      {
+        "date": "2026-12-15",
+        "passed": 193,
+        "failed": 0,
+        "flaky": 0,
+        "total": 193,
+        "passRate": 1
+      }
+    ],
+    "wdio": [
+      {
+        "date": "2026-12-15",
+        "passed": 5,
+        "failed": 0,
+        "flaky": 0,
+        "total": 5,
+        "passRate": 1
+      }
+    ]
+  },
+  "flakiness": [],
+  "quarantineCandidates": [],
+  "mttr": {
+    "meanHours": null,
+    "open": false,
+    "incidents": []
+  },
+  "slowest": [
+    {
+      "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
+      "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
+      "framework": "selenium",
+      "avgMs": 41104,
+      "runs": 1
+    },
+    {
+      "id": "UI-A11Y-03",
+      "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 30033,
+      "runs": 1
+    },
+    {
+      "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
+      "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
+      "framework": "selenium",
+      "avgMs": 24682,
+      "runs": 1
+    },
+    {
+      "id": "UI-A11Y-01",
+      "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 10291,
+      "runs": 1
+    },
+    {
+      "id": "UI-KBD-01",
+      "title": "UI-KBD-01: Login, add to cart and checkout with the keyboard only @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 9589,
+      "runs": 1
+    },
+    {
+      "id": "UI-A11Y-04",
+      "title": "UI-A11Y-04: Account pages and notification centre pass WCAG 2.2 AA scan @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 7764,
+      "runs": 1
+    },
+    {
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "framework": "wdio",
+      "avgMs": 5797,
+      "runs": 1
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "framework": "wdio",
+      "avgMs": 5432,
+      "runs": 1
+    },
+    {
+      "id": "UI-A11Y-02",
+      "title": "UI-A11Y-02: Login error state passes WCAG 2.2 AA scan @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 4845,
+      "runs": 1
+    },
+    {
+      "id": "UI-KBD-02",
+      "title": "UI-KBD-02: Catalog has no keyboard traps @regression @a11y",
+      "framework": "selenium",
+      "avgMs": 3886,
+      "runs": 1
+    }
+  ],
+  "topErrors": [],
+  "quarantine": {
+    "policyDays": 14,
+    "tests": []
+  },
+  "a11y": null,
+  "security": null
+}
