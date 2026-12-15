@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T16:46:38.799Z",
+  "generatedAt": "2026-12-15T16:55:14.624Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "5344ead",
+    "commit": "d4480c9",
     "branch": "main",
-    "message": "feat(playwright): [Claude Duet] Chrome viewport matrix for catalog layout (#108)",
-    "ciRun": "61"
+    "message": "chore(deps): bump the minor-and-patch group across 1 directory with 20 updates (#109)",
+    "ciRun": "46"
   },
   "kpis": {
-    "totalTests": 396,
-    "totalPassed": 395,
+    "totalTests": 404,
+    "totalPassed": 403,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 292199,
+    "totalDurationMs": 272286,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,11 +38,11 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 230,
-        "passed": 229,
+        "total": 238,
+        "passed": 237,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 77939,
+        "durationMs": 58026,
         "passRate": "99.6%"
       },
       "highlights": [
