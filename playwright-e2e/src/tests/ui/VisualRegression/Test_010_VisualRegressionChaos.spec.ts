@@ -33,6 +33,12 @@ test.describe('Visual Regression & Layout Chaos Suite', () => {
     ({ browserName, isMobile }) => browserName !== 'chromium' || isMobile,
     'Visual baseline comparison currently calibrated for Desktop Chromium'
   );
+  // Baselines are Linux-only (no platform suffix). Fonts and anti-aliasing differ on
+  // macOS and Windows, so compare there only through `npm run visual:update`'s container.
+  test.skip(
+    process.platform !== 'linux',
+    'Visual baselines are Linux-only. Run `npm run visual:update` (Docker) to compare or regenerate them.'
+  );
 
   // Use clean unauthenticated storage state for visual baseline & explicit login test
   test.use({ storageState: { cookies: [], origins: [] } });
@@ -61,7 +67,8 @@ test.describe('Visual Regression & Layout Chaos Suite', () => {
       await expect(page).toHaveScreenshot('catalog-baseline.png', {
         maxDiffPixelRatio: 0.05,
         threshold: 0.2,
-        animations: 'disabled'
+        animations: 'disabled',
+        mask: catalogPage.getVisualMasks()
       });
     });
   });
@@ -288,7 +295,8 @@ test.describe('Visual Regression & Layout Chaos Suite', () => {
       await expect(page).toHaveScreenshot('catalog-baseline.png', {
         maxDiffPixelRatio: 0.05,
         threshold: 0.2,
-        animations: 'disabled'
+        animations: 'disabled',
+        mask: catalogPage.getVisualMasks()
       });
     });
   });

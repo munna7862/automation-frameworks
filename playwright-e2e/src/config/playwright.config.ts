@@ -20,6 +20,9 @@ export default defineConfig({
   retries: 1,
   workers: process.env.CI ? 4 : undefined,
   grepInvert: process.env.RUN_QUARANTINE ? undefined : /@quarantine/,
+  // No platform suffix: baselines are generated only on Linux (CI or `npm run visual:update`,
+  // which runs inside the official Playwright image) and Test_010 skips elsewhere.
+  snapshotPathTemplate: '{testDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-projectName}{ext}',
   expect: {
     timeout: 10 * 1000,
     toHaveScreenshot: {
