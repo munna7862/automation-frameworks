@@ -61,6 +61,11 @@ jobs:
         working-directory: tools/lighthouse
         run: npm run lhci
 
+      - name: Summarize Lighthouse scores
+        if: always()
+        working-directory: tools/lighthouse
+        run: node summarize.js
+
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
