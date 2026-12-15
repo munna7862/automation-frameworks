@@ -30,7 +30,7 @@ describe('BuggyBooks WDIO Auth & Catalog — TC-WDIO-001 & TC-WDIO-002 @smoke @a
     await browser.deleteCookies();
   });
 
-  it('TC-WDIO-001.1: Successful Login and Session Verification', async () => {
+  it('TC-WDIO-001.1 PAR-11: Logout remains signed out after reload', async () => {
     await loginPage.navigateToLoginPage();
     const { userName, password } = getLoginCredentials();
 
@@ -45,6 +45,10 @@ describe('BuggyBooks WDIO Auth & Catalog — TC-WDIO-001 & TC-WDIO-002 @smoke @a
     await catalogPage.clickLogout();
     const isLoginVisible = await catalogPage.isLoginVisible(15000);
     expect(isLoginVisible).toBe(true);
+
+    // Rebuild the page from persisted browser state, not the current UI state.
+    await browser.refresh();
+    expect(await catalogPage.isLoginVisible()).toBe(true);
   });
 
   it('TC-WDIO-001.2: Login Validation Error with Invalid Password', async () => {

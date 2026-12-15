@@ -34,7 +34,7 @@ describe('BuggyBooks Selenium Auth — TC-SEL-001 @smoke @auth @selenium', funct
     }
   });
 
-  it('TC-SEL-001.1: Successful Login and Logout with Valid Credentials', async () => {
+  it('TC-SEL-001.1 PAR-11: Logout remains signed out after reload', async () => {
     await loginPage.navigateToLoginPage();
     await loginPage.login(seededUser.username, seededUser.password);
 
@@ -47,6 +47,10 @@ describe('BuggyBooks Selenium Auth — TC-SEL-001 @smoke @auth @selenium', funct
     await catalogPage.clickLogout();
     const isLoginVisible = await catalogPage.isLoginVisible(10000);
     expect(isLoginVisible).to.be.true;
+
+    // Rebuild the page from persisted browser state, not the current UI state.
+    await driver.navigate().refresh();
+    expect(await catalogPage.isLoginVisible()).to.be.true;
   });
 
   it('TC-SEL-001.2: Login Validation Error with Invalid Password', async () => {
