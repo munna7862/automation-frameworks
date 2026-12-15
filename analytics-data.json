@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T17:21:01.091Z",
+  "generatedAt": "2026-12-15T17:21:57.938Z",
   "windowDays": 30,
   "runCount": 6,
   "frameworks": [
@@ -11,20 +11,20 @@
     "selenium": [
       {
         "date": "2026-12-15",
-        "passed": 198,
+        "passed": 193,
         "failed": 0,
         "flaky": 0,
-        "total": 198,
+        "total": 193,
         "passRate": 1
       }
     ],
     "wdio": [
       {
         "date": "2026-12-15",
-        "passed": 10,
+        "passed": 15,
         "failed": 0,
         "flaky": 0,
-        "total": 10,
+        "total": 15,
         "passRate": 1
       }
     ]
@@ -83,15 +83,15 @@
       "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
       "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
       "framework": "wdio",
-      "avgMs": 5682,
-      "runs": 2
+      "avgMs": 5339,
+      "runs": 3
     },
     {
       "id": "TC-WDIO-003",
       "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
       "framework": "wdio",
-      "avgMs": 5244,
-      "runs": 2
+      "avgMs": 5245,
+      "runs": 3
     },
     {
       "id": "UI-A11Y-02",
