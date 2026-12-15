@@ -86,7 +86,7 @@ npx playwright test --config=src/config/playwright.config.ts --list | grep -c "\
 
 ## 5. Definition of Done
 
-- [ ] All new specs green 3× on DOCKER; budgets met or deviations documented.
+- [x] All new specs green 3× on DOCKER; budgets met or deviations documented. _Status: three nightly runs in a row on main `e423699` (49656603562, 49658329453, 49660331058) passed all 28 A11y, Performance, Responsive and VisualRegression tests, with the Web Vitals budgets asserted in `Test_001_CoreWebVitalsBudgets`._
 - [x] Lighthouse job green; reports on the portal. _Run on main 49590037103._
 - [ ] Both catalogs: `UI-A11Y-*`, `UI-PERF-*`, `UI-RESP-*`, `UI-VIS-*` entries. _Status: `UI-A11Y-*`, `UI-PERF-*` and `UI-RESP-*` are in; visual tests keep their existing `VIS_REG_*` IDs, and the components test is `VIS_COMP_01`._
 - [x] `docs/architecture/reporting_architecture.md` mentions the a11y and vitals artifacts.
