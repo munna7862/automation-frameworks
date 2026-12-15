@@ -54,6 +54,10 @@ jobs:
         id: analytics
         run: npm run test:analytics
 
+      - name: AI Failure Context Unit Tests
+        id: ai_context
+        run: npm run test:ai
+
       - name: OpenAPI Specification Lint & Drift Gate
         id: openapi
         run: |
@@ -70,6 +74,7 @@ jobs:
           echo "- **Prettier**: ${{ steps.prettier.outcome == 'success' && '✅ Passed with consistent code style' || '❌ Formatting issues detected' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Dual-Catalog Parity**: ${{ steps.catalog.outcome == 'success' && '✅ 100% byte-for-byte verified (docs vs playwright-e2e)' || '❌ Out of sync' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Results Analytics**: ${{ steps.analytics.outcome == 'success' && '✅ Normaliser and classifier tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **AI Failure Context**: ${{ steps.ai_context.outcome == 'success' && '✅ Collector and redaction tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **OpenAPI 3.1 Spec**: ${{ steps.openapi.outcome == 'success' && '✅ Lint clean (Redocly) and zero drift' || '❌ Drift or lint failure' }}" >> $GITHUB_STEP_SUMMARY
 
   commitlint:

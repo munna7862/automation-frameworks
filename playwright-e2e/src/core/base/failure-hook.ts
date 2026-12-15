@@ -44,6 +44,14 @@ export async function captureFailureState(page: Page, testInfo: TestInfo): Promi
     fs.writeFileSync(yamlPath, cleanAria, 'utf-8');
     fs.writeFileSync(jsonPath, JSON.stringify(context, null, 2), 'utf-8');
 
+    // 5. Keep this test's ARIA snapshot with its results, so the CI failure context
+    //    collector (scripts/ai/collect-failure-context.ts) can read it per test.
+    if (cleanAria) {
+      const testAriaPath = testInfo.outputPath('failure-aria.yaml');
+      fs.writeFileSync(testAriaPath, cleanAria, 'utf-8');
+      await testInfo.attach('aria-snapshot', { path: testAriaPath, contentType: 'text/plain' });
+    }
+
     console.log(`[Failure Hook] Failure state successfully captured and written to:`);
     console.log(`  DOM Snapshot:  file:///${htmlPath.replace(/\\/g, '/')}`);
     console.log(`  ARIA Snapshot: file:///${yamlPath.replace(/\\/g, '/')}`);
