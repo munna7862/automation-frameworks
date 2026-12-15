@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T18:14:48.907Z",
+  "generatedAt": "2026-12-15T18:22:09.567Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "adaf874",
+    "commit": "8ece56a",
     "branch": "main",
-    "message": "fix(ci): [Claude Duet] keep the big Allure report from losing gh-pages push races (#119)",
-    "ciRun": "69"
+    "message": "fix(playwright): [Claude Duet] make UI_REF_02 accept the redirect that wins the race with the click (#125)",
+    "ciRun": "70"
   },
   "kpis": {
     "totalTests": 412,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 278549,
+    "totalDurationMs": 312104,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 64642,
+        "durationMs": 98197,
         "passRate": "99.6%"
       },
       "highlights": [
