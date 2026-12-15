@@ -72,7 +72,7 @@ jobs:
         run: |
           helm template buggybooks "$CHART" > /tmp/default.yaml
           helm template buggybooks "$CHART" --set jwt.existingSecret=buggybooks-jwt-from-ci > /tmp/existing-secret.yaml
-          kubeconform -strict -summary /tmp/default.yaml /tmp/existing-secret.yaml
+          kubeconform -strict -summary /tmp/default.yaml /tmp/existing-secret.yaml infra/k8s/jobs/*.yaml
 
       - name: Check names, probes and secret handling
         shell: bash
