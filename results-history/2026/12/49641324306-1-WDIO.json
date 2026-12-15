@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "runId": "49641324306",
+  "runAttempt": 1,
+  "workflow": "Nightly Regression Suite",
+  "project": "all",
+  "targetEnv": "DOCKER",
+  "commit": "aee552b",
+  "branch": "main",
+  "event": "schedule",
+  "framework": "wdio",
+  "startedAt": "2026-12-15T20:37:23.326Z",
+  "durationMs": 10184,
+  "tests": [
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 698
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
+      "title": "TC-WDIO-001.1: Successful Login and Session Verification",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1229
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5319
+    },
+    {
+      "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1056
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 481
+    },
+    {
+      "id": "TC-WDIO-002",
+      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 480
+    },
+    {
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4819
+    }
+  ]
+}
