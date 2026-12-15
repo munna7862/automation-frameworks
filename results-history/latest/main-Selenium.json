@@ -1,56 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "49620280327",
+  "runId": "49634398666",
   "runAttempt": 1,
   "workflow": "Selenium Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "8ebf180",
+  "commit": "5444607",
   "branch": "main",
   "event": "push",
   "framework": "selenium",
-  "startedAt": "2026-12-15T18:54:34.830Z",
-  "durationMs": 10523,
+  "startedAt": "2026-12-15T20:03:12.597Z",
+  "durationMs": 8760,
   "tests": [
     {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-SEL-001.2: Login Validation Error with Invalid Password",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1133
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
-      "title": "TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 449
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
-      "title": "TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1058
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
-      "title": "TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5392
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 777
+      "durationMs": 1161
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
@@ -58,7 +26,47 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1441
+      "durationMs": 1084
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
+      "title": "TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 779
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "title": "TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2116
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 896
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1154
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1238
     }
   ]
 }
