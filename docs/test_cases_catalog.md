@@ -5,6 +5,7 @@ This document provides a unified master catalog of all test cases for the BuggyB
 > **Target Environment Profiles**:
 > - **`ENV=DOCKER` (Default in CI/PRs)**: Hermetic, disposable BuggyBooks container stack (`backend:4000`, `frontend:5173`) deployed via `infra/docker-compose.test.yml`. Fast feedback, zero cold starts, independent state.
 > - **`ENV=STAGING` (Nightly Deployment Gate)**: Live staging deployment on Render (`https://buggy-books-fe.onrender.com` / `https://buggy-books.onrender.com`). Validated nightly using the `@staging-contract` test subset and warm-up probe.
+> - **K8s mode (weekly and on demand)**: the same Playwright suite with `ENV=DOCKER`, run as a 4-shard Kubernetes Indexed Job on a kind cluster inside the CI runner, one Helm-deployed BuggyBooks release per shard (`.github/workflows/k8s-e2e.yml`, see [Cloud-Native Execution](/docs/architecture/cloud_native_execution.md)). Test IDs, tags and coverage are unchanged.
 
 ---
 

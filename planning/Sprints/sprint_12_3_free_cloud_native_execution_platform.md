@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.3-FREE-CLOUD-NATIVE-PLATFORM`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1231 Helm chart, US-AF-1232 shard Job and US-AF-1233 k6-operator done)
+**Sprint Status**: In Progress (US-AF-1231 to US-AF-1234 built; the Definition of Done waits on a green `k8s-e2e.yml` run on `main`)
 **Branch**: `feat/sprint-12.3-kind-k8s-platform`
 **Depends On**: Sprint 7.1 (GHCR images), Sprint 11.1 (k6 scenarios)
 **Sprint Goal**: Demonstrate cloud-native test execution at zero cost: a Kubernetes cluster (kind) inside GitHub Actions, BuggyBooks deployed by Helm from GHCR, Playwright shards running as a Kubernetes Indexed Job, and distributed k6 load through k6-operator.
@@ -63,9 +63,9 @@ infra/images/test-runner/Dockerfile        # FROM mcr.microsoft.com/playwright:v
 - [ ] Optional: point remote-write at a Prometheus deployed in the same cluster (reuse the Sprint 11.3 config) — stretch.
 
 ### US-AF-1234: Workflow & documentation (0.5 SP)
-- [ ] `.github/workflows/k8s-e2e.yml` — `workflow_dispatch` + weekly schedule (not per-PR; resource heavy):
+- [x] `.github/workflows/k8s-e2e.yml` — `workflow_dispatch` + weekly schedule (not per-PR; resource heavy): *(also runs on PRs that change the test image, the Job, the TestRun, the kind config or the workflow itself.)*
   `helm/kind-action` (SHA-pinned) → `helm upgrade --install buggybooks infra/k8s/charts/buggybooks --wait` → build + load test-runner image → apply the Indexed Job → `kubectl wait --for=condition=complete job/playwright-shards --timeout=20m` → collect + merge reports → k6-operator TestRun → summary → always dump `kubectl get events` and pod logs on failure.
-- [ ] `docs/architecture/cloud_native_execution.md` — diagram (runner → kind → namespaces → pods), mapping to managed Kubernetes (AKS/EKS/GKE) for the future, resource limits, and the free-tier rationale.
+- [x] `docs/architecture/cloud_native_execution.md` — diagram (runner → kind → namespaces → pods), mapping to managed Kubernetes (AKS/EKS/GKE) for the future, resource limits, and the free-tier rationale.
 
 ---
 
@@ -99,8 +99,8 @@ kind delete cluster --name buggybooks
 ## 6. Definition of Done
 
 - [ ] `k8s-e2e.yml` green: Helm deploy, 4-shard Playwright Job, merged report, k6-operator run summary.
-- [ ] Architecture doc published; planning README updated with Roadmap v2 completion status.
-- [ ] Catalog header notes the K8s execution mode.
+- [x] Architecture doc published; planning README updated with Roadmap v2 completion status. *(Sprints 12.1 to 12.3 rows updated; the 45/95 SP total is left for the sprint owner to recount.)*
+- [x] Catalog header notes the K8s execution mode.
 
 ---
 
