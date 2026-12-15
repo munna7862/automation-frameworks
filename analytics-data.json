@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T22:06:58.513Z",
+  "generatedAt": "2026-12-15T22:11:03.861Z",
   "windowDays": 30,
   "runCount": 30,
   "frameworks": [
@@ -12,10 +12,10 @@
     "selenium": [
       {
         "date": "2026-12-15",
-        "passed": 251,
+        "passed": 259,
         "failed": 0,
         "flaky": 0,
-        "total": 251,
+        "total": 259,
         "passRate": 1
       }
     ],
@@ -32,10 +32,10 @@
     "playwright": [
       {
         "date": "2026-12-15",
-        "passed": 3082,
+        "passed": 3244,
         "failed": 0,
         "flaky": 0,
-        "total": 3082,
+        "total": 3244,
         "passRate": 1
       }
     ]
@@ -59,15 +59,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40731,
-      "runs": 12
+      "avgMs": 40800,
+      "runs": 13
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 32174,
-      "runs": 12
+      "avgMs": 32380,
+      "runs": 13
     },
     {
       "id": "UI-A11Y-03",
@@ -87,36 +87,36 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24293,
-      "runs": 12
+      "avgMs": 24310,
+      "runs": 13
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21825,
-      "runs": 12
+      "avgMs": 21654,
+      "runs": 13
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13353,
-      "runs": 12
+      "avgMs": 13318,
+      "runs": 13
     },
     {
       "id": "UI-A11Y-01",
       "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 12584,
-      "runs": 12
+      "avgMs": 12868,
+      "runs": 13
     },
     {
-      "id": "UI_REF_01",
-      "title": "UI_REF_01: Transparent Client Request Retry @regression",
+      "id": "UI-KBD-01",
+      "title": "UI-KBD-01: Login, add to cart and checkout with the keyboard only @regression @a11y",
       "framework": "playwright",
-      "avgMs": 10914,
-      "runs": 12
+      "avgMs": 11013,
+      "runs": 13
     }
   ],
   "topErrors": [],
@@ -125,7 +125,7 @@
     "tests": []
   },
   "a11y": {
-    "generatedAt": "2026-12-15T21:57:22.760Z",
+    "generatedAt": "2026-12-15T22:09:27.472Z",
     "scans": 16,
     "pages": {
       "login-error": {
