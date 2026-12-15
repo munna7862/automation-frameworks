@@ -33,9 +33,9 @@
 ## 3. Sprint Backlog & User Stories
 
 ### US-AF-1111: DOCKER-based drift gate & recalibration (1.5 SP)
-- [ ] `k6-performance.yaml`: start `buggybooks-up`, set `BASE_URL=http://localhost:4000`, run the smoke + catalog drift gate. Render runs become a separate `workflow_dispatch`-only informational job (≤ 5 VUs).
-- [ ] Recalibrate `baselines/*.json` on DOCKER: `npm run perf:recalibrate` across **3 runs** on `ubuntu-latest`, storing the median and the runner metadata (`runner.os`, CPU count) in the baseline file.
-- [ ] Noise study: run the gate 5× on unchanged `main`; record the max observed drift in `docs/performance/drift_noise_study.md`. Adjust the threshold only with evidence.
+- [x] `k6-performance.yaml`: start `buggybooks-up`, set `BASE_URL=http://localhost:4000`, run the smoke + catalog drift gate. Render runs become a separate `workflow_dispatch`-only informational job (≤ 5 VUs).
+- [x] Recalibrate `baselines/*.json` on DOCKER: `npm run perf:recalibrate` across **3 runs** on `ubuntu-latest`, storing the median and the runner metadata (`runner.os`, CPU count) in the baseline file.
+- [x] Noise study: run the gate 5× on unchanged `main`; record the max observed drift in `docs/performance/drift_noise_study.md`. Adjust the threshold only with evidence. Done: smoke and catalog baselines are the median of 5 runs (not 3), and the gate adds a 5 ms floor; see the study.
 
 ### US-AF-1112: Open-model scenarios & per-endpoint thresholds (1.5 SP)
 - [ ] New topologies in `config/options.js`:
