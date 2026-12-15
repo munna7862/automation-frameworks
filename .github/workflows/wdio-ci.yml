@@ -12,6 +12,14 @@ on:
       - '.github/workflows/wdio-ci.yml'
       - '.github/workflows/_reusable-e2e.yml'
       - '.github/actions/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'wdio-e2e/**'
+      - '.github/workflows/wdio-ci.yml'
+      - '.github/workflows/_reusable-e2e.yml'
+      - '.github/actions/**'
+      - 'package-lock.json'
   workflow_dispatch:
     inputs:
       headless:
@@ -36,7 +44,8 @@ jobs:
       framework: wdio
       target-env: DOCKER
       shards: 1
-      publish-allure: true
+      # PR runs are a check only; reports publish from main.
+      publish-allure: ${{ github.event_name != 'pull_request' }}
       allure-namespace: WDIO
       headless: ${{ inputs.headless || 'true' }}
     secrets:
