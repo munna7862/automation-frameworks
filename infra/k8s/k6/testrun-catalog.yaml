@@ -1,0 +1,40 @@
+# ==============================================================================
+# Distributed catalog load with k6-operator (Sprint 12.3, US-AF-1233).
+#
+# k6-operator splits catalog-load.js across 3 runner pods (execution segments), so the
+# scenario's 50 VUs are shared between them. The script comes from a k6 archive (the
+# scenario plus the config/ and utils/ files it imports) in the ConfigMap k6-catalog-load,
+# which k8s-e2e.yml creates with `k6 archive` before applying this file.
+#   kubectl create configmap k6-catalog-load --from-file=catalog-load.tar
+#   kubectl apply -f infra/k8s/k6/testrun-catalog.yaml
+# ==============================================================================
+apiVersion: k6.io/v1alpha1
+kind: TestRun
+metadata:
+  name: k6-catalog-load
+  labels:
+    app.kubernetes.io/part-of: buggybooks-tests
+spec:
+  parallelism: 3
+  script:
+    configMap:
+      name: k6-catalog-load
+      file: catalog-load.tar
+  arguments: --tag testid=k8s-catalog-load
+  # k6-operator runs k6 with --quiet by default, which hides the end-of-test summary.
+  quiet: 'false'
+  runner:
+    image: grafana/k6:1.8.3
+    env:
+      - name: BASE_URL
+        value: http://buggybooks-backend:4000
+      - name: TARGET_ENV
+        value: DOCKER
+      - name: CI
+        value: 'true'
+    resources:
+      requests:
+        cpu: 200m
+        memory: 128Mi
+      limits:
+        memory: 512Mi

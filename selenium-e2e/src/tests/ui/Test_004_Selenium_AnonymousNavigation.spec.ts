@@ -1,4 +1,3 @@
-import { expect } from 'chai';
 import { DriverFactory } from '@core/driver.factory';
 import { envConfig } from '@config/env.config';
 import { LoginPage } from '@pages/LoginPage';
@@ -8,7 +7,8 @@ describe('Anonymous Selenium navigation', function () {
 
   it('TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth', async function () {
     const base = new URL(envConfig.baseUrl);
-    if (envConfig.env !== 'DOCKER' || !['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) {
+    const loopback = ['localhost', '127.0.0.1', '[::1]'];
+    if (envConfig.env !== 'DOCKER' || !loopback.includes(base.hostname)) {
       this.skip();
     }
 
@@ -18,11 +18,18 @@ describe('Anonymous Selenium navigation', function () {
     try {
       for (const route of routes) {
         await driver.get(new URL(route, base).href);
-        await driver.wait(async () => {
-          const url = new URL(await driver.getCurrentUrl());
-          return url.origin === base.origin && url.pathname === '/login';
-        }, 10000, `Expected ${route} to redirect to Login`);
-        expect(await loginPage.isLoginPageLoaded(), `Login form after ${route}`).to.be.true;
+        await driver.wait(
+          async () => {
+            const url = new URL(await driver.getCurrentUrl());
+            return (
+              url.origin === base.origin &&
+              url.pathname === '/login' &&
+              (await loginPage.isLoginPageLoaded())
+            );
+          },
+          10000,
+          `Expected ${route} to show the Login form on /login`
+        );
       }
     } finally {
       await driver.quit();

@@ -1,4 +1,3 @@
-import { expect } from '@wdio/globals';
 import { envConfig } from '@config/env.config';
 import { LoginPage } from '@pages/LoginPage';
 
@@ -7,7 +6,8 @@ describe('Anonymous WDIO navigation', function () {
 
   it('TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth', async function () {
     const base = new URL(envConfig.baseUrl);
-    if (envConfig.env !== 'DOCKER' || !['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) {
+    const loopback = ['localhost', '127.0.0.1', '[::1]'];
+    if (envConfig.env !== 'DOCKER' || !loopback.includes(base.hostname)) {
       this.skip();
     }
 
@@ -18,11 +18,14 @@ describe('Anonymous WDIO navigation', function () {
       await browser.waitUntil(
         async () => {
           const url = new URL(await browser.getUrl());
-          return url.origin === base.origin && url.pathname === '/login';
+          return (
+            url.origin === base.origin &&
+            url.pathname === '/login' &&
+            (await loginPage.isLoginPageLoaded())
+          );
         },
-        { timeout: 10000, timeoutMsg: `Expected ${route} to redirect to Login` }
+        { timeout: 10000, timeoutMsg: `Expected ${route} to show the Login form on /login` }
       );
-      expect(await loginPage.isLoginPageLoaded()).toBe(true);
     }
   });
 });
