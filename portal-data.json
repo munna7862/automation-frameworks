@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T17:15:12.963Z",
+  "generatedAt": "2026-12-15T17:21:01.206Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "aea576a",
+    "commit": "f5670cb",
     "branch": "main",
-    "message": "feat(utils): [Claude Duet] Sprint 12.1 analytics KPIs and portal analytics page (#116)",
-    "ciRun": "66"
+    "message": "fix(ci): [Claude Duet] keep each nightly suite's artifacts and results separate (#117)",
+    "ciRun": "73"
   },
   "kpis": {
-    "totalTests": 350,
-    "totalPassed": 349,
+    "totalTests": 410,
+    "totalPassed": 409,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 275637,
+    "totalDurationMs": 314830,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,12 +38,12 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 184,
-        "passed": 183,
+        "total": 244,
+        "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 61945,
-        "passRate": "99.5%"
+        "durationMs": 101138,
+        "passRate": "99.6%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
