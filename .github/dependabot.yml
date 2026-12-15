@@ -57,6 +57,11 @@ updates:
       - dependency-name: 'typescript'
         update-types:
           - 'version-update:semver-major'
+      # @types/node tracks the Node runtime in .nvmrc (24). A newer major types
+      # APIs the runtime doesn't have. Bump it together with .nvmrc.
+      - dependency-name: '@types/node'
+        update-types:
+          - 'version-update:semver-major'
     cooldown:
       default-days: 7
 
