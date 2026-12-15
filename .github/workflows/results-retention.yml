@@ -1,0 +1,90 @@
+# =============================================================
+# Results History Retention (Sprint 12.1, US-AF-1211)
+#
+# Keeps 90 days of raw per-run files under results-history/YYYY/MM/ on gh-pages and rolls
+# older ones into results-history/aggregates/YYYY-MM.json, in one gh-pages commit.
+# The KPIs only look at the last 30 days, so nothing on the portal changes.
+# Run it by hand with dry_run to see what it would roll up first.
+# =============================================================
+
+name: Results History Retention
+
+on:
+  schedule:
+    # Every Sunday at 04:00 UTC, well after the nightly suite has published.
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      keep_days:
+        description: 'Days of raw history files to keep'
+        required: false
+        default: '90'
+      dry_run:
+        description: 'Only report what would be rolled up; change nothing'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: results-history-retention
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  retention:
+    name: Roll Up Old Results History
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Checkout results history from gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          ref: gh-pages
+          path: gh-pages-branch
+          sparse-checkout: results-history
+          persist-credentials: false
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+
+      - name: Plan the roll-up
+        shell: bash
+        env:
+          KEEP_DAYS: ${{ github.event.inputs.keep_days || '90' }}
+        run: |
+          mkdir -p retention-out
+          npx tsx scripts/analytics/retention.ts \
+            --history gh-pages-branch/results-history \
+            --out retention-out \
+            --removed-list retention-removed.txt \
+            --keep-days "$KEEP_DAYS" | tee retention-summary.txt
+          {
+            echo "### 🗄️ Results history retention"
+            echo ""
+            cat retention-summary.txt
+            echo ""
+            echo "Raw files to roll up: $(grep -c . retention-removed.txt || true)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish aggregates and remove rolled-up files
+        if: github.event.inputs.dry_run != 'true' && hashFiles('retention-removed.txt') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_REMOVE_LIST: retention-removed.txt
+        run: |
+          if [ ! -s retention-removed.txt ]; then
+            echo "Nothing older than the window; gh-pages left as it is."
+            exit 0
+          fi
+          scripts/publish-gh-pages.sh retention-out results-history
