@@ -1,0 +1,112 @@
+# ==============================================================================
+# Regenerate Playwright visual baselines on the same runner image the nightly uses
+# (Sprint 10.2, US-AF-1025).
+#
+# Baselines are compared by the nightly DOCKER run on a GitHub-hosted ubuntu-latest
+# runner with Google Chrome, so they are generated there too. The new or changed
+# PNGs are pushed to a fresh branch `visual-baselines/run-<run id>` for review;
+# nothing is pushed to the branch the workflow ran on.
+#
+# Usage: Actions → Visual Baselines → Run workflow, on the branch whose specs need
+# baselines. Then open a PR from the pushed branch, or cherry-pick its commit.
+# ==============================================================================
+name: Visual Baselines
+
+on:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: 'Which snapshots to write (Playwright --update-snapshots)'
+        type: choice
+        options: [missing, changed, all]
+        default: missing
+
+permissions: {}
+
+concurrency:
+  group: visual-baselines-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  baselines:
+    name: Generate visual baselines (Google Chrome, ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # push the new baselines to a review branch
+    env:
+      ENV: DOCKER
+      TARGET_ENV: DOCKER
+      BASE_URL: http://localhost:5173
+      API_BASE_URL: http://localhost:4000
+      TZ: Australia/Adelaide
+      CI: 'true'
+      UPDATE_MODE: ${{ inputs.update }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'true'
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Write baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$UPDATE_MODE" in missing|changed|all) ;; *) echo "::error::Unknown update mode."; exit 1 ;; esac
+          cd playwright-e2e
+          # One worker: the visual specs share the backend's visualChaos knob.
+          status=0
+          npx playwright test src/tests/ui/VisualRegression \
+            --config=src/config/playwright.config.ts --project=chrome \
+            --workers=1 --retries=0 --update-snapshots="$UPDATE_MODE" || status=$?
+          echo "TESTS_EXIT=${status}" >> "$GITHUB_ENV"
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Some visual tests failed (exit ${status}); baselines that were written are still pushed for review."
+          fi
+
+      - name: Reset Chaos State Teardown
+        if: always()
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Stop Ephemeral BuggyBooks Environment
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+
+      - name: Push baselines to a review branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+          SOURCE_REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git add -A -- ':(glob)playwright-e2e/src/tests/ui/**/*-snapshots/*.png'
+          if git diff --cached --quiet; then
+            echo "No new or changed baselines." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          BRANCH="visual-baselines/run-${RUN_ID}"
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "test(playwright): visual baselines from run ${RUN_ID} on ${SOURCE_REF}"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            push "https://github.com/${REPO}.git" "HEAD:refs/heads/${BRANCH}"
+          {
+            echo "### 🖼️ Visual baselines pushed"
+            echo ""
+            echo "Branch \`${BRANCH}\` (from \`${SOURCE_REF}\`):"
+            echo ""
+            git show --stat --format= HEAD | sed 's/^/    /'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
