@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.2-AI-TRIAGE-AND-HEALER-LOOP`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1221 and US-AF-1222 done)
+**Sprint Status**: In Progress (US-AF-1221 to US-AF-1223 built; evaluation US-AF-1224 left)
 **Branch**: `feat/sprint-12.2-ai-triage`
 **Depends On**: Sprint 6.1 (redaction), Sprint 12.1 (classification + signatures)
 **Sprint Goal**: Use free LLM inference to turn failed runs into actionable root-cause hypotheses, and run a human-in-the-loop healer workflow that proposes fixes as draft PRs — measured, redacted, never auto-merged.
@@ -58,10 +58,11 @@
 - Notes: default model `openai/gpt-4.1-mini` on GitHub Models and `gemma4:e4b` on Ollama, both overridable with `AI_MODEL`. A suggested fix outside `src/pages/**` or the failing spec is dropped in code. Model output is redacted again. `triage.json` records the provider, model and prompt version. Unit tests in `npm run test:ai` mock the HTTP calls. The workflow step runs only for Playwright on DOCKER (synthetic data), every caller of `_reusable-e2e.yml` grants `models: read`, and values of credential-like environment variables are masked in the bundle because Playwright step titles can quote typed text.
 
 ### US-AF-1223: Human-in-the-loop healer workflow (1.5 SP)
-- [ ] `.github/workflows/healer.yml` — `workflow_dispatch` inputs: `spec_path`, `run_id` (to fetch context), `provider`.
-- [ ] Steps: checkout → `buggybooks-up` (DOCKER) → run the spec to reproduce → collect context → ask the provider for a **unified diff** limited to `src/pages/**` or the given spec (enforced: reject diffs touching other paths) → apply → `npm run lint && npm run typecheck` → run the spec `--repeat-each=5 --retries=0` → if green, open a **draft PR** (`gh pr create --draft`) titled `fix(playwright): healer proposal for <spec>` with the triage JSON and before/after evidence. If not green, upload the attempt as an artifact and stop.
-- [ ] `permissions`: `contents: write`, `pull-requests: write`, `models: read` only in this workflow; never `pull_request_target`.
-- [ ] Update `.github/agents/playwright-healer.agent.md` to reference the same prompt and guardrails, so interactive and CI healing behave the same.
+- [x] `.github/workflows/healer.yml` — `workflow_dispatch` inputs: `spec_path`, `run_id` (to fetch context), `provider`.
+- [x] Steps: checkout → `buggybooks-up` (DOCKER) → run the spec to reproduce → collect context → ask the provider for a **unified diff** limited to `src/pages/**` or the given spec (enforced: reject diffs touching other paths) → apply → `npm run lint && npm run typecheck` → run the spec `--repeat-each=5 --retries=0` → if green, open a **draft PR** (`gh pr create --draft`) titled `fix(playwright): healer proposal for <spec>` with the triage JSON and before/after evidence. If not green, upload the attempt as an artifact and stop.
+- [x] `permissions`: `contents: write`, `pull-requests: write`, `models: read` only in this workflow; never `pull_request_target`.
+- [x] Update `.github/agents/playwright-healer.agent.md` to reference the same prompt and guardrails, so interactive and CI healing behave the same.
+- Notes: `scripts/ai/heal.ts` + `.github/prompts/test-healer.prompt.md`. The healer reproduces on DOCKER only (synthetic data, no secrets) and takes the spec path relative to `playwright-e2e`; `run_id` is linked in the PR for reference. The diff check allows only the failing spec and existing page objects, no new, deleted or renamed files, at most 60 changed lines. Opening the PR needs "Allow GitHub Actions to create and approve pull requests" in the repository settings.
 
 ### US-AF-1224: Evaluation & documentation (0.5 SP)
 - [ ] Seed 6 known failures on a throwaway branch (2 locator breaks, 1 removed wait condition, 1 data issue, 1 env outage simulated with a wrong port, 1 intentional bug) → record category accuracy and healer success rate in `docs/ai/triage_evaluation.md`.
