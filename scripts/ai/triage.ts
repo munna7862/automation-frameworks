@@ -118,10 +118,29 @@ export class GitHubModelsProvider implements Provider {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
     if (!res.ok) throw new Error(`GitHub Models answered HTTP ${res.status}`);
-    const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
+    const data = (await readJson(res, 'GitHub Models')) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
     const content = data.choices?.[0]?.message?.content;
     if (!content) throw new Error('GitHub Models returned no content');
     return content;
+  }
+}
+
+/**
+ * Parses a provider's JSON answer. Some networks answer every request to a blocked host with a
+ * plain 200 "OK" page, so a body that is not JSON gets a clear reason instead of a parse error.
+ */
+export async function readJson(res: Response, service: string): Promise<unknown> {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const type = res.headers.get('content-type') ?? 'no content type';
+    const start = text.trim().slice(0, 40).replace(/\s+/g, ' ');
+    throw new Error(
+      `${service} answered with ${type}, not JSON ("${start}"). The runner may not be able to reach the service.`
+    );
   }
 }
 
@@ -150,7 +169,7 @@ export class OllamaProvider implements Provider {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     });
     if (!res.ok) throw new Error(`Ollama answered HTTP ${res.status}`);
-    const data = (await res.json()) as { message?: { content?: string } };
+    const data = (await readJson(res, 'Ollama')) as { message?: { content?: string } };
     const content = data.message?.content;
     if (!content) throw new Error('Ollama returned no content');
     return content;

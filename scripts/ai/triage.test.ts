@@ -107,6 +107,15 @@ test('invalid model output, HTTP errors and a missing token fall back to the heu
   const down = await runTriage([ctx()], { AI_PROVIDER: 'ollama' }, prompt, fakeFetch('', 503).impl);
   assert.match(down.results[0].fallbackReason ?? '', /HTTP 503/);
 
+  const blocked = await runTriage(
+    [ctx()],
+    { AI_PROVIDER: 'github-models', GITHUB_TOKEN: 't' },
+    prompt,
+    async () => new Response('OK\r\n', { status: 200, headers: { 'content-type': 'text/plain' } })
+  );
+  assert.equal(blocked.results[0].provider, 'none');
+  assert.match(blocked.results[0].fallbackReason ?? '', /text\/plain, not JSON \("OK"\)/);
+
   const noToken = await runTriage([ctx()], { AI_PROVIDER: 'github-models' }, prompt);
   assert.match(noToken.results[0].fallbackReason ?? '', /GITHUB_TOKEN/);
 });

@@ -133,3 +133,18 @@ AI_PROVIDER=ollama npx tsx scripts/ai/triage.ts --context ai-context
 ```
 
 `triage.json` and `ai-context/` are git-ignored.
+
+### Check that the model is reachable
+
+GitHub Models must be enabled for the account and reachable from its runners. If triage shows `fallbackReason: github-models: GitHub Models answered with text/plain, not JSON ("OK")`, the runner got a plain answer instead of the service, and every result falls back to the heuristic. See the [triage evaluation](ai/triage_evaluation.md) for how this was found.
+
+## Workflow 5: AI Healer in CI (Sprint 12.2)
+
+The **AI Test Healer** workflow (`.github/workflows/healer.yml`) proposes a fix for one failing Playwright spec as a **draft PR for a person to review**. It never merges anything.
+
+1. Open **Actions → AI Test Healer → Run workflow**, pick the branch, and give `spec_path` relative to `playwright-e2e` (for example `src/tests/ui/BookCatalog/Test_001_InitialCatalog.spec.ts`), optionally the failing `run_id`, and the provider.
+2. It starts BuggyBooks on DOCKER and reruns the spec. If the spec passes, it stops with "nothing to heal". That is also what happens for an environment outage, because the healer's own stack is healthy.
+3. Otherwise it collects the failure context and asks the model for a unified diff, using `.github/prompts/test-healer.prompt.md`. The diff may touch only the failing spec and existing page objects under `src/pages`, with no new, deleted or renamed files and at most 60 changed lines. Test data and config are never changed.
+4. It applies the diff, runs lint and typecheck, then the spec 5 times with no retries. Only if all of that passes does it push a `healer/<spec>-<run>` branch and open a draft PR against the branch it ran on. Otherwise the attempt is uploaded as the `healer-attempt` artifact.
+
+Opening the PR needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. CI does not start on a PR opened by `GITHUB_TOKEN`, so push to the branch or re-run CI before merging.
