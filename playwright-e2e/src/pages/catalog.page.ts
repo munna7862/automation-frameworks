@@ -227,6 +227,10 @@ export class CatalogPage extends BasePage {
     return [this.page.locator('#ws-status-dot'), this.page.locator('div[role="status"]')];
   }
 
+  public async isAddToCartVisible(bookId: number): Promise<boolean> {
+    return await this.getAddToCartButton(bookId).isVisible();
+  }
+
   public async getGridWrapperCount(): Promise<number> {
     return await this.eleGridWrapper.count();
   }

@@ -120,6 +120,14 @@ These test cases verify user-facing interfaces and behaviors inside a real brows
 | **UI-PERF-03** | Late Content Breaks the CLS Budget | Load the catalog, check CLS is within budget, insert a 300 px banner above the content (like a late cookie banner or ad slot) and assert CLS rises above the 0.1 budget. Proves the metric catches unexpected layout shifts. | Regression | Playwright UI | `@perf-ui` `@regression` | **Yes**<br>- File: `Performance/Test_001_CoreWebVitalsBudgets.spec.ts`<br>- Test: `UI-PERF-03: Late-inserted content pushes CLS over budget @perf-ui @regression` |
 | **UI-PERF-04** | Catalog Web Vitals on Slow 4G | Emulate Slow 4G through CDP `Network.emulateNetworkConditions` and record the catalog's vitals. Report only, no budget. | Regression | Playwright UI | `@perf-ui` `@regression` | **Yes**<br>- File: `Performance/Test_001_CoreWebVitalsBudgets.spec.ts`<br>- Test: `UI-PERF-04: Catalog under Slow 4G is reported @perf-ui @regression` |
 
+### **Suite: Responsive Layouts (Chrome Viewports)**
+| ID | Title | Description | Priority | Target Coverage | Tags | Covered |
+|:---|:---|:---|:---|:---|:---|:---|
+| **UI-RESP-01** | Catalog Layout at Desktop 1440x900 | At 1440x900, open the catalog. Assert no horizontal scroll, the first Add to Cart button is visible, and the nav links show with no mobile menu button. | Regression | Playwright UI | `@responsive` `@regression` | **Yes**<br>- File: `Responsive/Test_001_ResponsiveLayouts.spec.ts`<br>- Test: `UI-RESP-01: Catalog layout at desktop 1440x900 @responsive @regression` |
+| **UI-RESP-02** | Catalog Layout at Tablet 1024x768 | At 1024x768, open the catalog. Assert no horizontal scroll, the first Add to Cart button is visible, and the nav links show with no mobile menu button. | Regression | Playwright UI | `@responsive` `@regression` | **Yes**<br>- File: `Responsive/Test_001_ResponsiveLayouts.spec.ts`<br>- Test: `UI-RESP-02: Catalog layout at tablet 1024x768 @responsive @regression` |
+| **UI-RESP-03** | Catalog Layout at Mobile 390x844 | At 390x844, open the catalog. Assert no horizontal scroll, the first Add to Cart button is visible, and the nav collapses behind the mobile menu button. | Regression | Playwright UI | `@responsive` `@regression` | **Yes**<br>- File: `Responsive/Test_001_ResponsiveLayouts.spec.ts`<br>- Test: `UI-RESP-03: Catalog layout at mobile 390x844 @responsive @regression` |
+| **UI-RESP-04** | Mobile Menu Shows Every Nav Link | At 390x844, open the mobile menu. Assert `aria-expanded` is `true` and the Catalog, Login and Sign Up links are visible. | Regression | Playwright UI | `@responsive` `@regression` | **Yes**<br>- File: `Responsive/Test_001_ResponsiveLayouts.spec.ts`<br>- Test: `UI-RESP-04: Mobile menu opens and shows every nav link @responsive @regression` |
+
 ### **Suite: Mock-Driven Edge States & UI Determinism**
 | ID | Title | Description | Priority | Target Coverage | Tags | Covered |
 |:---|:---|:---|:---|:---|:---|:---|
