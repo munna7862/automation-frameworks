@@ -2,8 +2,8 @@ import { BasePage } from '@automationframeworks/playwright-utils';
 import { expect, Locator, Page } from '@playwright/test';
 
 export class CheckoutPage extends BasePage {
-  private static readonly DEFAULT_SHIPPING_ADDRESS = '123 Buggy Lane';
-  private static readonly DEFAULT_SHIPPING_CITY = 'Stack City';
+  public static readonly DEFAULT_SHIPPING_ADDRESS = '123 Buggy Lane';
+  public static readonly DEFAULT_SHIPPING_CITY = 'Stack City';
 
   // Locators
   private get checkoutSummary(): Locator {
@@ -99,6 +99,36 @@ export class CheckoutPage extends BasePage {
   public async waitForOrderTotalAmount(expectedTotal: string): Promise<void> {
     await this.logMessage('INFO', `Waiting for checkout order total amount: ${expectedTotal}`);
     await expect(this.checkoutSummary).toContainText(expectedTotal, { timeout: 60000 });
+  }
+
+  /** Shipping fields in tab order, for keyboard-only journeys. */
+  public getShippingKeyboardTargets(): Locator[] {
+    return [this.firstNameInput, this.lastNameInput, this.shippingAddressInput, this.cityInput];
+  }
+
+  /** Payment fields in tab order, for keyboard-only journeys. */
+  public getPaymentKeyboardTargets(): Locator[] {
+    return [this.cardNumberInput, this.expiryInput, this.cvvInput];
+  }
+
+  /** Next Step button to reach with the keyboard. */
+  public getNextStepTarget(): Locator {
+    return this.nextStepButton;
+  }
+
+  /** Complete Payment button to reach with the keyboard. */
+  public getCompletePaymentTarget(): Locator {
+    return this.finalSubmitButton;
+  }
+
+  /** True once the order confirmation is on screen. */
+  public async isOrderConfirmationVisible(): Promise<boolean> {
+    return await this.orderConfirmationMessage.isVisible().catch(() => false);
+  }
+
+  /** True when the intentionally flaky payment API returned its error banner. */
+  public async isPaymentErrorVisible(): Promise<boolean> {
+    return await this.errorBanner.isVisible().catch(() => false);
   }
 
   public async enterFirstName(firstName: string): Promise<void> {

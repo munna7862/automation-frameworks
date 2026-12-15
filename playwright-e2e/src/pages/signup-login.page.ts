@@ -54,6 +54,11 @@ export class SignUpPage extends BasePage {
   }
 
   // Add methods to interact with the Sign Up page elements
+  /** Login form fields in tab order, for keyboard-only journeys. */
+  public getLoginKeyboardTargets(): { username: Locator; password: Locator; signIn: Locator } {
+    return { username: this.tfldUsername, password: this.tfldPassword, signIn: this.btnSignIn };
+  }
+
   public async getErrorBannerText(): Promise<string> {
     await this.eleErrorBanner.waitFor({ state: 'visible', timeout: 5000 });
     return (await this.doGetText(this.eleErrorBanner, 'Getting error banner text')) || '';

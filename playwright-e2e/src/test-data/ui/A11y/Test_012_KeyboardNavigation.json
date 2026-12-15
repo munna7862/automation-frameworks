@@ -1,0 +1,13 @@
+{
+  "BOOK_ID": 1,
+  "CARD_NUMBER": "4242424242424242",
+  "EXPIRY": "12/30",
+  "CVV": "123",
+  "SHIPPING": {
+    "firstName": "Keyboard",
+    "lastName": "Only"
+  },
+  "CART_ADDED_MESSAGE": "added to cart",
+  "MAX_PAYMENT_ATTEMPTS": 3,
+  "TRAP_SWEEP_PRESSES": 40
+}

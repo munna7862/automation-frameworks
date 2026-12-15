@@ -111,6 +111,11 @@ export class CartPage extends BasePage {
     }
   }
 
+  /** Proceed to Checkout button to reach with the keyboard (KeyboardNavigator.tabTo). */
+  public getProceedToCheckoutTarget(): Locator {
+    return this.proceedToCheckoutButton;
+  }
+
   public async clickProceedToCheckout(): Promise<void> {
     await this.doClick(this.proceedToCheckoutButton, 'Clicking on Proceed to Checkout button');
   }
