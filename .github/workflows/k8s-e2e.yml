@@ -146,7 +146,19 @@ jobs:
               echo ""
               listed=$(grep -Eo 'Total: [0-9]+ tests?' "$RESULTS_DIR/list.txt" | grep -Eo '[0-9]+' || echo "?")
               ran=$(jq '.stats | .expected + .unexpected + .flaky + .skipped' "$SUMMARY_JSON")
-              echo "Tests in the merged report: **$ran**; tests the suite lists without sharding: **$listed**."
+              # A setup project runs once in every shard that needs it, so count tests by place and project too.
+              keys='[.suites[] | recurse(.suites[]?) | .specs[]? | . as $s | .tests[] | "\($s.file):\($s.line):\($s.column) \($s.title) [\(.projectName)]"]'
+              unique=$(jq "$keys | unique | length" "$SUMMARY_JSON")
+              echo "Test runs in the merged report: **$ran** (**$unique** different tests); tests the suite lists without sharding: **$listed**."
+              repeated=$(jq -r "$keys | group_by(.) | map(select(length > 1) | \"- \\(.[0]) ran \\(length) times\") | .[]" "$SUMMARY_JSON")
+              if [ -n "$repeated" ]; then
+                echo ""
+                echo "Ran in more than one shard:"
+                echo "$repeated"
+              fi
+              if [ "$unique" != "$listed" ]; then
+                echo "::warning::The shards ran $unique different tests but the suite lists $listed." >&2
+              fi
             else
               echo "No merged report was produced."
             fi
