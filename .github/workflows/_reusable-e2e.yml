@@ -550,6 +550,37 @@ jobs:
           path: consolidated-allure-results
           retention-days: 7
 
+      # Sprint 12.1 (US-AF-1211): one normalised results file per run and suite, for the
+      # results history on gh-pages and the analytics KPIs. Never fails the job.
+      - name: Normalise Results for Analytics
+        if: always()
+        shell: bash
+        env:
+          FRAMEWORK: ${{ inputs.framework }}
+          ALLURE_NS: ${{ inputs.allure-namespace }}
+          TARGET_ENV: ${{ inputs.target-env }}
+          PROJECT: ${{ inputs.project }}
+        run: |
+          MONTH_DIR="analytics-results/$(date -u +%Y/%m)"
+          OUT="${MONTH_DIR}/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${ALLURE_NS}.json"
+          npx tsx scripts/analytics/normalize-results.ts --framework "$FRAMEWORK" \
+            --input consolidated-allure-results --project "${PROJECT:-all}" --out "$OUT" \
+            || echo "::warning::Could not normalise ${ALLURE_NS} results for analytics."
+          # The newest main run per suite is the baseline for the PR results comment.
+          if [ -f "$OUT" ] && [ "${GITHUB_REF_NAME}" = "main" ]; then
+            mkdir -p analytics-results/latest
+            cp "$OUT" "analytics-results/latest/main-${ALLURE_NS}.json"
+          fi
+
+      - name: Upload Normalised Results Artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: normalized-results
+          path: analytics-results
+          if-no-files-found: ignore
+          retention-days: 30
+
   # ============================================================================
   # STAGE 4: Deploy Allure Report to GitHub Pages
   # ============================================================================
@@ -632,6 +663,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ALLURE_NS: ${{ inputs.allure-namespace }}
         run: scripts/publish-gh-pages.sh final-allure-report "AutomationReports/${ALLURE_NS}"
+
+      - name: Download Normalised Results
+        id: normalized
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: normalized-results
+          path: analytics-results
+
+      # Adds files only (results-history/YYYY/MM/<run>-<attempt>-<suite>.json and
+      # results-history/latest/main-<suite>.json); nothing under AutomationReports is touched.
+      - name: Publish Results History to GitHub Pages
+        if: steps.normalized.outcome == 'success' && hashFiles('analytics-results/**/*.json') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-gh-pages.sh analytics-results results-history
 
       - name: Generate Portal Metadata
         shell: bash
