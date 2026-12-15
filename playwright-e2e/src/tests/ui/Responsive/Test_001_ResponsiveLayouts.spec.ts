@@ -72,6 +72,7 @@ test.describe('Mobile navigation menu', () => {
 
     await test.step('Open the mobile menu', async () => {
       await header.toggleMobileMenu();
+      await header.waitForMobileMenuExpanded(true);
       await commonFunctions.verifyValue(
         await header.getMobileMenuExpanded(),
         'true',

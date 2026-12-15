@@ -1,5 +1,5 @@
 import { BasePage } from '@automationframeworks/playwright-utils';
-import { Locator } from '@playwright/test';
+import { expect, Locator } from '@playwright/test';
 
 /** The shared top navigation bar, including its mobile (≤ 768 px) collapsed menu. */
 export class AppHeaderComponent extends BasePage {
@@ -32,7 +32,17 @@ export class AppHeaderComponent extends BasePage {
   }
 
   public async toggleMobileMenu(): Promise<void> {
-    await this.doClick(this.btnMobileMenu, 'Clicking the mobile navigation menu button');
+    // Not doClick: BasePage.doClick first opens a closed mobile menu itself
+    // (ensureNavElementVisible), so clicking the toggle through it would close it again.
+    await this.logMessage('INFO', 'Clicking the mobile navigation menu button');
+    await this.btnMobileMenu.click();
+  }
+
+  /** Waits for React to re-render the button's aria-expanded after a toggle. */
+  public async waitForMobileMenuExpanded(expanded: boolean): Promise<void> {
+    await expect(this.btnMobileMenu).toHaveAttribute('aria-expanded', String(expanded), {
+      timeout: 5000
+    });
   }
 
   /** True when the document is wider than the viewport (sideways scrolling). */
