@@ -27,7 +27,7 @@
     "generate-portal:metadata": "node scripts/generate-portal-metadata.js",
     "test:portal": "node scripts/test-portal.js",
     "test:verify-catalog": "tsx scripts/verify-catalog-sync.ts",
-    "test:analytics": "tsc -p scripts/analytics && tsx --test scripts/analytics/analytics.test.ts scripts/analytics/kpis.test.ts scripts/analytics/pr-comment.test.ts && tsx scripts/analytics/write-allure-categories.ts --check",
+    "test:analytics": "tsc -p scripts/analytics && tsx --test scripts/analytics/analytics.test.ts scripts/analytics/kpis.test.ts scripts/analytics/pr-comment.test.ts scripts/analytics/retention.test.ts && tsx scripts/analytics/write-allure-categories.ts --check",
     "test:ai": "tsc -p scripts/ai && tsx --test scripts/ai/collect-failure-context.test.ts scripts/ai/triage.test.ts scripts/ai/heal.test.ts",
     "test:api-coverage": "tsx scripts/api-coverage.ts",
     "openapi:generate": "tsx scripts/generate-openapi.ts",

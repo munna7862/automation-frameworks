@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.1-TEST-ANALYTICS-FAILURE-INTELLIGENCE`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: In Progress (all stories built; the Definition of Done waits on 7 days of nightly history)
 **Branch**: `feat/sprint-12.1-test-analytics`
 **Depends On**: Sprint 6.1 (honest results), Sprint 6.2 (reusable workflow)
 **Sprint Goal**: Turn every CI run into data: a normalised cross-framework results history, flakiness and stability KPIs on the portal, automatic failure classification, and a sticky PR results comment.
@@ -48,7 +48,7 @@
 ### US-AF-1211: Results normaliser & collection (1.5 SP)
 - [x] `scripts/analytics/normalize-results.ts` — adapters for Playwright JSON (`results.json`), Allure results (Selenium/WDIO/Mobile), and k6 summary (scenario-level pass/fail).
 - [x] Reusable workflow step (after tests, `if: always()`) → produces the normalised JSON artifact; the deploy job commits it under `results-history/` on gh-pages (same `pages-deploy-allure` concurrency group).
-- [ ] Retention script: keep 90 days of raw files; roll older ones into `results-history/aggregates/YYYY-MM.json`.
+- [x] Retention script: keep 90 days of raw files; roll older ones into `results-history/aggregates/YYYY-MM.json`. *(`scripts/analytics/retention.ts`, run weekly by `results-retention.yml`; aggregates and deletions land in one gh-pages commit, and a run is never counted twice.)*
 
 ### US-AF-1212: KPIs & portal analytics page (1.5 SP)
 - [x] `scripts/analytics/compute-kpis.ts` → `docs/portal/analytics-data.json`:
@@ -86,6 +86,7 @@
 npx tsx scripts/analytics/normalize-results.ts --framework playwright --input playwright-e2e/test-results/results.json --out /tmp/norm.json
 npx tsx scripts/analytics/compute-kpis.ts --history ./gh-pages/results-history --out docs/portal/analytics-data.json
 npx tsx scripts/analytics/pr-comment.ts --current /tmp/norm.json --baseline ./gh-pages/results-history/latest-main.json
+npx tsx scripts/analytics/retention.ts --history ./gh-pages/results-history --out /tmp/retention --removed-list /tmp/retention-removed.txt
 node scripts/test-portal.js
 ```
 
@@ -104,7 +105,7 @@ node scripts/test-portal.js
 ## 6. Definition of Done
 
 - [ ] 7 days of nightly history collected; the analytics page renders real KPIs.
-- [ ] PR comment visible on the sprint PR.
+- [x] PR comment visible on the sprint PR. *(Seen on #125 and #127.)*
 - [ ] Classification visible in Allure "Categories" for all web frameworks.
 
 ---
@@ -114,6 +115,7 @@ node scripts/test-portal.js
 | Artifact | Description |
 | :--- | :--- |
 | `scripts/analytics/{normalize-results,compute-kpis,pr-comment}.ts` (+ tests) | Analytics pipeline |
+| `scripts/analytics/retention.ts` (+ tests), `.github/workflows/results-retention.yml` | 90-day retention with monthly aggregates |
 | `*/allure-categories.json` | Failure classification |
 | `docs/portal/analytics.html`, `analytics-data.json` | Portal analytics |
 | Workflow updates (reusable, pr-gate, quarantine-audit) | Collection and feedback |

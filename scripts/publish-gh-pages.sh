@@ -3,7 +3,9 @@
 # Publish a directory to the gh-pages branch, safe against concurrent publishers.
 #
 # Usage: scripts/publish-gh-pages.sh <source-dir> [destination-dir-on-gh-pages]
-# Env:   GH_TOKEN (contents: write), GITHUB_REPOSITORY, optional PUBLISH_ATTEMPTS
+# Env:   GH_TOKEN (contents: write), GITHUB_REPOSITORY, optional PUBLISH_ATTEMPTS,
+#        optional PUBLISH_REMOVE_LIST (a file of paths, relative to the destination, to delete
+#        in the same commit; used by the results-history retention job)
 #
 # The nightly suite publishes five Allure reports plus the portal at the same time.
 # We clone the newest gh-pages tip once (shallow), copy the files in without deleting
@@ -23,6 +25,9 @@ ATTEMPTS="${PUBLISH_ATTEMPTS:-20}"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 
 SRC_DIR="$(cd "$SRC_DIR" && pwd)"
+if [ -n "${PUBLISH_REMOVE_LIST:-}" ]; then
+  PUBLISH_REMOVE_LIST="$(cd "$(dirname "$PUBLISH_REMOVE_LIST")" && pwd)/$(basename "$PUBLISH_REMOVE_LIST")"
+fi
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
@@ -32,6 +37,22 @@ REMOTE="${PUBLISH_REMOTE:-https://github.com/${GITHUB_REPOSITORY}.git}"
 git_auth() { git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" "$@"; }
 
 GIT_BOT=(-c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com')
+
+# Deletes the files named in PUBLISH_REMOVE_LIST under the destination. Only plain relative
+# paths are accepted, so a bad line can never reach outside the destination folder.
+remove_listed_files() {
+  local target="$1" line
+  while IFS= read -r line || [ -n "$line" ]; do
+    [ -z "$line" ] && continue
+    case "$line" in
+      /* | *..* | *\\* )
+        echo "::error::Refusing to remove '$line': only plain paths inside '${DEST_DIR:-/}' are allowed."
+        exit 1
+        ;;
+    esac
+    rm -f -- "$target/$line"
+  done < "$PUBLISH_REMOVE_LIST"
+}
 
 # Builds a fresh commit on the newest tip. Exits 0 straight away when nothing changed.
 prepare_commit() {
@@ -43,6 +64,9 @@ prepare_commit() {
   TARGET="$WORK_DIR/site${DEST_DIR:+/$DEST_DIR}"
   mkdir -p "$TARGET"
   cp -a "$SRC_DIR/." "$TARGET/"
+  if [ -n "${PUBLISH_REMOVE_LIST:-}" ]; then
+    remove_listed_files "$TARGET"
+  fi
   touch .nojekyll
 
   git add -A

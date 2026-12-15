@@ -83,7 +83,10 @@ const isRun = (x: unknown): x is NormalizedRun =>
   Array.isArray((x as NormalizedRun).tests) &&
   typeof (x as NormalizedRun).startedAt === 'string';
 
-/** Every history record under `dir`, except the `latest/` copies (they duplicate a dated file). */
+/**
+ * Every history record under `dir`, except the `latest/` copies (they duplicate a dated file) and
+ * the monthly `aggregates/` that `retention.ts` writes (they are summaries, not runs).
+ */
 export function readHistory(dir: string): NormalizedRun[] {
   const runs: NormalizedRun[] = [];
   const seen = new Set<string>();
@@ -92,7 +95,7 @@ export function readHistory(dir: string): NormalizedRun[] {
       const name = entry.name;
       const full = path.join(d, name);
       if (entry.isDirectory()) {
-        if (name !== 'latest') walk(full);
+        if (name !== 'latest' && name !== 'aggregates') walk(full);
         continue;
       }
       if (!entry.isFile()) continue;
