@@ -60,3 +60,4 @@ tools/lighthouse/reports/
 
 # AI failure context bundles (Sprint 12.2)
 ai-context/
+triage.json
