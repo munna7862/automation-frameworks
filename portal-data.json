@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T16:27:36.223Z",
+  "generatedAt": "2026-12-15T16:28:17.424Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "bf7dfc0",
     "branch": "main",
     "message": "chore(deps): bump dotenv from 17.4.2 to 18.0.10 (#111)",
-    "ciRun": "34"
+    "ciRun": "23"
   },
   "kpis": {
     "totalTests": 396,
