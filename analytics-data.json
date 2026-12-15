@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T22:06:14.681Z",
+  "generatedAt": "2026-12-15T22:06:09.832Z",
   "windowDays": 30,
   "runCount": 30,
   "frameworks": [
@@ -12,10 +12,10 @@
     "selenium": [
       {
         "date": "2026-12-15",
-        "passed": 259,
+        "passed": 251,
         "failed": 0,
         "flaky": 0,
-        "total": 259,
+        "total": 251,
         "passRate": 1
       }
     ],
@@ -32,10 +32,10 @@
     "playwright": [
       {
         "date": "2026-12-15",
-        "passed": 3000,
+        "passed": 3006,
         "failed": 0,
         "flaky": 0,
-        "total": 3000,
+        "total": 3006,
         "passRate": 1
       }
     ]
