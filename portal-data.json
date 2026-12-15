@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T22:35:16.021Z",
+  "generatedAt": "2026-12-15T22:35:48.977Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "44829f9",
     "branch": "main",
     "message": "docs(planning): [Claude Duet] Sprint 10.2 new specs green 3x on DOCKER (#141)",
-    "ciRun": "35"
+    "ciRun": "97"
   },
   "kpis": {
     "totalTests": 417,
