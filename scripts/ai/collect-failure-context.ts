@@ -295,13 +295,34 @@ export function capContext(ctx: FailureContext, maxChars = MAX_CHARS): FailureCo
   return ctx;
 }
 
+const SECRET_ENV_NAME = /PASS|TOKEN|SECRET|KEY|CREDENTIAL|USER_NAME|USERNAME/i;
+
+/**
+ * Values of environment variables that look like credentials (for example the E2E user name
+ * and password a staging run gets from repository secrets). Playwright step titles can quote
+ * what a test typed, so these are masked wherever they appear.
+ */
+export function secretEnvValues(env: NodeJS.ProcessEnv = process.env): string[] {
+  return Object.entries(env)
+    .filter(([name, value]) => SECRET_ENV_NAME.test(name) && typeof value === 'string')
+    .map(([, value]) => (value as string).trim())
+    .filter((value) => value.length >= 4)
+    .sort((a, b) => b.length - a.length);
+}
+
+function maskValues(text: string, values: string[]): string {
+  let out = text;
+  for (const value of values) out = out.split(value).join('[REDACTED_ENV]');
+  return out;
+}
+
 /** Runs the second redaction pass over every string in the bundle. */
-export function redactDeep<T>(value: T): T {
-  if (typeof value === 'string') return redactString(value) as unknown as T;
-  if (Array.isArray(value)) return value.map((v) => redactDeep(v)) as unknown as T;
+export function redactDeep<T>(value: T, secrets: string[] = secretEnvValues()): T {
+  if (typeof value === 'string') return redactString(maskValues(value, secrets)) as unknown as T;
+  if (Array.isArray(value)) return value.map((v) => redactDeep(v, secrets)) as unknown as T;
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = redactDeep(v);
+    for (const [k, v] of Object.entries(value)) out[k] = redactDeep(v, secrets);
     return out as T;
   }
   return value;

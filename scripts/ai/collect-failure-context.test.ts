@@ -8,6 +8,8 @@ import {
   writeContexts,
   capContext,
   lastNetworkCalls,
+  redactDeep,
+  secretEnvValues,
   FailureContext,
   PwReport,
   MAX_CHARS
@@ -190,4 +192,27 @@ test('an oversized bundle is cut under the cap and says what was cut', () => {
   assert.ok(JSON.stringify(capped).length <= MAX_CHARS);
   assert.ok(capped.truncated.includes('network bodies'));
   assert.ok(capped.truncated.includes('ariaSnapshot'));
+});
+
+test('values of credential-like environment variables are masked everywhere', () => {
+  const env = {
+    E2E_PASSWORD: 'Synthetic-Pass-42',
+    USER_NAME: 'demo.user',
+    HOME: '/home/x',
+    API_KEY: 'k'
+  };
+  const secrets = secretEnvValues(env);
+  assert.deepEqual(secrets, ['Synthetic-Pass-42', 'demo.user']);
+  const out = redactDeep(
+    {
+      steps: [
+        'Fill "Synthetic-Pass-42" getByLabel(\'Password\')',
+        'Fill "demo.user" getByLabel(\'User\')'
+      ]
+    },
+    secrets
+  );
+  assert.ok(!JSON.stringify(out).includes('Synthetic-Pass-42'));
+  assert.ok(!JSON.stringify(out).includes('demo.user'));
+  assert.match(out.steps[0], /\[REDACTED_ENV\]/);
 });

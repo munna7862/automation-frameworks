@@ -87,3 +87,49 @@ In the chat interface, paste the following instruction:
 ### Step 3: Review and Run
 * Antigravity will examine the error context, identify the broken selector, match it against the updated HTML DOM snapshot, edit the code files, and replace the selector.
 * Run the test suite again to verify it is fully resolved!
+
+---
+
+## Workflow 4: AI Triage of Failed CI Runs (Sprint 12.2)
+
+When a Playwright shard fails on **DOCKER** (ephemeral BuggyBooks with synthetic data), CI adds a **🤖 AI Triage** section to the job's step summary and uploads `triage.json` as the `ai-triage-<suite>-shard-<n>` artifact. For each failed test (up to 5 per shard) it gives a category, a confidence, a root-cause hypothesis, evidence and a suggested fix. It is informational only: the step is `continue-on-error`, and the job result comes from the tests alone.
+
+### How it works
+
+1. `scripts/ai/collect-failure-context.ts` reads `playwright-e2e/test-results/results.json` and writes one small bundle per failed test to `ai-context/`: the error and stack, the source around the failing line, the steps, the Sprint 12.1 signature and category, the ARIA snapshot the failure hook attached, and the last 10 API calls without headers.
+2. `scripts/ai/triage.ts` sends each bundle with the versioned prompt in `.github/prompts/failure-triage.prompt.md` to the chosen provider, checks the answer against a schema and writes `triage.json`.
+
+### Providers
+
+| `AI_PROVIDER` | Where | Cost | Notes |
+| :--- | :--- | :--- | :--- |
+| `github-models` | CI | Free, rate-limited | Uses the job's `GITHUB_TOKEN` with `permissions: models: read`. Model from `AI_MODEL`, default `openai/gpt-4.1-mini`. |
+| `ollama` | Your machine | Free | Local Ollama at `OLLAMA_URL` (default `http://localhost:11434`). Model from `AI_MODEL`, default `gemma4:e4b`. |
+| `none` (default) | Anywhere | — | No model: a summary from the signature and category only. |
+
+### Privacy rules
+
+- Bundles never include storage state, cookies, request or response headers, `.env`, screenshots, videos or traces.
+- Every string is redacted twice (Sprint 6.1 rules: bearer tokens, JWTs, password and token fields), and values of credential-like environment variables are masked, because Playwright step titles can quote typed text.
+- Each bundle is cut to about 12k characters.
+- CI triage runs only on DOCKER, never on STAGING, which uses real test-account secrets.
+- If the model's answer is not valid, or it suggests a file outside `src/pages/**` or the failing spec, the fix is dropped and the heuristic summary is used.
+
+### Run it locally
+
+```bash
+# 1. Run the tests; a failed run leaves playwright-e2e/test-results/results.json
+cd playwright-e2e && npx playwright test --config=src/config/playwright.config.ts; cd ..
+
+# 2. Collect the failure context
+npx tsx scripts/ai/collect-failure-context.ts --results playwright-e2e/test-results/results.json
+
+# 3a. Triage with no model
+AI_PROVIDER=none npx tsx scripts/ai/triage.ts --context ai-context
+
+# 3b. Or with a local model
+ollama serve & ollama pull gemma4:e4b
+AI_PROVIDER=ollama npx tsx scripts/ai/triage.ts --context ai-context
+```
+
+`triage.json` and `ai-context/` are git-ignored.
