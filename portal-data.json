@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T15:57:16.410Z",
+  "generatedAt": "2026-12-15T16:05:10.158Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "0c1ef00",
+    "commit": "89afe70",
     "branch": "main",
-    "message": "fix(deps): [Claude Duet] upgrade zod to v4 and migrate env schema (#100)",
-    "ciRun": "53"
+    "message": "fix(wdio): [Claude Duet] upgrade WebdriverIO to v10 and run it on ubuntu-latest (#102)",
+    "ciRun": "21"
   },
   "kpis": {
     "totalTests": 396,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 305869,
+    "totalDurationMs": 394771,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 90888,
+        "durationMs": 179790,
         "passRate": "99.6%"
       },
       "highlights": [
