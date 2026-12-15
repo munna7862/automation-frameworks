@@ -1,0 +1,12 @@
+[2026-12-16 07:05:13] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797366913135-152bcdd5
+[2026-12-16 07:05:13] INFO: Network interception enabled with mode: api-only
+[2026-12-16 07:05:14] INFO: Verifying WebSocket status dot is connected before injecting events - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 07:05:14] INFO: Verifying hot-toast alert banner is rendered for purchase socket event - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 07:05:14] INFO: Verifying hot-toast alert banner is rendered for sale socket event - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 07:05:17] INFO: Verifying no hot-toast alert is rendered for a views socket event - Matched: [false]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 07:05:17] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/WebSockets-Test_008_WebSoc-c976d-st-Alert-Trigger-regression-chrome/network-log.json
+[2026-12-16 07:05:17] INFO: Cleaned up ephemeral test session: pw-w4-3-1797366913135-152bcdd5
