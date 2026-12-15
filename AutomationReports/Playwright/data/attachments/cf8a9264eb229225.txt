@@ -1,0 +1,7 @@
+[2026-12-16 02:45:16] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797351316935-fa48d573
+[2026-12-16 02:45:16] INFO: Network interception enabled with mode: api-only
+[2026-12-16 02:45:17] INFO: Navigating to catalog page: http://localhost:5173
+[2026-12-16 02:45:17] INFO: Total Books displayed in Catalog page are: 8
+[2026-12-16 02:45:17] INFO: Verifying initial catalog book count - Matched: [8]
+[2026-12-16 02:45:17] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Diagnostic-Test_011_Diagno-52b32-ructured-logging-regression-chrome/network-log.json
+[2026-12-16 02:45:17] INFO: Cleaned up ephemeral test session: pw-w4-3-1797351316935-fa48d573
