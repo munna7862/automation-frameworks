@@ -48,6 +48,9 @@ jobs:
       VUS: '5'
       DURATION: '10s'
       CI: 'true'
+      # Docker latencies are 1-4 ms; run-to-run jitter reached +2.5 ms (+73%) in the noise
+      # study (docs/performance/drift_noise_study.md). A regression must be >20% AND >=5 ms.
+      PERF_MIN_ABS_DELTA_MS: '5'
 
     steps:
       - name: Checkout repository

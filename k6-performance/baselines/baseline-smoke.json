@@ -1,43 +1,53 @@
 {
   "description": "BuggyBooks PR API Smoke Golden Baseline (5 VUs)",
-  "version": "1.0.0",
-  "generated_at": "2026-09-05T12:00:00Z",
-  "environment": "CI/Linux-x64",
+  "version": "2.0.0",
+  "generated_at": "2026-12-15T23:20:00Z",
+  "environment": "DOCKER (ephemeral buggybooks-up, http://localhost:4000)",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64",
+    "cpus": 4,
+    "image": "ubuntu-latest"
+  },
+  "calibration": {
+    "method": "median of 5 CI runs on unchanged code (PR #146, job re-runs)",
+    "runs": 5,
+    "pr": 146
+  },
   "metrics": {
     "http_req_duration": {
-      "avg": 4.2,
-      "med": 3.6,
-      "p(90)": 6.1,
-      "p(95)": 7.8,
-      "p(99)": 12.5,
-      "max": 28.0
+      "avg": 1.68,
+      "med": 1.41,
+      "p(90)": 2.49,
+      "p(95)": 2.69,
+      "max": 12.95
     },
     "catalog_duration": {
-      "avg": 3.9,
-      "med": 3.3,
-      "p(90)": 5.7,
-      "p(95)": 7.2,
-      "p(99)": 11.5
-    },
-    "search_duration": {
-      "avg": 4.4,
-      "med": 3.8,
-      "p(90)": 6.4,
-      "p(95)": 8.1,
-      "p(99)": 13.0
+      "avg": 2.08,
+      "med": 1.74,
+      "p(90)": 2.86,
+      "p(95)": 3.47,
+      "max": 12.95
     },
     "detail_duration": {
-      "avg": 3.5,
-      "med": 3.0,
-      "p(90)": 5.1,
-      "p(95)": 6.8,
-      "p(99)": 10.5
+      "avg": 1.44,
+      "med": 1.33,
+      "p(90)": 2.08,
+      "p(95)": 2.4,
+      "max": 3.2
+    },
+    "search_duration": {
+      "avg": 1.51,
+      "med": 1.36,
+      "p(90)": 2.43,
+      "p(95)": 2.62,
+      "max": 3.77
     },
     "http_req_failed": {
-      "rate": 0.0
+      "rate": 0
     },
     "http_reqs": {
-      "rate": 35.0
+      "rate": 36.8
     }
   }
 }

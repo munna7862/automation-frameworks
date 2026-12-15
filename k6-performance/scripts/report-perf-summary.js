@@ -57,9 +57,28 @@ function formatDelta(delta) {
   return `${sign}${delta.toFixed(2)}%`;
 }
 
-function getDeltaStatus(delta) {
+// Sprint 11.1 noise study: on the Docker app latencies are 1-4 ms, where run-to-run jitter
+// alone exceeds 20%. A delta only counts as a regression when it is also at least this many
+// milliseconds. Default 0 keeps the old percent-only behaviour.
+function getMinAbsDeltaMs() {
+  const raw = Number(process.env.PERF_MIN_ABS_DELTA_MS || 0);
+  return Number.isFinite(raw) && raw > 0 ? raw : 0;
+}
+
+function getDeltaStatus(delta, absDeltaMs, minAbsDeltaMs = getMinAbsDeltaMs()) {
   if (delta === null || delta === undefined || isNaN(delta))
     return { text: 'ℹ️ N/A', isRegression: false };
+  const belowFloor =
+    minAbsDeltaMs > 0 &&
+    absDeltaMs !== undefined &&
+    !isNaN(absDeltaMs) &&
+    absDeltaMs < minAbsDeltaMs;
+  if (delta > WARNING_THRESHOLD_PERCENT && belowFloor) {
+    return {
+      text: `🟢 NOISE (${formatDelta(delta)}, +${absDeltaMs.toFixed(2)} ms < ${minAbsDeltaMs} ms floor)`,
+      isRegression: false
+    };
+  }
   if (delta > REGRESSION_THRESHOLD_PERCENT) {
     return { text: `🔴 REGRESSION (${formatDelta(delta)})`, isRegression: true };
   }
@@ -204,7 +223,7 @@ function generateMarkdown(
 
       if (baseVal !== undefined && currentVal !== undefined) {
         const delta = calculateDelta(currentVal, baseVal);
-        const status = getDeltaStatus(delta);
+        const status = getDeltaStatus(delta, currentVal - baseVal);
         if (status.isRegression) {
           hasRegression = true;
         }
@@ -241,7 +260,8 @@ function generateMarkdown(
 
   // Baseline Comparison Table
   if (baselineRows.length > 0) {
-    md += `\n#### 📊 Relative Baseline Regression Analysis (Gate Threshold: +${REGRESSION_THRESHOLD_PERCENT.toFixed(1)}%)\n\n`;
+    const floorMs = getMinAbsDeltaMs();
+    md += `\n#### 📊 Relative Baseline Regression Analysis (Gate Threshold: +${REGRESSION_THRESHOLD_PERCENT.toFixed(1)}%${floorMs > 0 ? ` and at least +${floorMs} ms` : ''})\n\n`;
     if (isRegressionSimulated) {
       md += `> ⚠️ **Simulated Regression Mode Active**: Artificially injected +25% latency delta for gate verification.\n\n`;
     }
@@ -671,4 +691,10 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { generateMarkdown, calculateDelta, formatDelta, getDeltaStatus };
+module.exports = {
+  generateMarkdown,
+  calculateDelta,
+  formatDelta,
+  getDeltaStatus,
+  getMinAbsDeltaMs
+};
