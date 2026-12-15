@@ -1,0 +1,5 @@
+[2026-12-16 02:32:40] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797350560199-5db0f721
+[2026-12-16 02:32:40] INFO: Network interception enabled with mode: api-only
+[2026-12-16 02:32:40] INFO: Navigating to catalog page: http://localhost:5173
+[2026-12-16 02:32:41] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/EdgeStates-Test_001_Mocked-4b3a9--and-Settle-regression-mock-chrome/network-log.json
+[2026-12-16 02:32:41] INFO: Cleaned up ephemeral test session: pw-w4-3-1797350560199-5db0f721

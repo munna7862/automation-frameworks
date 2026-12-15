@@ -1,0 +1,4 @@
+[2026-12-16 02:32:31] INFO: Verifying POST /api/test/config status is 200
+[2026-12-16 02:32:31] INFO: Verifying visualChaos saved as true
+[2026-12-16 02:32:31] INFO: Verifying checkoutFailureRate saved as 0.5
+[2026-12-16 02:32:31] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797350551768-2ecb14bd

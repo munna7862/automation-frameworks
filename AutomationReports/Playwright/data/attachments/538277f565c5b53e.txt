@@ -1,0 +1,5 @@
+[2026-12-16 02:32:45] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w6-2-1797350565448-0c6583dd
+[2026-12-16 02:32:45] INFO: Network interception enabled with mode: api-only
+[2026-12-16 02:32:46] INFO: Verifying orphaned form label and unlinked input ID under chaos mode - Condition met (true)
+[2026-12-16 02:32:46] INFO: Captured 5 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_007_A11yScanVali-97906-ilure-regression-chaos-a11y-chrome/network-log.json
+[2026-12-16 02:32:46] INFO: Cleaned up ephemeral test session: pw-w6-2-1797350565448-0c6583dd
