@@ -1,0 +1,2 @@
+[2026-12-16 02:22:24] INFO: Verifying API preserves custom x-correlation-id header
+[2026-12-16 02:22:24] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797349944046-ac5a4c5d
