@@ -9,20 +9,8 @@ on:
       - 'package.json'
   workflow_dispatch:
     inputs:
-      scenario:
-        description: 'k6 Scenario to execute'
-        required: true
-        default: 'smoke-load.js'
-        type: choice
-        options:
-          - 'smoke-load.js'
-          - 'catalog-load.js'
-          - 'ecommerce-journey.js'
-          - 'checkout-stress.js'
-          - 'inventory-stress.js'
-          - 'auth-stress.js'
       vus:
-        description: 'Virtual Users (VUs)'
+        description: 'Virtual Users for the Render smoke run (capped at 5)'
         required: false
         default: '5'
         type: string
@@ -31,17 +19,23 @@ on:
         required: false
         default: '10s'
         type: string
-      target_host:
-        description: 'Target API Host URL'
-        required: false
-        default: 'https://buggy-books.onrender.com'
-        type: string
+      target:
+        description: 'Where to run: docker (ephemeral app, drift gate) or render (informational, max 5 VUs)'
+        required: true
+        default: 'docker'
+        type: choice
+        options:
+          - 'docker'
+          - 'render'
 
 permissions: {}
 
 jobs:
+  # Sprint 11.1 US-AF-1111: the PR drift gate runs against the ephemeral Docker app,
+  # so results don't depend on Render cold starts or shared staging state.
   k6-benchmark-and-drift-gate:
     name: k6 Performance & Drift Gate
+    if: github.event_name == 'pull_request' || inputs.target == 'docker'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -49,9 +43,112 @@ jobs:
       contents: read
 
     env:
-      BASE_URL: ${{ inputs.target_host || 'https://buggy-books.onrender.com' }}
-      VUS: ${{ inputs.vus || '5' }}
-      DURATION: ${{ inputs.duration || '10s' }}
+      BASE_URL: http://localhost:4000
+      TARGET_ENV: DOCKER
+      VUS: '5'
+      DURATION: '10s'
+      CI: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'false'
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.1.0
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Pre-Flight State Reset
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Run k6 Smoke (5 VUs)
+        id: smoke
+        run: npm run perf:smoke --workspace=k6-performance
+
+      - name: Mid-Run State Reset
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Run k6 Catalog Load (50 VUs)
+        id: catalog
+        if: ${{ !cancelled() }}
+        run: npm run perf:catalog --workspace=k6-performance
+
+      - name: Print Calibration Data
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: |
+          echo "runner.os=${RUNNER_OS} runner.arch=${RUNNER_ARCH} cpus=$(nproc)"
+          for f in perf-summary-smoke.json perf-summary-catalog.json; do
+            if [ -f "$f" ]; then
+              echo "CALIBRATION ${f}"
+              jq -c '.metrics | with_entries(select((.key | endswith("_duration")) or .key == "http_req_failed" or .key == "http_reqs")) | map_values(.values)' "$f"
+            fi
+          done
+
+      - name: Drift Gate (smoke vs baseline-smoke)
+        id: drift-smoke
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: node scripts/report-perf-summary.js perf-summary-smoke.json "k6 Smoke Drift Gate (DOCKER)" --baseline=baselines/baseline-smoke.json --clean
+
+      - name: Drift Gate (catalog vs baseline-catalog)
+        id: drift-catalog
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: node scripts/report-perf-summary.js perf-summary-catalog.json "k6 Catalog Drift Gate (DOCKER)" --baseline=baselines/baseline-catalog.json
+
+      - name: Teardown State Reset
+        if: always()
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Stop Ephemeral BuggyBooks Environment
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+        with:
+          artifact-name: k6-buggybooks-container-logs
+
+      - name: Upload Performance Reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: k6-performance-reports
+          path: |
+            k6-performance/report*.html
+            k6-performance/perf-summary*.json
+            k6-performance/k6-summary.md
+          retention-days: 14
+
+  # Render staging is informational only: manual dispatch, at most 5 VUs, no drift gate.
+  k6-render-informational:
+    name: k6 Render Staging (informational)
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+
+    env:
+      BASE_URL: https://buggy-books.onrender.com
+      TARGET_ENV: STAGING
+      DURATION: ${{ inputs.duration }}
+      REQUESTED_VUS: ${{ inputs.vus }}
       CI: 'true'
 
     steps:
@@ -72,37 +169,31 @@ jobs:
       - name: Render Staging Warm-Up Pre-Flight Probe
         uses: ./.github/actions/staging-warmup
         with:
-          api-url: ${{ env.BASE_URL }}/api/books
+          api-url: https://buggy-books.onrender.com/api/books
 
-      - name: Execute k6 Performance Benchmark
-        id: run-k6
-        shell: bash
-        env:
-          SCENARIO: ${{ inputs.scenario || 'smoke-load.js' }}
+      # Only the smoke scenario honours VUS; the others have fixed stages up to 50+ VUs,
+      # which is too much for the shared free Render instance.
+      - name: Execute k6 Smoke (max 5 VUs)
+        working-directory: k6-performance
         run: |
-          echo "Executing k6 scenario: ${SCENARIO} with ${VUS} VUs for ${DURATION}..."
-          npm run perf:smoke --workspace=k6-performance
-
-      - name: Run Relative Baseline Drift Regression Gate
-        id: drift-gate
-        shell: bash
-        run: |
-          echo "Evaluating response time drift against golden baseline..."
-          npm run perf:drift-check --workspace=k6-performance
+          VUS="$REQUESTED_VUS"
+          if ! [[ "$VUS" =~ ^[0-9]+$ ]] || [ "$VUS" -lt 1 ] || [ "$VUS" -gt 5 ]; then VUS=5; fi
+          export VUS
+          echo "Running smoke-load.js against Render with ${VUS} VUs for ${DURATION}"
+          npm run perf:smoke
 
       - name: Teardown Staging State Reset
         if: always()
         uses: ./.github/actions/chaos-reset
         with:
-          api-base: ${{ env.BASE_URL }}
+          api-base: https://buggy-books.onrender.com
 
       - name: Upload Performance Reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
         with:
-          name: k6-performance-reports
+          name: k6-render-reports
           path: |
-            k6-performance/report.html
+            k6-performance/report*.html
             k6-performance/perf-summary*.json
-            k6-performance/k6-summary.md
           retention-days: 14
