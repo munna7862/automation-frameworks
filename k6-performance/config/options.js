@@ -72,6 +72,41 @@ export const topologies = {
     }
   },
 
+  // Open model (Sprint 11.1): fixed arrival rate, so a slow API drops iterations instead of
+  // quietly lowering the load. Spread into a scenario's options; the script must export `browse`.
+  throughput: {
+    scenarios: {
+      browse: {
+        executor: 'constant-arrival-rate',
+        rate: 50,
+        timeUnit: '1s',
+        duration: '2m',
+        preAllocatedVUs: 50,
+        maxVUs: 200,
+        exec: 'browse'
+      }
+    },
+    thresholds: { dropped_iterations: ['count<10'], checks: ['rate>0.99'] }
+  },
+
+  rampingRps: {
+    scenarios: {
+      ramp: {
+        executor: 'ramping-arrival-rate',
+        startRate: 10,
+        timeUnit: '1s',
+        stages: [
+          { target: 50, duration: '1m' },
+          { target: 100, duration: '2m' },
+          { target: 0, duration: '30s' }
+        ],
+        preAllocatedVUs: 50,
+        maxVUs: 300
+      }
+    },
+    thresholds: { dropped_iterations: ['count<10'], checks: ['rate>0.99'] }
+  },
+
   // Endurance & Memory Soak Profile (Steady 15 VUs)
   soak: {
     stages: [
