@@ -1,0 +1,22 @@
+[2026-12-16 04:48:27] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797358707448-cbf709f4
+[2026-12-16 04:48:27] INFO: Network interception enabled with mode: api-only
+[2026-12-16 04:48:28] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:28] INFO: Entering username: chaosUser_1797358707729
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:28] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:29] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:29] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:29] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:29] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:30] INFO: Clicking on Checkout link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:30] INFO: Asserting checkout button has margin-left: 15px, actual: 15px - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:30] INFO: Captured 11 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_010_-25843-rgin-Shift-regression-chaos-chrome/network-log.json
+[2026-12-16 04:48:30] INFO: Cleaned up ephemeral test session: pw-w2-1-1797358707448-cbf709f4

@@ -1,0 +1,8 @@
+[2026-12-16 04:47:58] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797358678582-7f33e47b
+[2026-12-16 04:47:58] INFO: Network interception enabled with mode: api-only
+[2026-12-16 04:47:58] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:47:59] INFO: Getting first book title in catalog
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:47:59] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/EdgeStates-Test_001_Mocked-f113b--Happy-Path-regression-mock-chrome/network-log.json
+[2026-12-16 04:47:59] INFO: Cleaned up ephemeral test session: pw-w2-1-1797358678582-7f33e47b

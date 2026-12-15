@@ -1,0 +1,30 @@
+[2026-12-16 04:48:08] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797358688991-06aff90e
+[2026-12-16 04:48:09] INFO: Network interception enabled with mode: api-only
+[2026-12-16 04:48:10] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:10] INFO: Entering full name: Full refresh_ui_user_cISgA
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:10] INFO: Entering username: refresh_ui_user_cISgA
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:10] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:10] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:10] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:11] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:11] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:11] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:14] INFO: Clicking on Profile navbar link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:14] INFO: Getting profile avatar preview image src
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:19] INFO: Verifying profile page opened successfully post silent token refresh - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:19] INFO: Verifying user is retained on profile page without logout - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-16 04:48:19] INFO: Captured 13 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Refresh-Test_006_JwtRefres-ba952-nt-Request-Retry-regression-chrome/network-log.json
+[2026-12-16 04:48:19] INFO: Cleaned up ephemeral test session: pw-w4-3-1797358688991-06aff90e
