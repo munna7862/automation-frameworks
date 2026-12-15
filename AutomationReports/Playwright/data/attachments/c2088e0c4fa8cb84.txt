@@ -1,0 +1,16 @@
+[2026-12-16 08:33:40] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w8-3-1797372220206-1cc85b53
+[2026-12-16 08:33:40] INFO: Network interception enabled with mode: api-only
+[2026-12-16 08:33:40] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:41] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:42] INFO: Entering username: a11y_no_such_user
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:42] INFO: Entering password: WrongPassword1!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:42] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:43] INFO: Getting error banner text
+no test runtime is found. Please check test framework configuration
+[2026-12-16 08:33:46] INFO: Captured 9 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_013_A11yPageCove-2a939-2-2-AA-scan-regression-a11y-chrome/network-log.json
+[2026-12-16 08:33:46] INFO: Cleaned up ephemeral test session: pw-w8-3-1797372220206-1cc85b53
