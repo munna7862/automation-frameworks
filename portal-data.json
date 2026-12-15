@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T20:08:10.182Z",
+  "generatedAt": "2026-12-15T20:38:08.645Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "656bc36",
+    "commit": "aee552b",
     "branch": "main",
-    "message": "feat(infra): [Claude Duet] BuggyBooks Helm chart for kind with lint checks (US-AF-1231) (#129)",
-    "ciRun": "73"
+    "message": "docs(infra): [Claude Duet] Sprint 12.3 cloud-native architecture doc and catalog note (#132)",
+    "ciRun": "74"
   },
   "kpis": {
-    "totalTests": 413,
-    "totalPassed": 412,
+    "totalTests": 414,
+    "totalPassed": 413,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 285620,
+    "totalDurationMs": 308544,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 69752,
+        "durationMs": 93030,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 6,
-        "passed": 6,
+        "total": 7,
+        "passed": 7,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 12108,
+        "durationMs": 11754,
         "passRate": "100.0%"
       },
       "highlights": [
