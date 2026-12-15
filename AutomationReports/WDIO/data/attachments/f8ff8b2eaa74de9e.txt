@@ -1,0 +1,3 @@
+[2026-12-15 14:07:09] INFO: Verifying GET /api/test/config status is 200
+[2026-12-15 14:07:09] INFO: Verifying visualChaos default value is false
+[2026-12-15 14:07:09] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797305829508-8d16acfd

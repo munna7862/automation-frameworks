@@ -1,0 +1,2 @@
+[2026-12-15 14:07:09] INFO: Verifying 400 Bad Request returned for invalid data type
+[2026-12-15 14:07:09] INFO: Cleaned up ephemeral API test session: pw-api-w1-1-1797305829546-e0149c4c
