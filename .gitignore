@@ -53,3 +53,7 @@ k6-performance/k6-summary*.md
 .DS_Store
 Thumbs.db
 
+
+# Lighthouse CI (tools/lighthouse)
+.lighthouseci/
+tools/lighthouse/reports/

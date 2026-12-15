@@ -1,0 +1,13 @@
+{
+  "name": "buggybooks-lighthouse-ci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lighthouse CI runner for the BuggyBooks DOCKER stack (Sprint 10.2, US-AF-1023). Kept outside the npm workspaces so its dependencies install only in the Lighthouse job.",
+  "license": "ISC",
+  "scripts": {
+    "lhci": "lhci autorun --config=../../lighthouserc.json"
+  },
+  "devDependencies": {
+    "@lhci/cli": "0.17.0"
+  }
+}
