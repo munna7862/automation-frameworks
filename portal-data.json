@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T17:25:30.797Z",
+  "generatedAt": "2026-12-15T18:05:52.203Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "f5670cb",
+    "commit": "58717bc",
     "branch": "main",
-    "message": "fix(ci): [Claude Duet] keep each nightly suite's artifacts and results separate (#117)",
-    "ciRun": "73"
+    "message": "test(selenium): [GPT Dot] verify catalog detail parity in Chrome",
+    "ciRun": "63"
   },
   "kpis": {
     "totalTests": 410,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 314873,
+    "totalDurationMs": 310159,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 101138,
+        "durationMs": 99330,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 8021,
+        "durationMs": 6537,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 5,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10714,
+        "durationMs": 9292,
         "passRate": "100.0%"
       },
       "highlights": [
