@@ -16,6 +16,7 @@ import { test as base, expect, APIRequestContext, mergeTests } from '@playwright
 import { captureFailureState } from './failure-hook';
 import { dataTest } from './data.fixture';
 import { webVitalsTest } from '../perf/web-vitals.fixture';
+import { a11yTest } from '../a11y/a11y.fixture';
 import axios from 'axios';
 
 export { expect };
@@ -145,7 +146,7 @@ const baseTest = base.extend<TestFixtures>({
   }
 });
 
-export const test = mergeTests(baseTest, dataTest, webVitalsTest);
+export const test = mergeTests(baseTest, dataTest, webVitalsTest, a11yTest);
 
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status !== testInfo.expectedStatus) {
