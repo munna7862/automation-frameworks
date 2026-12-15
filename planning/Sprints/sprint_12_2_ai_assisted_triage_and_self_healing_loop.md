@@ -86,20 +86,28 @@ gh workflow run healer.yml -f spec_path=src/tests/ui/BookCatalog/Test_001_Initia
 
 ## 5. Code Review Checklist
 
-- [ ] No unredacted data can reach a provider (redaction applied twice; unit test with a planted JWT and password).
-- [ ] Triage is informational: it can never change a job's conclusion.
-- [ ] The healer path allow-list is enforced in code, not only in the prompt.
-- [ ] Healer output is always a **draft** PR; no auto-merge, no push to main.
-- [ ] The model and prompt versions are recorded in `triage.json` for reproducibility.
-- [ ] Workflow permissions minimal; secrets not exposed to model prompts.
+- [x] No unredacted data can reach a provider (redaction applied twice; unit test with a planted JWT and password).
+  - `redactDeep()` in the collector and `redactString()` again in `triage.ts`; `collect-failure-context.test.ts` plants a synthetic JWT, password and cookie.
+- [x] Triage is informational: it can never change a job's conclusion.
+  - The step is `continue-on-error: true` and runs before "Fail job if tests failed", which decides the result from `steps.tests.outcome` alone.
+- [x] The healer path allow-list is enforced in code, not only in the prompt.
+  - `checkDiff()` in `scripts/ai/heal.ts` rejects any diff outside the spec and existing page objects before it is applied (unit tests in `heal.test.ts`).
+- [x] Healer output is always a **draft** PR; no auto-merge, no push to main.
+  - `healer.yml` pushes only a new branch and creates the PR with `draft: true`; it has no merge step and no `pull_request_target`.
+- [x] The model and prompt versions are recorded in `triage.json` for reproducibility.
+- [x] Workflow permissions minimal; secrets not exposed to model prompts.
+  - `healer.yml` sets `permissions: {}` at the top and grants `contents`, `pull-requests` and `models` only to its job. Triage runs on DOCKER only and masks the values of credential-like environment variables in the bundle.
 
 ---
 
 ## 6. Definition of Done
 
 - [ ] A failed nightly run shows an AI Triage section (GitHub Models) and `triage.json`.
+  - The section and `triage.json` appear with the rule-based fallback; a GitHub Models answer needs the account's model access first.
 - [ ] Healer produced at least 1 valid draft PR on the evaluation branch.
+  - Blocked on the same model access, and on the "Allow GitHub Actions to create and approve pull requests" setting.
 - [ ] Evaluation doc published with accuracy numbers.
+  - Partly: `docs/ai/triage_evaluation.md` has the rule-based numbers (4 of 5 seeds, 10 of 11 contexts). Model accuracy is still unmeasured because GitHub Models answered `OK` from this repo's runners.
 
 ---
 
