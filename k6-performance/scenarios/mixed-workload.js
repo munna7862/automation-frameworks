@@ -27,6 +27,7 @@ const SESSION_ID = 'k6-mixed-workload';
 
 const CART_GET = 'GET /api/cart';
 const CART_ADD = 'POST /api/cart';
+const CART_REMOVE = 'DELETE /api/cart/:id';
 const CHECKOUT = 'POST /api/checkout/process';
 const REGISTER = 'POST /api/register';
 const LOGIN = 'POST /api/login';
@@ -64,10 +65,20 @@ export const options = {
       [ENDPOINTS.detail]: 300,
       [CART_GET]: 500,
       [CART_ADD]: 500,
+      [CART_REMOVE]: 500,
       [CHECKOUT]: 800
     })
   }
 };
+
+// Logs the first failure per request name, so a red run shows why in the job log.
+const reported = {};
+function noteFailure(res, name) {
+  if (res.status >= 200 && res.status < 300) return;
+  if (reported[name]) return;
+  reported[name] = true;
+  console.warn(`mixed: ${name} answered HTTP ${res.status}: ${String(res.body).slice(0, 160)}`);
+}
 
 function headers() {
   return getStandardHeaders(SESSION_ID);
@@ -138,13 +149,19 @@ export function cart(data) {
   if (!ensureSignedIn(data)) return;
   const params = { headers: headers() };
   const view = http.get(`${BASE_URL}/api/cart`, withEndpointTag(params, CART_GET));
+  noteFailure(view, CART_GET);
   check(view, { 'cart: view 200': (r) => r.status === 200 });
   const add = http.post(
     `${BASE_URL}/api/cart`,
     JSON.stringify({ bookId: '2' }),
     withEndpointTag(params, CART_ADD)
   );
+  noteFailure(add, CART_ADD);
   check(add, { 'cart: add 200': (r) => r.status === 200 });
+  // Shoppers who don't buy put the book back, so the cart stays one item deep.
+  const remove = http.del(`${BASE_URL}/api/cart/2`, null, withEndpointTag(params, CART_REMOVE));
+  noteFailure(remove, CART_REMOVE);
+  check(remove, { 'cart: remove 200': (r) => r.status === 200 });
 }
 
 export function checkout(data) {
@@ -155,6 +172,7 @@ export function checkout(data) {
     JSON.stringify({ bookId: CHECKOUT_BOOK_ID }),
     withEndpointTag(params, CART_ADD)
   );
+  noteFailure(add, CART_ADD);
   check(add, { 'checkout: add 200': (r) => r.status === 200 });
   sleep(0.1);
   const res = http.post(
@@ -166,6 +184,7 @@ export function checkout(data) {
     }),
     withEndpointTag(params, CHECKOUT)
   );
+  noteFailure(res, CHECKOUT);
   check(res, {
     'checkout: 200': (r) => r.status === 200,
     'checkout: order created': (r) => {
