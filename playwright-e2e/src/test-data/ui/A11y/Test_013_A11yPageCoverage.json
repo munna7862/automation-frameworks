@@ -1,0 +1,14 @@
+{
+  "SEARCH_TERM": "the",
+  "BOOK_ID": 1,
+  "INVALID_LOGIN": {
+    "username": "a11y_no_such_user",
+    "password": "WrongPassword1!"
+  },
+  "SHIPPING": {
+    "firstName": "Ada",
+    "lastName": "Tester"
+  },
+  "CARD_NUMBER": "4242424242424242",
+  "CONFIRMATION_TEXT": "Thank you for your order"
+}

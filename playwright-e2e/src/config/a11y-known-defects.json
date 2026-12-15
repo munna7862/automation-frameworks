@@ -1,0 +1,35 @@
+{
+  "_comment": "Accessibility defects that BuggyBooks ships with today, found by UI-A11Y-01 to 04 on 2026-12-15. A scan still reports them (axe JSON, annotations, a11y summary) but they do not fail the run, so any NEW critical/serious violation does. Remove an entry once the app fixes it. A node only counts as known when its selector contains one of the listed fragments for that rule.",
+  "defects": [
+    {
+      "rule": "color-contrast",
+      "selectors": [".author-meta-tag"],
+      "reason": "Catalog author line: var(--text) at opacity 0.8 on the card background is below 4.5:1."
+    },
+    {
+      "rule": "color-contrast",
+      "selectors": [".field-error-msg"],
+      "reason": "Checkout field errors: #ef4444 at 12px on white is about 3.8:1."
+    },
+    {
+      "rule": "color-contrast",
+      "selectors": ["#step-indicator-"],
+      "reason": "Checkout wizard: the completed step label is below 4.5:1."
+    },
+    {
+      "rule": "color-contrast",
+      "selectors": [".payment-success-card > h2"],
+      "reason": "Order confirmation heading: #10b981 on white is about 2.5:1."
+    },
+    {
+      "rule": "color-contrast",
+      "selectors": [".ws-dropdown-header > span"],
+      "reason": "Notification centre header counter is below 4.5:1."
+    },
+    {
+      "rule": "label",
+      "selectors": ["#profile-avatar-input"],
+      "reason": "Profile avatar file input has no label or aria-label."
+    }
+  ]
+}

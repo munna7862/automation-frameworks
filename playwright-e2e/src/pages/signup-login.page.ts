@@ -59,6 +59,10 @@ export class SignUpPage extends BasePage {
     return { username: this.tfldUsername, password: this.tfldPassword, signIn: this.btnSignIn };
   }
 
+  public async waitForAuthCard(): Promise<void> {
+    await this.page.locator('.auth-card').waitFor({ state: 'visible', timeout: 15000 });
+  }
+
   public async getErrorBannerText(): Promise<string> {
     await this.eleErrorBanner.waitFor({ state: 'visible', timeout: 5000 });
     return (await this.doGetText(this.eleErrorBanner, 'Getting error banner text')) || '';
