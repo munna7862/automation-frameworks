@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T18:41:37.604Z",
+  "generatedAt": "2026-12-15T18:57:11.479Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "c625ef3",
+    "commit": "8ebf180",
     "branch": "main",
-    "message": "feat(utils): [Claude Duet] collect a redacted failure context per failed test (US-AF-1221) (#120)",
-    "ciRun": "71"
+    "message": "ci(ci): [Claude Duet] AI triage on failed DOCKER Playwright shards (US-AF-1222) (#122)",
+    "ciRun": "31"
   },
   "kpis": {
     "totalTests": 412,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 320432,
+    "totalDurationMs": 306979,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 243,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 106525,
+        "durationMs": 93072,
         "passRate": "99.6%"
       },
       "highlights": [
