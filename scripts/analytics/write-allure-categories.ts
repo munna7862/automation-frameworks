@@ -9,20 +9,25 @@
  * scripts/generate-allure-environment.js copies it into each `allure-results/categories.json`,
  * so every Allure report groups failures the same way the analytics do.
  */
-import { existsSync, readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import path from 'path';
 import { allureCategories } from './classify';
 
 export const CATEGORY_FILE = path.resolve(__dirname, 'allure-categories.json');
 
+function readCurrent(): string | undefined {
+  try {
+    return JSON.stringify(JSON.parse(readFileSync(CATEGORY_FILE, 'utf8')));
+  } catch {
+    return undefined;
+  }
+}
+
 function main(): void {
-  // Compare parsed JSON, so Prettier's layout of the committed file doesn't matter.
-  const expected = JSON.stringify(allureCategories());
-  const fresh =
-    existsSync(CATEGORY_FILE) &&
-    JSON.stringify(JSON.parse(readFileSync(CATEGORY_FILE, 'utf8'))) === expected;
+  const expected = allureCategories();
   if (process.argv.includes('--check')) {
-    if (!fresh) {
+    // Compare parsed JSON, so Prettier's layout of the committed file doesn't matter.
+    if (readCurrent() !== JSON.stringify(expected)) {
       console.error(
         `Out of date: ${CATEGORY_FILE}. Run scripts/analytics/write-allure-categories.ts`
       );
@@ -31,7 +36,7 @@ function main(): void {
     console.log('allure-categories.json is up to date');
     return;
   }
-  writeFileSync(CATEGORY_FILE, `${JSON.stringify(allureCategories(), null, 2)}\n`);
+  writeFileSync(CATEGORY_FILE, `${JSON.stringify(expected, null, 2)}\n`);
   console.log(`Wrote ${CATEGORY_FILE}`);
 }
 
