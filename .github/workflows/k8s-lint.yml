@@ -72,7 +72,10 @@ jobs:
         run: |
           helm template buggybooks "$CHART" > /tmp/default.yaml
           helm template buggybooks "$CHART" --set jwt.existingSecret=buggybooks-jwt-from-ci > /tmp/existing-secret.yaml
-          kubeconform -strict -summary /tmp/default.yaml /tmp/existing-secret.yaml infra/k8s/jobs/*.yaml
+          kubeconform -strict -summary \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            /tmp/default.yaml /tmp/existing-secret.yaml infra/k8s/jobs/*.yaml infra/k8s/k6/*.yaml
 
       - name: Check names, probes and secret handling
         shell: bash

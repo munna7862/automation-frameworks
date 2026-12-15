@@ -2,7 +2,7 @@
 
 Sprint 12.3 runs BuggyBooks and the test suites inside a Kubernetes cluster at no cost, using
 [kind](https://kind.sigs.k8s.io/) on a GitHub-hosted runner. This folder holds the cluster config,
-the Helm chart and the Playwright shard Job; the k6-operator TestRun comes in the next story.
+the Helm chart, the Playwright shard Job and the k6-operator TestRun.
 
 | Path                          | What it is                                                                                |
 | :---------------------------- | :---------------------------------------------------------------------------------------- |
@@ -37,6 +37,13 @@ whole run:
    Step Summary with per-shard exit codes and pass, fail, flaky and skipped counts. The job fails
    if a shard left no result or the merged report has unexpected failures, and dumps pods,
    events and logs when anything fails.
+
+6. Installs k6-operator (pinned release bundle, checksum verified) and a separate `buggybooks`
+   release, packs `k6-performance/scenarios/catalog-load.js` with its imports into one
+   `k6 archive`, stores it in the ConfigMap `k6-catalog-load`, and applies the TestRun. Three
+   runner pods share the scenario's 50 VUs. The step fails if the TestRun doesn't reach
+   `finished`; a crossed threshold (runner exit code 99) is a warning, because a shared 4-CPU
+   runner is no benchmark.
 
 Locally, after the steps under "Try it locally" with four releases:
 

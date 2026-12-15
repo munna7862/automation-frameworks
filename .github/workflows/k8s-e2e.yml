@@ -3,7 +3,8 @@
 #
 # A Kubernetes cluster inside the runner (kind), one BuggyBooks Helm release per shard, and
 # the Playwright regression as a 4-pod Indexed Job. The blob reports are merged on the
-# runner into one HTML report (artifact) and a Step Summary.
+# runner into one HTML report (artifact) and a Step Summary. Then k6-operator runs the
+# catalog load scenario across 3 runner pods against its own release (US-AF-1233).
 # Resource heavy, so it runs weekly, on demand, and on PRs that change its own files.
 # =============================================================
 
@@ -18,6 +19,7 @@ on:
     paths:
       - 'infra/images/test-runner/**'
       - 'infra/k8s/jobs/**'
+      - 'infra/k8s/k6/**'
       - 'infra/k8s/kind-config.yaml'
       - '.github/workflows/k8s-e2e.yml'
 
@@ -32,6 +34,9 @@ env:
   CHART: infra/k8s/charts/buggybooks
   SHARDS: '4'
   RESULTS_DIR: /tmp/k8s-results
+  K6_OPERATOR_VERSION: v1.8.0
+  K6_OPERATOR_BUNDLE_SHA256: bac7df48f15aa1179cb792f28ed3b9c04a474916330aab068d2890143e995b58
+  K6_IMAGE: grafana/k6:1.8.3
 
 jobs:
   k8s-e2e:
@@ -68,6 +73,7 @@ jobs:
       # calls the API on localhost:4000 works because each shard pod forwards that port to
       # its own release. The JWT secret is random per run and never stored.
       - name: Deploy BuggyBooks (one release per shard)
+        id: deploy
         shell: bash
         run: |
           set -euo pipefail
@@ -167,6 +173,96 @@ jobs:
           cat "$SUMMARY_MD"
           cat "$SUMMARY_MD" >> "$GITHUB_STEP_SUMMARY"
 
+      # ---- Distributed load with k6-operator (US-AF-1233) ----
+      - name: Install k6-operator (checksum verified)
+        id: k6op
+        if: always() && steps.deploy.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSfL -o /tmp/k6-operator.yaml \
+            "https://raw.githubusercontent.com/grafana/k6-operator/${K6_OPERATOR_VERSION}/bundle.yaml"
+          echo "${K6_OPERATOR_BUNDLE_SHA256}  /tmp/k6-operator.yaml" | sha256sum -c -
+          kubectl apply --server-side -f /tmp/k6-operator.yaml
+          kubectl -n k6-operator-system wait --for=condition=Available deployment --all --timeout=180s
+
+      - name: Run the catalog load across 3 k6 runners
+        id: k6
+        if: always() && steps.k6op.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Its own release, so the load never meets state the Playwright shards left behind.
+          helm upgrade --install buggybooks "$CHART" \
+            --set frontend.replicas=0 \
+            --set-string "jwt.secret=$(openssl rand -hex 24)" --wait --timeout 300s
+          # One archive holds the scenario and the config/ and utils/ files it imports.
+          mkdir -p /tmp/k6-archive
+          docker run --rm -u "$(id -u):$(id -g)" -v "$PWD/k6-performance:/src:ro" -v /tmp/k6-archive:/out \
+            -w /src "$K6_IMAGE" archive scenarios/catalog-load.js -O /out/catalog-load.tar
+          kubectl create configmap k6-catalog-load --from-file=/tmp/k6-archive/catalog-load.tar
+          kubectl apply -f infra/k8s/k6/testrun-catalog.yaml
+          stage=""
+          for _ in $(seq 1 60); do
+            stage=$(kubectl get testrun k6-catalog-load -o jsonpath='{.status.stage}' 2>/dev/null || true)
+            if [ "$stage" = "finished" ] || [ "$stage" = "error" ]; then break; fi
+            sleep 10
+          done
+          echo "stage=${stage:-unknown}" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RESULTS_DIR/k6"
+          for pod in $(kubectl get pods -l k6_cr=k6-catalog-load,runner=true -o name); do
+            name="${pod#pod/}"
+            kubectl logs "$pod" > "$RESULTS_DIR/k6/${name}.log" 2>&1 || true
+            kubectl get "$pod" -o jsonpath='{.status.containerStatuses[0].state.terminated.exitCode}' \
+              > "$RESULTS_DIR/k6/${name}.exit-code" 2>/dev/null || true
+          done
+          if [ "$stage" != "finished" ]; then
+            echo "::error::The k6 TestRun ended in stage '${stage:-unknown}' instead of 'finished'."
+            exit 1
+          fi
+
+      - name: Summarize the k6 run
+        if: always() && steps.k6op.outcome == 'success'
+        shell: bash
+        env:
+          STAGE: ${{ steps.k6.outputs.stage }}
+        run: |
+          set -uo pipefail
+          K6_MD="$RESULTS_DIR/k6/summary.md"
+          mkdir -p "$RESULTS_DIR/k6"
+          {
+            echo "### 📈 k6-operator: catalog load, 3 runners"
+            echo ""
+            echo "TestRun stage: **${STAGE:-unknown}**"
+            echo ""
+            echo "| Runner pod | Exit code |"
+            echo "| :--- | :--- |"
+            for f in "$RESULTS_DIR"/k6/*.exit-code; do
+              [ -e "$f" ] || continue
+              code=$(cat "$f"); code=${code:-?}
+              echo "| $(basename "$f" .exit-code) | $code |"
+            done
+            echo ""
+            echo "Exit code 99 means a threshold was crossed. On a shared 4-CPU runner that is"
+            echo "reported, not failed: this run proves distributed execution, not a benchmark."
+            echo ""
+            echo '```text'
+            for f in "$RESULTS_DIR"/k6/*.log; do
+              [ -e "$f" ] || continue
+              echo "== $(basename "$f" .log)"
+              grep -E "checks|http_req_duration|http_req_failed|http_reqs|iterations|vus_max|✓|✗" "$f" | head -20
+            done
+            echo '```'
+          } > "$K6_MD"
+          cat "$K6_MD"
+          cat "$K6_MD" >> "$GITHUB_STEP_SUMMARY"
+          for f in "$RESULTS_DIR"/k6/*.exit-code; do
+            [ -e "$f" ] || continue
+            if [ "$(cat "$f")" = "99" ]; then
+              echo "::warning::$(basename "$f" .exit-code) crossed a k6 threshold (reported, not failed)."
+            fi
+          done
+
       - name: Upload merged report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
@@ -178,6 +274,7 @@ jobs:
             ${{ env.RESULTS_DIR }}/shard-*/output.log
             ${{ env.RESULTS_DIR }}/shard-*/exit-code
             ${{ env.RESULTS_DIR }}/summary.md
+            ${{ env.RESULTS_DIR }}/k6
           retention-days: 7
           if-no-files-found: warn
 
@@ -188,6 +285,8 @@ jobs:
           kubectl get all -o wide || true
           kubectl get events --sort-by=.lastTimestamp || true
           kubectl describe job playwright-shards || true
+          kubectl describe testrun k6-catalog-load || true
+          kubectl -n k6-operator-system logs deployment/k6-operator-controller-manager --tail=100 || true
           for pod in $(kubectl get pods -l app.kubernetes.io/name=playwright-shards -o name 2>/dev/null); do
             echo "::group::$pod"
             kubectl logs "$pod" --all-containers --tail=200 || true
