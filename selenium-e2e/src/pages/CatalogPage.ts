@@ -189,4 +189,11 @@ export class CatalogPage extends BasePage {
       return false;
     }
   }
+
+  public async addSearchResultToCart(): Promise<void> {
+    const button = By.css('button[id^="add-to-cart-"]');
+    await this.waitForClickable(button);
+    await this.doClick(button, 'Adding the matching book to the cart');
+    await this.waitForVisible(By.xpath('//*[normalize-space()="Added to cart!"]'), 15000);
+  }
 }

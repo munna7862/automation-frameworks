@@ -35,7 +35,7 @@ These test cases verify user-facing interfaces and behaviors inside a real brows
 ### **Suite: Cart & Checkout**
 | ID | Title | Description | Priority | Target Coverage | Tags | Covered |
 |:---|:---|:---|:---|:---|:---|:---|
-| **UI_CART_01** | Add to Cart from Catalog | Click "Add to Cart" on a book. Verify that the item is successfully added to the cart (toast/badge updates). | Smoke | Playwright UI | `@smoke` `@regression` | **Yes**<br>- File: `Checkout/Test_001_CompleteBookPurchase.spec.ts` (`Testcase 1`) & `Checkout/Test_002_CartPersistenceCheckout.spec.ts` (`Testcase 1`) |
+| **UI_CART_01** | Add to Cart from Catalog | Click "Add to Cart" on a book. Verify that the item is successfully added to the cart (toast/badge updates). | Smoke | Playwright UI | `@smoke` `@regression` `PAR-06` | **Yes**<br>- File: `Checkout/Test_001_CompleteBookPurchase.spec.ts` (`Testcase 1`) & `Checkout/Test_002_CartPersistenceCheckout.spec.ts` (`Testcase 1`) |
 | **UI_CART_02** | Remove Item from Cart | Navigate to `/cart`. Click "Remove" on an item. Verify the item disappears and the total price updates. | Regression | Playwright UI | `@regression` | **Yes**<br>- File: `Checkout/Test_003_CartAndCheckoutValidation.spec.ts`<br>- Test: `UI_CART_02: Remove Item from Cart @regression` |
 | **UI_CART_03** | User Cart Isolation | **(Critical)** Login as User A, add items. Logout. Login as User B. Verify User B's cart is empty. | Regression | Playwright UI | `@regression` | **Yes**<br>- File: `Checkout/Test_003_CartAndCheckoutValidation.spec.ts`<br>- Test: `UI_CART_03: User Cart Isolation @regression` |
 | **UI_CHECK_01** | Checkout Form Validation | Attempt to submit the checkout form with empty fields. Verify inline validation error tags appear. | Regression | Playwright UI | `@regression` | **Yes**<br>- File: `Checkout/Test_003_CartAndCheckoutValidation.spec.ts`<br>- Test: `UI_CHECK_01: Checkout Form Validation @regression` |
@@ -699,6 +699,7 @@ These test suites provide W3C-standard Selenium WebDriver TypeScript E2E automat
 | **TC-SEL-005** | Search and Open Book Detail | Search for one seeded match, open its detail, and verify the title, author, price, and description. | Smoke | Selenium | `@smoke` `@catalog` `PAR-05` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_002_Selenium_Catalog.spec.ts`<br>- Test: `TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog` |
 | **TC-SEL-006** | Register New User | Submit an isolated synthetic registration and verify the signed-in catalog. | Smoke | Selenium | `@smoke` `@auth` `PAR-01` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_003_Selenium_Register.spec.ts`<br>- Test: `TC-SEL-006 PAR-01: Register a new user @smoke @auth` |
 | **TC-SEL-007** | Protected Route Access Guard | Verify anonymous navigation to checkout, profile and cart redirects to Login in the isolated app. | Smoke | Selenium | `@smoke` `@auth` `PAR-03` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_004_Selenium_AnonymousNavigation.spec.ts`<br>- Test: `TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth` |
+| **TC-SEL-008** | Add to Cart from Catalog | Add a seeded book in an isolated cart and verify the cart displays that one title. | Smoke | Selenium | `@smoke` `@cart` `PAR-06` | **Yes**<br>- Spec: `selenium-e2e/src/tests/ui/Test_005_Selenium_AddToCart.spec.ts`<br>- Test: `TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart` |
 
 ---
 
@@ -719,6 +720,7 @@ These test suites provide modern WebdriverIO TypeScript E2E automation for the B
 | **TC-WDIO-006** | Search and Open Book Detail | Search for one seeded match, open its detail, and verify the title, author, price, and description. | Smoke | WebdriverIO | `@smoke` `@catalog` `PAR-05` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_001_WDIO_AuthAndCatalog.spec.ts`<br>- Test: `TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog` |
 | **TC-WDIO-007** | Register New User | Submit an isolated synthetic registration and verify the signed-in catalog. | Smoke | WebdriverIO | `@smoke` `@auth` `PAR-01` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_003_WDIO_Register.spec.ts`<br>- Test: `TC-WDIO-007 PAR-01: Register a new user @smoke @auth` |
 | **TC-WDIO-008** | Protected Route Access Guard | Verify anonymous navigation to checkout, profile and cart redirects to Login in the isolated app. | Smoke | WebdriverIO | `@smoke` `@auth` `PAR-03` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_004_WDIO_AnonymousNavigation.spec.ts`<br>- Test: `TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth` |
+| **TC-WDIO-009** | Add to Cart from Catalog | Add a seeded book in an isolated cart and verify the cart displays that one title. | Smoke | WebdriverIO | `@smoke` `@cart` `PAR-06` | **Yes**<br>- Spec: `wdio-e2e/src/tests/ui/Test_005_WDIO_AddToCart.spec.ts`<br>- Test: `TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart` |
 
 ---
 
