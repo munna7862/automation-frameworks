@@ -4,7 +4,14 @@ import { readFileSync } from 'fs';
 import path from 'path';
 import { classify, allureCategories } from './classify';
 import { catalogId, errorSignature } from './signature';
-import { fromAllure, fromK6, fromPlaywright, readAllureDir, RunMeta } from './normalize-results';
+import {
+  fromAllure,
+  fromK6,
+  fromPlaywright,
+  normalize,
+  readAllureDir,
+  RunMeta
+} from './normalize-results';
 
 const fixture = (name: string) => path.join(__dirname, 'fixtures', name);
 const meta: RunMeta = {
@@ -130,4 +137,18 @@ test('k6 adapter: one entry per threshold, both summary formats', () => {
   assert.equal(status['http_req_duration p(99)<1500'], 'failed');
   assert.equal(status['http_req_failed rate<0.01'], 'passed');
   assert.equal(run.durationMs, 60000);
+});
+
+test('normalize: playwright reads its JSON file or, in the nightly, an Allure results folder', () => {
+  const fromJson = normalize('playwright', fixture('playwright-results.json'), meta);
+  assert.equal(fromJson.framework, 'playwright');
+  assert.ok(fromJson.tests.length > 0);
+  const fromFolder = normalize('playwright', fixture('allure-sample'), meta);
+  assert.equal(fromFolder.framework, 'playwright');
+  assert.deepEqual(
+    fromFolder.tests.map((t) => t.status).sort(),
+    fromAllure(readAllureDir(fixture('allure-sample')), 'selenium', meta)
+      .tests.map((t) => t.status)
+      .sort()
+  );
 });

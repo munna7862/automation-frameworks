@@ -6,7 +6,8 @@
  *   npx tsx scripts/analytics/normalize-results.ts --framework playwright \
  *     --input playwright-e2e/test-results/results.json --out /tmp/norm.json
  *
- * Frameworks: playwright (JSON reporter), selenium | wdio | mobile (Allure results folder),
+ * Frameworks: playwright (JSON reporter file, or an Allure results folder), selenium | wdio |
+ * mobile (Allure results folder),
  * k6 (`--summary-export` JSON; each threshold is one entry).
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
@@ -277,7 +278,9 @@ function arg(name: string): string | undefined {
 }
 
 export function normalize(framework: Framework, input: string, meta: RunMeta): NormalizedRun {
-  if (framework === 'playwright') {
+  // Playwright gives either its JSON reporter file or, in the reusable workflow, the
+  // consolidated Allure results folder (allure-playwright); anything but a .json file is a folder.
+  if (framework === 'playwright' && input.endsWith('.json')) {
     return fromPlaywright(
       JSON.parse(readFileSync(input, 'utf8')),
       meta,
