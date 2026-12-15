@@ -1,0 +1,3 @@
+[2026-12-15 14:07:09] INFO: Verifying POST /api/test/config status is 200
+[2026-12-15 14:07:09] INFO: Verifying visualChaos field is true in response config
+[2026-12-15 14:07:09] INFO: Cleaned up ephemeral API test session: pw-api-w0-0-1797305829508-cd142671
