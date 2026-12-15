@@ -1,0 +1,76 @@
+[2026-12-16 03:48:51] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w8-3-1797355131232-1481078d
+[2026-12-16 03:48:51] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:48:51] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:52] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:52] INFO: Entering username: lindsay_w8_mxoyu7ak_3caa67_1
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:53] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:54] INFO: Checking if 'Your cart is empty.' message is visible - Element is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:01] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:01] INFO: Clicking on Add to Cart button for book id: 1
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:02] INFO: Waiting for cart status message: added to cart
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:03] INFO: Cart status message "added to cart" is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:03] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:05] INFO: Clicking on Proceed to Checkout button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:06] INFO: Clicking on Next Step button to trigger validation
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:07] INFO: Entering first name: Ada
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:07] INFO: Entering last name: Tester
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:07] INFO: Entering shipping address: 123 Buggy Lane
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:07] INFO: Entering city: Stack City
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:07] INFO: Clicking on Next Step button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Clicking on Next Step button to trigger validation
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Clicking on Back step button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Entering first name: Ada
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Entering last name: Tester
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Entering shipping address: 123 Buggy Lane
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Entering city: Stack City
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:08] INFO: Clicking on Next Step button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:09] INFO: Entering card number
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:09] INFO: Entering card expiry: 12/30
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:09] INFO: Entering card CVV: 123
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:09] INFO: Checking if Next Step button is visible on Payment Step - Element is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:09] INFO: Clicking on Next Step button on Payment page to advance to Confirm step
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:24] INFO: Waiting for confirmation message containing: Thank you for your order
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:24] INFO: Payment completed successfully and order confirmation message is displayed.
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:25] INFO: Captured 40 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_013_A11yPageCove-b677c-2-2-AA-scan-regression-a11y-chrome/network-log.json
+[2026-12-16 03:49:25] INFO: Cleaned up ephemeral test session: pw-w8-3-1797355131232-1481078d

@@ -1,0 +1,32 @@
+[2026-12-16 03:48:53] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w6-1-1797355133372-3ab91c92
+[2026-12-16 03:48:53] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:48:53] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:54] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Entering username: liliane_w6_mxoyu8vd_5bada3_1
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:55] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:56] INFO: Clicking on Profile navbar link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:56] INFO: Getting profile info section text
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:58] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:48:58] INFO: Clicking on WebSocket Notification Bell button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:00] INFO: Navigating to Chaos Control Dashboard: http://localhost:5173/admin/chaos
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:01] INFO: Verifying Chaos Dashboard container is visible - Element is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:49:04] INFO: Captured 28 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_013_A11yPageCove-7e7dd-2-2-AA-scan-regression-a11y-chrome/network-log.json
+[2026-12-16 03:49:04] INFO: Cleaned up ephemeral test session: pw-w6-1-1797355133372-3ab91c92
