@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.1-K6-PERFORMANCE-MATURITY`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: In Progress
 **Branch**: `feat/sprint-11.1-k6-maturity`
 **Depends On**: Sprint 7.1 (DOCKER), Sprint 7.2 (perf datasets)
 **Sprint Goal**: Move k6 load to the disposable env with stable baselines, add open-model and real endurance scenarios, per-endpoint thresholds, and a Google Chrome browser + protocol hybrid scenario.
@@ -63,7 +63,7 @@
 
 ### US-AF-1115: Housekeeping (0.5 SP)
 - [ ] Enable the k6 web dashboard export (`K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/k6-dashboard-<scenario>.html`) in `scripts/run-k6.js`; publish to the portal under `AutomationReports/k6/`.
-- [ ] Unit tests (`node --test`) for `utils/summary-handler.js` and `utils/html-reporter.js` key functions (alongside the existing `history-tracker.test.js`).
+- [x] Unit tests (`node --test`) for `utils/summary-handler.js` and `utils/html-reporter.js` key functions (alongside the existing `history-tracker.test.js`). The PR gate runs them.
 
 ---
 
