@@ -579,11 +579,13 @@ function main() {
   const cpuAvg = cpuMetric ? getMetricValue(cpuMetric, 'avg') : undefined;
 
   const testType = inferTestType(title, summaryJsonPath);
+  const targetEnv = (process.env.TARGET_ENV || process.env.ENV || '').toUpperCase() || null;
   const currentRecord = {
     timestamp: new Date().toISOString(),
     commit_sha: getGitCommitSha(),
     workflow_run_id: getWorkflowRunId(),
     test_type: testType,
+    target_env: targetEnv || undefined,
     rps: Number(formatNumber(rps, 2)),
     p95_latency: Number(formatNumber(p95Duration, 2)),
     error_rate: Number(formatNumber(failRate, 2)),
@@ -605,7 +607,13 @@ function main() {
     baselineP95 = getMetricValue(baseDuration, 'p(95)');
   }
 
-  const creepingAnalysis = analyzeCreepingRegression(historyData.history, testType, baselineP95);
+  const creepingAnalysis = analyzeCreepingRegression(
+    historyData.history,
+    testType,
+    baselineP95,
+    5,
+    targetEnv
+  );
 
   if (creepingAnalysis.isCreepingRegression) {
     console.warn(

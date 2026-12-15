@@ -118,9 +118,19 @@ function appendHistoryRecord(historyPath, record, maxRecords = MAX_HISTORY_RECOR
  * @param {string} testType Target test type
  * @param {number} [baselineP95] Optional golden baseline p95 for comparison
  * @param {number} [windowSize=5] Rolling window size
+ * @param {string} [targetEnv] When set, only records from this environment (e.g. DOCKER) count,
+ *   so Docker runs (1-4 ms) are not averaged with Render-era runs (400+ ms).
  */
-function analyzeCreepingRegression(history, testType, baselineP95 = null, windowSize = 5) {
-  const typeHistory = history.filter((r) => r.test_type === testType);
+function analyzeCreepingRegression(
+  history,
+  testType,
+  baselineP95 = null,
+  windowSize = 5,
+  targetEnv = null
+) {
+  const typeHistory = history.filter(
+    (r) => r.test_type === testType && (!targetEnv || r.target_env === targetEnv)
+  );
   if (typeHistory.length === 0) {
     return {
       isCreepingRegression: false,

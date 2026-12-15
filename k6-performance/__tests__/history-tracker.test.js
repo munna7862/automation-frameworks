@@ -115,4 +115,16 @@ describe('Performance History Tracker & Creeping Regression Tests', () => {
     assert.strictEqual(analysis.isCreepingRegression, false);
     assert.ok(analysis.delta <= 10.0);
   });
+  it('analyzeCreepingRegression compares only runs from the same target environment', () => {
+    const renderEra = Array.from({ length: 6 }, (_, i) => ({
+      test_type: 'smoke',
+      p95_latency: 400 + i
+    }));
+    const docker = [{ test_type: 'smoke', target_env: 'DOCKER', p95_latency: 2.7 }];
+    const mixed = analyzeCreepingRegression([...renderEra, ...docker], 'smoke', 2.69, 5);
+    assert.strictEqual(mixed.isCreepingRegression, true, 'mixed history is the bug being fixed');
+    const scoped = analyzeCreepingRegression([...renderEra, ...docker], 'smoke', 2.69, 5, 'DOCKER');
+    assert.strictEqual(scoped.sampleCount, 1);
+    assert.strictEqual(scoped.isCreepingRegression, false);
+  });
 });
