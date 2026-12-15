@@ -58,6 +58,7 @@ jobs:
       contents: write
       pages: write
       id-token: write
+      models: read # AI triage on failed Playwright runs (Sprint 12.2)
     uses: ./.github/workflows/_reusable-e2e.yml
     with:
       framework: playwright

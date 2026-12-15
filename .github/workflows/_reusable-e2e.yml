@@ -125,6 +125,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      models: read # AI triage of failed Playwright tests (Sprint 12.2)
     strategy:
       fail-fast: false
       matrix:
@@ -261,6 +262,28 @@ jobs:
             node scripts/summarize-test-results.js playwright-e2e/test-results/results.json
           fi
 
+      - name: AI Triage of Failed Tests (informational)
+        id: triage
+        # DOCKER only: ephemeral BuggyBooks with synthetic data, never staging credentials.
+        if: always() && steps.tests.outcome == 'failure' && inputs.framework == 'playwright' && inputs.target-env == 'DOCKER' && hashFiles('playwright-e2e/test-results/results.json') != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          AI_PROVIDER: github-models
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npx tsx scripts/ai/collect-failure-context.ts --results playwright-e2e/test-results/results.json --out ai-context
+          npx tsx scripts/ai/triage.ts --context ai-context --out triage.json --summary
+
+      - name: Upload AI Triage
+        if: always() && steps.triage.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: ai-triage-${{ inputs.allure-namespace }}-shard-${{ matrix.shardIndex }}
+          path: triage.json
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Fail job if tests failed
         if: always() && steps.tests.outcome == 'failure'
         shell: bash
@@ -284,6 +307,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      models: read # AI triage of failed Playwright tests (Sprint 12.2)
     strategy:
       fail-fast: false
       matrix:
@@ -420,6 +444,28 @@ jobs:
           if [ -f "playwright-e2e/test-results/results.json" ]; then
             node scripts/summarize-test-results.js playwright-e2e/test-results/results.json
           fi
+
+      - name: AI Triage of Failed Tests (informational)
+        id: triage
+        # DOCKER only: ephemeral BuggyBooks with synthetic data, never staging credentials.
+        if: always() && steps.tests.outcome == 'failure' && inputs.framework == 'playwright' && inputs.target-env == 'DOCKER' && hashFiles('playwright-e2e/test-results/results.json') != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          AI_PROVIDER: github-models
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npx tsx scripts/ai/collect-failure-context.ts --results playwright-e2e/test-results/results.json --out ai-context
+          npx tsx scripts/ai/triage.ts --context ai-context --out triage.json --summary
+
+      - name: Upload AI Triage
+        if: always() && steps.triage.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: ai-triage-${{ inputs.allure-namespace }}-shard-${{ matrix.shardIndex }}
+          path: triage.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Fail job if tests failed
         if: always() && steps.tests.outcome == 'failure'
