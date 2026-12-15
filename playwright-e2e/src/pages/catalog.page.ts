@@ -85,6 +85,16 @@ export class CatalogPage extends BasePage {
     await this.page.goto(baseUrl);
   }
 
+  /** Nav link to reach with the keyboard (KeyboardNavigator.tabTo). */
+  public getNavLinkTarget(sLink: string): Locator {
+    return this.getNavigateLink(sLink);
+  }
+
+  /** Add to Cart button to reach with the keyboard (KeyboardNavigator.tabTo). */
+  public getAddToCartTarget(bookId: number): Locator {
+    return this.getAddToCartButton(bookId);
+  }
+
   public async clickNavigateLink(sLink: string) {
     const linkLocator = this.getNavigateLink(sLink);
     await this.ensureNavElementVisible(linkLocator);
