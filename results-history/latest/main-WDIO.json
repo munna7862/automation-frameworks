@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "runId": "49600266289",
+  "runId": "49600262674",
   "runAttempt": 1,
-  "workflow": "Nightly Regression Suite",
+  "workflow": "WebdriverIO Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
   "commit": "f5670cb",
   "branch": "main",
-  "event": "workflow_dispatch",
+  "event": "push",
   "framework": "wdio",
-  "startedAt": "2026-12-15T17:18:20.561Z",
-  "durationMs": 9916,
+  "startedAt": "2026-12-15T17:18:27.617Z",
+  "durationMs": 9292,
   "tests": [
     {
       "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
@@ -18,23 +18,7 @@
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 4652
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
-      "title": "TC-WDIO-001.1: Successful Login and Session Verification",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1587
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 714
+      "durationMs": 5023
     },
     {
       "id": "TC-WDIO-002",
@@ -42,7 +26,15 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 387
+      "durationMs": 415
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
+      "title": "TC-WDIO-001.1: Successful Login and Session Verification",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1640
     },
     {
       "id": "TC-WDIO-003",
@@ -50,7 +42,15 @@
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5247
+      "durationMs": 4204
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 826
     }
   ]
 }
