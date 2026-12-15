@@ -10,7 +10,8 @@
  * A missing current or baseline file is reported in the comment rather than failing, so the
  * comment still says what ran.
  */
-import { readFileSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { dirname } from 'path';
 import type { NormalizedRun, NormalizedTest } from './normalize-results';
 
 /** First line of the comment; the workflow finds and updates the comment by it. */
@@ -196,6 +197,9 @@ if (require.main === module) {
     runUrl: args('run-url')[0]
   });
   const out = args('out')[0];
-  if (out) writeFileSync(out, body);
-  else process.stdout.write(body);
+  if (out) {
+    // When smoke and burn-in were skipped, nothing has created the output folder yet.
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, body);
+  } else process.stdout.write(body);
 }
