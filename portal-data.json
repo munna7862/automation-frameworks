@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T20:44:55.962Z",
+  "generatedAt": "2026-12-15T21:37:21.422Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "aee552b",
+    "commit": "def030c",
     "branch": "main",
-    "message": "docs(infra): [Claude Duet] Sprint 12.3 cloud-native architecture doc and catalog note (#132)",
-    "ciRun": "75"
+    "message": "fix(utils): [Claude Duet] make Allure failure categories agree with the analytics (#138)",
+    "ciRun": "93"
   },
   "kpis": {
     "totalTests": 414,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 294628,
+    "totalDurationMs": 296686,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -93,7 +93,7 @@
         "passed": 7,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 8760,
+        "durationMs": 10818,
         "passRate": "100.0%"
       },
       "highlights": [
