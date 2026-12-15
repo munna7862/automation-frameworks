@@ -1,0 +1,12 @@
+[2026-12-16 03:12:21] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w1-0-1797352941962-f5b47908
+[2026-12-16 03:12:21] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:12:22] INFO: Navigating to catalog page: http://localhost:5173
+[2026-12-16 03:12:22] INFO: Clicking on Login link
+[2026-12-16 03:12:22] INFO: Entering username: lorena_w1_mxoxj9xk_7323c3_1
+[2026-12-16 03:12:22] INFO: Entering password: Password123!
+[2026-12-16 03:12:23] INFO: Clicking on Sign In button
+[2026-12-16 03:12:24] INFO: Verifying landing on Checkout Page
+[2026-12-16 03:12:24] INFO: Checking if Checkout label is visible
+[2026-12-16 03:12:24] INFO: Landed on Checkout Page successfully and Text is: Checkout
+[2026-12-16 03:12:26] INFO: Captured 48 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Performance-Test_001_CoreW-81b9b--budgets-perf-ui-regression-chrome/network-log.json
+[2026-12-16 03:12:26] INFO: Cleaned up ephemeral test session: pw-w1-0-1797352941962-f5b47908

@@ -1,0 +1,3 @@
+[2026-12-16 03:12:16] INFO: Verifying x-correlation-id header is present in response
+[2026-12-16 03:12:16] INFO: Verifying x-correlation-id matches valid UUIDv4 format
+[2026-12-16 03:12:16] INFO: Cleaned up ephemeral API test session: pw-api-w0-0-1797352936598-841d3bde

@@ -1,0 +1,10 @@
+[2026-12-16 03:12:36] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w3-2-1797352956258-55f6d1aa
+[2026-12-16 03:12:36] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:12:36] INFO: Navigating to catalog page: http://localhost:5173
+[2026-12-16 03:12:36] INFO: Clicking the mobile navigation menu button
+[2026-12-16 03:12:37] INFO: Verifying the menu button reports aria-expanded="true" - Matched: [true]
+[2026-12-16 03:12:37] INFO: Verifying the "Catalog" link is visible in the open mobile menu - Matched: [true]
+[2026-12-16 03:12:37] INFO: Verifying the "Login" link is visible in the open mobile menu - Matched: [true]
+[2026-12-16 03:12:37] INFO: Verifying the "Sign Up" link is visible in the open mobile menu - Matched: [true]
+[2026-12-16 03:12:37] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Responsive-Test_001_Respon-30a19--link-responsive-regression-chrome/network-log.json
+[2026-12-16 03:12:37] INFO: Cleaned up ephemeral test session: pw-w3-2-1797352956258-55f6d1aa
