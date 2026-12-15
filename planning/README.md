@@ -159,7 +159,7 @@ Suggested order: `6.1 → 6.2 → 7.1 → 6.3 → 6.4 → 7.2 → 8.1 → 10.1 �
 | **SPRINT-10.1** | [UI Determinism & Lint Enforcement](Sprints/sprint_10_1_ui_determinism_and_lint_enforcement.md) | Phase 10 | 4 SP | Playwright QA Lead | Done |
 | **SPRINT-10.2** | [Accessibility, Web Vitals & Visual Hardening](Sprints/sprint_10_2_accessibility_web_vitals_and_visual_hardening.md) | Phase 10 | 5 SP | Playwright QA Lead | In Progress |
 | **SPRINT-10.3** | [Selenium & WDIO Parity Expansion](Sprints/sprint_10_3_selenium_and_wdio_parity_expansion.md) | Phase 10 | 4 SP | Selenium Specialist | Not Started |
-| **SPRINT-11.1** | [k6 Performance Maturity](Sprints/sprint_11_1_k6_performance_maturity.md) | Phase 11 | 5 SP | Performance Engineer | Not Started |
+| **SPRINT-11.1** | [k6 Performance Maturity](Sprints/sprint_11_1_k6_performance_maturity.md) | Phase 11 | 5 SP | Performance Engineer | In Progress |
 | **SPRINT-11.2** | [JMeter Engineering & Taurus Gating](Sprints/sprint_11_2_jmeter_engineering_and_taurus_gating.md) | Phase 11 | 5 SP | Performance Engineer | Not Started |
 | **SPRINT-11.3** | [Observability Stack & Performance Reporting](Sprints/sprint_11_3_observability_stack_and_performance_reporting.md) | Phase 11 | 5 SP | Performance Engineer | Not Started |
 | **SPRINT-12.1** | [Test Analytics & Failure Intelligence](Sprints/sprint_12_1_test_analytics_and_failure_intelligence.md) | Phase 12 | 5 SP | SDET Architect | In Progress |
