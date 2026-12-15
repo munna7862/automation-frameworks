@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T03:44:36.919Z",
+  "generatedAt": "2026-12-15T03:45:03.586Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "5105ee3",
     "branch": "main",
     "message": "fix(ci): publish gh-pages reports with a rebuild-and-retry loop (#97)",
-    "ciRun": "20"
+    "ciRun": "51"
   },
   "kpis": {
-    "totalTests": 846,
-    "totalPassed": 843,
+    "totalTests": 621,
+    "totalPassed": 619,
     "totalFailed": 0,
-    "totalSkipped": 3,
+    "totalSkipped": 2,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 425355,
+    "totalDurationMs": 356933,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,12 +89,12 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 230,
-        "passed": 229,
+        "total": 5,
+        "passed": 5,
         "failed": 0,
-        "skipped": 1,
-        "durationMs": 76785,
-        "passRate": "99.6%"
+        "skipped": 0,
+        "durationMs": 8363,
+        "passRate": "100.0%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
