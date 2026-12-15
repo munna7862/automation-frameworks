@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "49620280264",
+  "runId": "49634398765",
   "runAttempt": 1,
   "workflow": "WebdriverIO Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "8ebf180",
+  "commit": "5444607",
   "branch": "main",
   "event": "push",
   "framework": "wdio",
-  "startedAt": "2026-12-15T18:54:22.205Z",
-  "durationMs": 12108,
+  "startedAt": "2026-12-15T20:04:15.539Z",
+  "durationMs": 11754,
   "tests": [
     {
-      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5884
+      "durationMs": 747
     },
     {
       "id": "TC-WDIO-003",
@@ -26,15 +26,7 @@
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 6183
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 972
+      "durationMs": 5816
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
@@ -42,15 +34,23 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 597
+      "durationMs": 467
     },
     {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
-      "title": "TC-WDIO-001.1: Successful Login and Session Verification",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2045
+      "durationMs": 5922
+    },
+    {
+      "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 983
     },
     {
       "id": "TC-WDIO-002",
@@ -58,7 +58,15 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 578
+      "durationMs": 322
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
+      "title": "TC-WDIO-001.1: Successful Login and Session Verification",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1228
     }
   ]
 }
