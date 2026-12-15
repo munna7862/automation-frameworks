@@ -2,6 +2,7 @@ import { expect } from 'chai';
 import { WebDriver } from 'selenium-webdriver';
 import { DriverFactory } from '@core/driver.factory';
 import { CatalogPage } from '@pages/CatalogPage';
+import { BookDetailPage } from '@pages/BookDetailPage';
 
 describe('BuggyBooks Selenium Catalog — TC-SEL-002 @smoke @catalog @selenium', function () {
   this.timeout(60000);
@@ -51,5 +52,20 @@ describe('BuggyBooks Selenium Catalog — TC-SEL-002 @smoke @catalog @selenium',
     await catalogPage.searchBooks('xyznonexistentbook12345');
     const emptyText = await catalogPage.getEmptyStateText();
     expect(emptyText.toLowerCase()).to.include('no books found');
+  });
+
+  it('TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog', async () => {
+    await catalogPage.navigateToCatalog();
+    await catalogPage.searchBooks('Mockingbird');
+    await catalogPage.waitForBooksCount(1);
+    await catalogPage.clickBookTitle();
+
+    const detail = new BookDetailPage(driver);
+    expect(await detail.getTitle()).to.equal('To Kill a Mockingbird Exception');
+    expect(await detail.getAuthor()).to.equal('by Harper Lee');
+    expect(await detail.getPrice()).to.equal('$15.50');
+    expect(await detail.getDescription()).to.equal(
+      'A coming-of-age tale with unhandled exceptions.'
+    );
   });
 });
