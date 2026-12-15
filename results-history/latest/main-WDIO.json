@@ -1,48 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "49610746176",
+  "runId": "49610737955",
   "runAttempt": 1,
-  "workflow": "Nightly Regression Suite",
+  "workflow": "WebdriverIO Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
   "commit": "adaf874",
   "branch": "main",
-  "event": "workflow_dispatch",
+  "event": "push",
   "framework": "wdio",
-  "startedAt": "2026-12-15T18:08:04.214Z",
-  "durationMs": 10638,
+  "startedAt": "2026-12-15T18:08:23.340Z",
+  "durationMs": 10751,
   "tests": [
     {
-      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5073
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
-      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 377
-    },
-    {
-      "id": "TC-WDIO-003",
-      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5499
-    },
-    {
-      "id": "TC-WDIO-002",
-      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 428
+      "durationMs": 910
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
@@ -50,15 +26,39 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1599
+      "durationMs": 1539
     },
     {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5230
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5456
+    },
+    {
+      "id": "TC-WDIO-002",
+      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 825
+      "durationMs": 533
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 406
     }
   ]
 }
