@@ -1,24 +1,32 @@
 {
   "schemaVersion": 1,
-  "runId": "49652618767",
+  "runId": "49656603562",
   "runAttempt": 1,
-  "workflow": "Selenium Automation CI",
+  "workflow": "Nightly Regression Suite",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "3b3ec00",
+  "commit": "e423699",
   "branch": "main",
-  "event": "push",
+  "event": "workflow_dispatch",
   "framework": "selenium",
-  "startedAt": "2026-12-15T21:34:42.824Z",
-  "durationMs": 13986,
+  "startedAt": "2026-12-15T21:54:12.295Z",
+  "durationMs": 10343,
   "tests": [
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "title": "TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2829
+    },
     {
       "id": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts::TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth",
       "title": "TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth",
       "file": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1595
+      "durationMs": 845
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
@@ -26,23 +34,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 811
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
-      "title": "TC-SEL-001.1: Successful Login and Logout with Valid Credentials",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4648
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
-      "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
-      "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1521
+      "durationMs": 632
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
@@ -50,7 +42,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1267
+      "durationMs": 968
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
@@ -58,15 +50,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1330
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1012
+      "durationMs": 1242
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
@@ -74,7 +58,23 @@
       "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1463
+      "durationMs": 1300
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 878
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1312
     }
   ]
 }
