@@ -594,7 +594,7 @@ jobs:
       # One group per namespace. A single shared group cancelled deploys: GitHub keeps only one
       # running + one pending job per group, so the nightly's 5 suites cancelled each other's
       # deploys and every nightly ended "cancelled". Cross-namespace pushes to gh-pages can now
-      # race, so scripts/publish-gh-pages.sh re-clones the newest tip and retries until it lands.
+      # race, so scripts/publish-gh-pages.sh moves its commit onto the newest tip and retries until it lands.
       group: pages-deploy-allure-${{ inputs.allure-namespace }}
       cancel-in-progress: false
     permissions:
