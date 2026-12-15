@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.2-AI-TRIAGE-AND-HEALER-LOOP`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1221 done)
+**Sprint Status**: In Progress (US-AF-1221 done, US-AF-1222 script done)
 **Branch**: `feat/sprint-12.2-ai-triage`
 **Depends On**: Sprint 6.1 (redaction), Sprint 12.1 (classification + signatures)
 **Sprint Goal**: Use free LLM inference to turn failed runs into actionable root-cause hypotheses, and run a human-in-the-loop healer workflow that proposes fixes as draft PRs — measured, redacted, never auto-merged.
@@ -46,15 +46,16 @@
 - Notes: the failure hook now also attaches each failed test's ARIA snapshot as `aria-snapshot`, so the collector reads it per test. Network calls keep method, URL, status, timing and bodies; headers are dropped. Unit tests: `npm run test:ai` (planted JWT, password and cookie never reach the bundle; cap and the 5-test limit).
 
 ### US-AF-1222: Pluggable triage summariser (1 SP)
-- [ ] `scripts/ai/triage.ts` with a `Provider` interface: `GitHubModelsProvider` (OpenAI-compatible chat completions with a small model available in GitHub Models), `OllamaProvider`, `NoneProvider`. Selected by `AI_PROVIDER` env.
-- [ ] Prompt in `.github/prompts/failure-triage.prompt.md` (versioned): role, repo conventions (Chrome only, POM rules, no hard waits, chaos reset), output JSON schema:
+- [x] `scripts/ai/triage.ts` with a `Provider` interface: `GitHubModelsProvider` (OpenAI-compatible chat completions with a small model available in GitHub Models), `OllamaProvider`, `NoneProvider`. Selected by `AI_PROVIDER` env.
+- [x] Prompt in `.github/prompts/failure-triage.prompt.md` (versioned): role, repo conventions (Chrome only, POM rules, no hard waits, chaos reset), output JSON schema:
   ```json
   { "category": "environment|test-defect|product-defect|intentional-bug",
     "confidence": 0.0, "rootCauseHypothesis": "…", "evidence": ["…"],
     "suggestedFix": { "file": "…", "kind": "locator|wait|data|assertion|none", "description": "…" } }
   ```
-- [ ] Validate the model output with zod; on invalid output fall back to `NoneProvider`.
+- [x] Validate the model output with zod; on invalid output fall back to `NoneProvider`.
 - [ ] Workflow step in `_reusable-e2e.yml` (`if: failure()`, `continue-on-error: true` — informational only), `permissions: models: read`. Writes a "🤖 AI Triage" section to the Step Summary and attaches `triage.json` to the run.
+- Notes: default model `openai/gpt-4.1-mini` on GitHub Models and `gemma4:e4b` on Ollama, both overridable with `AI_MODEL`. A suggested fix outside `src/pages/**` or the failing spec is dropped in code. Model output is redacted again. `triage.json` records the provider, model and prompt version. Unit tests in `npm run test:ai` mock the HTTP calls. The workflow step is the next PR, because every caller of `_reusable-e2e.yml` has to grant `models: read`.
 
 ### US-AF-1223: Human-in-the-loop healer workflow (1.5 SP)
 - [ ] `.github/workflows/healer.yml` — `workflow_dispatch` inputs: `spec_path`, `run_id` (to fetch context), `provider`.

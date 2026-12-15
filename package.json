@@ -28,7 +28,7 @@
     "test:portal": "node scripts/test-portal.js",
     "test:verify-catalog": "tsx scripts/verify-catalog-sync.ts",
     "test:analytics": "tsc -p scripts/analytics && tsx --test scripts/analytics/analytics.test.ts scripts/analytics/kpis.test.ts scripts/analytics/pr-comment.test.ts && tsx scripts/analytics/write-allure-categories.ts --check",
-    "test:ai": "tsc -p scripts/ai && tsx --test scripts/ai/collect-failure-context.test.ts",
+    "test:ai": "tsc -p scripts/ai && tsx --test scripts/ai/collect-failure-context.test.ts scripts/ai/triage.test.ts",
     "test:api-coverage": "tsx scripts/api-coverage.ts",
     "openapi:generate": "tsx scripts/generate-openapi.ts",
     "openapi:lint": "redocly lint docs/api/openapi.yaml",
@@ -76,7 +76,8 @@
     "prettier": "^3.10.2",
     "tsx": "^4.19.0",
     "typescript": "^5.4.0",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "shell-quote": "^1.8.4",
