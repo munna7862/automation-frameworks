@@ -129,6 +129,7 @@ jobs:
         run: |
           set -uo pipefail
           SUMMARY_JSON="$RESULTS_DIR/merged.json"
+          SUMMARY_MD="$RESULTS_DIR/summary.md"
           {
             echo "### ☸️ Cloud-Native E2E (kind, ${SHARDS} shards)"
             echo ""
@@ -149,7 +150,10 @@ jobs:
             else
               echo "No merged report was produced."
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$SUMMARY_MD"
+          # Also in the log, so the counts can be read without opening the run page.
+          cat "$SUMMARY_MD"
+          cat "$SUMMARY_MD" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload merged report
         if: always()
@@ -161,6 +165,7 @@ jobs:
             ${{ env.RESULTS_DIR }}/merged.json
             ${{ env.RESULTS_DIR }}/shard-*/output.log
             ${{ env.RESULTS_DIR }}/shard-*/exit-code
+            ${{ env.RESULTS_DIR }}/summary.md
           retention-days: 7
           if-no-files-found: warn
 
