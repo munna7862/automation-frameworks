@@ -30,6 +30,16 @@ export default defineConfig({
 
   reporter: [
     ['list'],
+    ...(process.env.TESTPULSE_API_URL &&
+    process.env.TESTPULSE_API_KEY &&
+    process.env.TESTPULSE_DISABLED !== '1'
+      ? [
+          ['@testpulse/reporter/playwright', { repositoryRoot: rootDir, redactSecrets: true }] as [
+            string,
+            Record<string, unknown>
+          ]
+        ]
+      : []),
     ...(process.env.CI
       ? [['blob', { outputDir: path.resolve(__dirname, '../../blob-report') }] as [string, any]]
       : [['html', { open: 'never' }] as [string, any]]),
