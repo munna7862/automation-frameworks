@@ -1,32 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "49598690821",
+  "runId": "49600266289",
   "runAttempt": 1,
-  "workflow": "WebdriverIO Automation CI",
+  "workflow": "Nightly Regression Suite",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "aea576a",
+  "commit": "f5670cb",
   "branch": "main",
-  "event": "push",
+  "event": "workflow_dispatch",
   "framework": "wdio",
-  "startedAt": "2026-12-15T17:11:23.777Z",
-  "durationMs": 10714,
+  "startedAt": "2026-12-15T17:18:20.561Z",
+  "durationMs": 9916,
   "tests": [
     {
-      "id": "TC-WDIO-003",
-      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5056
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 867
+      "durationMs": 4652
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
@@ -34,15 +26,15 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1546
+      "durationMs": 1587
     },
     {
-      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5567
+      "durationMs": 714
     },
     {
       "id": "TC-WDIO-002",
@@ -50,7 +42,15 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 464
+      "durationMs": 387
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5247
     }
   ]
 }
