@@ -219,6 +219,14 @@ export class CatalogPage extends BasePage {
     await this.waitForCartStatusMessage('added to cart');
   }
 
+  /**
+   * Regions that change on their own and must be masked in catalog screenshots: the
+   * WebSocket status dot and the live bookstore-event toasts (broadcast every 8 s).
+   */
+  public getVisualMasks(): Locator[] {
+    return [this.page.locator('#ws-status-dot'), this.page.locator('div[role="status"]')];
+  }
+
   public async getGridWrapperCount(): Promise<number> {
     return await this.eleGridWrapper.count();
   }

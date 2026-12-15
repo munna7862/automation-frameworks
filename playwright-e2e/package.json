@@ -16,6 +16,7 @@
     "test:e2e:chrome": "cross-env TZ=Australia/Adelaide npx playwright test --config=src/config/playwright.config.ts --project=chrome",
     "test:e2e:ui": "cross-env TZ=Australia/Adelaide npx playwright test --config=src/config/playwright.config.ts --project=chrome",
     "test:e2e:visual": "cross-env TZ=Australia/Adelaide npx playwright test src/tests/ui/VisualRegression --config=src/config/playwright.config.ts --project=chrome",
+    "visual:update": "bash scripts/visual-update.sh",
     "test:e2e:all": "cross-env TZ=Australia/Adelaide npx playwright test --config=src/config/playwright.config.ts",
     "generate-allure": "node ../scripts/generate-allure-environment.js --framework=playwright && allure generate --clean allure-results -o allure-report",
     "open-allure": "allure open allure-report",
