@@ -365,6 +365,9 @@ jobs:
           SMOKE_RESULT: ${{ needs.smoke-e2e.result }}
           BURNIN_RESULT: ${{ needs.burn-in.result }}
         run: |
+          # Smoke and burn-in are skipped on PRs that touch no Playwright code, so no artifact
+          # has created this folder.
+          mkdir -p pr-results
           for job in smoke burn-in; do
             npx tsx scripts/analytics/normalize-results.ts --framework playwright \
               --input "pr-results/${job}/test-results/results.json" --out "pr-results/${job}.json" || true
