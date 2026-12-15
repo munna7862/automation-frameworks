@@ -68,9 +68,16 @@ export function classify({ error, intentionalBug }: ClassifyInput): FailureCateg
 }
 
 /**
- * Allure `categories.json`. Allure matches `messageRegex` against the whole message, so each
- * pattern is wrapped in `(?s).*…*.`. The intentional-bug category is matched on the
- * `intentional-bug` text that the reporters put into the status details.
+ * Allure `categories.json`. Allure matches `messageRegex` against the whole message and puts a
+ * result in the first category that matches, so each pattern is wrapped in `(?si).*…*.`: `s`
+ * so `.` crosses lines, and `i` because `classify()` ignores case too. The intentional-bug
+ * category is matched on the `intentional-bug` text that the reporters put into the status
+ * details.
+ *
+ * Product defect is the last category and matches any message, the same fallback `classify()`
+ * uses. Without it, failures that match no pattern (for example Playwright's
+ * `expect(locator).toHaveText` or WebdriverIO's `Expect $(…) to have text`) land in Allure's
+ * built-in "Product defects" / "Test defects" groups, next to ours and under other names.
  */
 export function allureCategories(): Array<Record<string, unknown>> {
   return [
@@ -82,7 +89,8 @@ export function allureCategories(): Array<Record<string, unknown>> {
     ...CATEGORY_RULES.map((rule) => ({
       name: rule.allureName,
       matchedStatuses: ['failed', 'broken'],
-      messageRegex: `(?s).*(${rule.patterns.join('|')}).*`
+      messageRegex:
+        rule.category === 'product-defect' ? '(?s).*' : `(?si).*(${rule.patterns.join('|')}).*`
     }))
   ];
 }

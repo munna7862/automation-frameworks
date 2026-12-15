@@ -229,6 +229,11 @@ export class CatalogPage extends BasePage {
     await this.waitForCartStatusMessage('added to cart');
   }
 
+  /** The catalog card that holds the Add to Cart button of one book (component snapshots). */
+  public getBookCard(bookId: number): Locator {
+    return this.eleBooksCount.filter({ has: this.getAddToCartButton(bookId) });
+  }
+
   /**
    * Regions that change on their own and must be masked in catalog screenshots: the
    * WebSocket status dot and the live bookstore-event toasts (broadcast every 8 s).
