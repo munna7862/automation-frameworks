@@ -12,7 +12,7 @@
  * skipped with a warning, so the portal always gets a (possibly empty) data file.
  */
 import { execFileSync } from 'child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
+import { Dirent, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 import path from 'path';
 import type { Framework, NormalizedRun, NormalizedTest } from './normalize-results';
 
@@ -88,18 +88,14 @@ export function readHistory(dir: string): NormalizedRun[] {
   const runs: NormalizedRun[] = [];
   const seen = new Set<string>();
   const walk = (d: string) => {
-    let entries: string[];
-    try {
-      entries = readdirSync(d);
-    } catch {
-      return;
-    }
-    for (const name of entries.sort()) {
+    for (const entry of listDir(d)) {
+      const name = entry.name;
       const full = path.join(d, name);
-      if (statSync(full).isDirectory()) {
+      if (entry.isDirectory()) {
         if (name !== 'latest') walk(full);
         continue;
       }
+      if (!entry.isFile()) continue;
       if (!name.endsWith('.json')) continue;
       try {
         const parsed: unknown = JSON.parse(readFileSync(full, 'utf8'));
@@ -115,6 +111,15 @@ export function readHistory(dir: string): NormalizedRun[] {
   };
   walk(dir);
   return runs.sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+}
+
+/** Directory entries in name order; a missing or unreadable folder reads as empty. */
+function listDir(dir: string): Dirent[] {
+  try {
+    return readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  } catch {
+    return [];
+  }
 }
 
 const countable = (t: NormalizedTest) => t.status !== 'skipped';
@@ -303,19 +308,15 @@ export function scanQuarantine(
 ): QuarantineEntry[] {
   const found: QuarantineEntry[] = [];
   const walk = (d: string) => {
-    let entries: string[];
-    try {
-      entries = readdirSync(d);
-    } catch {
-      return;
-    }
-    for (const name of entries.sort()) {
+    for (const entry of listDir(d)) {
+      const name = entry.name;
       if (name === 'node_modules') continue;
       const full = path.join(d, name);
-      if (statSync(full).isDirectory()) {
+      if (entry.isDirectory()) {
         walk(full);
         continue;
       }
+      if (!entry.isFile()) continue;
       if (!/\.spec\.[jt]s$/.test(name)) continue;
       readFileSync(full, 'utf8')
         .split('\n')
@@ -405,10 +406,10 @@ if (require.main === module) {
   }
   const now = arg('now') ? new Date(arg('now') as string) : new Date();
   const qRoot = arg('quarantine-root') ?? 'playwright-e2e/src';
-  const data = computeKpis(existsSync(history) ? readHistory(history) : [], {
+  const data = computeKpis(readHistory(history), {
     now,
     days: Number(arg('days') ?? 30),
-    quarantine: existsSync(qRoot) ? scanQuarantine(qRoot, now) : [],
+    quarantine: scanQuarantine(qRoot, now),
     a11y: readOptionalJson(arg('a11y')),
     security: readOptionalJson(arg('security'))
   });
