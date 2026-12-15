@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "runId": "49656603562",
+  "runId": "49658329453",
   "runAttempt": 1,
   "workflow": "Nightly Regression Suite",
   "project": "all",
@@ -9,16 +9,16 @@
   "branch": "main",
   "event": "workflow_dispatch",
   "framework": "wdio",
-  "startedAt": "2026-12-15T21:54:12.747Z",
-  "durationMs": 11211,
+  "startedAt": "2026-12-15T22:02:59.409Z",
+  "durationMs": 10350,
   "tests": [
     {
-      "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
-      "title": "TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
-      "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
+      "id": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts::TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "title": "TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "file": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1092
+      "durationMs": 639
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1: Successful Login and Session Verification",
@@ -26,7 +26,7 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1764
+      "durationMs": 1402
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
@@ -34,15 +34,7 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 770
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
-      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 464
+      "durationMs": 704
     },
     {
       "id": "TC-WDIO-003",
@@ -50,23 +42,23 @@
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 4976
+      "durationMs": 4439
     },
     {
-      "id": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts::TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
-      "title": "TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
-      "file": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 723
-    },
-    {
-      "id": "TC-WDIO-002",
-      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 542
+      "durationMs": 451
+    },
+    {
+      "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1125
     },
     {
       "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
@@ -74,7 +66,15 @@
       "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 6197
+      "durationMs": 5877
+    },
+    {
+      "id": "TC-WDIO-002",
+      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 462
     }
   ]
 }
