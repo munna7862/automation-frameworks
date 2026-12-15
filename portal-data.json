@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T21:37:50.674Z",
+  "generatedAt": "2026-12-15T21:38:40.042Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "def030c",
     "branch": "main",
     "message": "fix(utils): [Claude Duet] make Allure failure categories agree with the analytics (#138)",
-    "ciRun": "34"
+    "ciRun": "76"
   },
   "kpis": {
-    "totalTests": 414,
-    "totalPassed": 413,
+    "totalTests": 416,
+    "totalPassed": 415,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 296686,
+    "totalDurationMs": 302929,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 7,
-        "passed": 7,
+        "total": 8,
+        "passed": 8,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10818,
+        "durationMs": 13986,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 7,
-        "passed": 7,
+        "total": 8,
+        "passed": 8,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10184,
+        "durationMs": 13259,
         "passRate": "100.0%"
       },
       "highlights": [

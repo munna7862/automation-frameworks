@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T21:37:50.566Z",
+  "generatedAt": "2026-12-15T21:38:39.940Z",
   "windowDays": 30,
-  "runCount": 25,
+  "runCount": 26,
   "frameworks": [
     "playwright",
     "selenium",
@@ -12,30 +12,30 @@
     "selenium": [
       {
         "date": "2026-12-15",
-        "passed": 243,
+        "passed": 235,
         "failed": 0,
         "flaky": 0,
-        "total": 243,
+        "total": 235,
         "passRate": 1
       }
     ],
     "wdio": [
       {
         "date": "2026-12-15",
-        "passed": 58,
+        "passed": 66,
         "failed": 0,
         "flaky": 0,
-        "total": 58,
+        "total": 66,
         "passRate": 1
       }
     ],
     "playwright": [
       {
         "date": "2026-12-15",
-        "passed": 2269,
+        "passed": 2512,
         "failed": 0,
         "flaky": 0,
-        "total": 2269,
+        "total": 2512,
         "passRate": 1
       }
     ]
@@ -59,15 +59,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40729,
-      "runs": 9
+      "avgMs": 40827,
+      "runs": 10
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 32142,
-      "runs": 9
+      "avgMs": 32416,
+      "runs": 10
     },
     {
       "id": "UI-A11Y-03",
@@ -87,36 +87,36 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24162,
-      "runs": 9
+      "avgMs": 24329,
+      "runs": 10
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 22195,
-      "runs": 9
+      "avgMs": 22093,
+      "runs": 10
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13666,
-      "runs": 9
+      "avgMs": 13634,
+      "runs": 10
     },
     {
       "id": "UI-A11Y-01",
       "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 12610,
-      "runs": 9
+      "avgMs": 12919,
+      "runs": 10
     },
     {
       "id": "UI_REF_01",
       "title": "UI_REF_01: Transparent Client Request Retry @regression",
       "framework": "playwright",
-      "avgMs": 11224,
-      "runs": 9
+      "avgMs": 11128,
+      "runs": 10
     }
   ],
   "topErrors": [],
@@ -124,6 +124,126 @@
     "policyDays": 14,
     "tests": []
   },
-  "a11y": null,
+  "a11y": {
+    "generatedAt": "2026-12-15T21:37:04.683Z",
+    "scans": 16,
+    "pages": {
+      "login-error": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "profile": {
+        "scans": 1,
+        "violations": 1,
+        "rules": {
+          "label": 1
+        }
+      },
+      "notification-centre-open": {
+        "scans": 1,
+        "violations": 9,
+        "rules": {
+          "color-contrast": 9
+        }
+      },
+      "chaos-dashboard": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "catalog": {
+        "scans": 1,
+        "violations": 8,
+        "rules": {
+          "color-contrast": 8
+        }
+      },
+      "search-results": {
+        "scans": 1,
+        "violations": 5,
+        "rules": {
+          "color-contrast": 5
+        }
+      },
+      "book-detail": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "login": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "register": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "cart-empty": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "cart-filled": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "checkout-shipping": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "checkout-shipping-errors": {
+        "scans": 1,
+        "violations": 4,
+        "rules": {
+          "color-contrast": 4
+        }
+      },
+      "checkout-payment": {
+        "scans": 1,
+        "violations": 0,
+        "rules": {}
+      },
+      "checkout-payment-errors": {
+        "scans": 1,
+        "violations": 4,
+        "rules": {
+          "color-contrast": 4
+        }
+      },
+      "order-confirmation": {
+        "scans": 1,
+        "violations": 1,
+        "rules": {
+          "color-contrast": 1
+        }
+      }
+    },
+    "rules": {
+      "label": {
+        "impact": "critical",
+        "nodes": 1,
+        "pages": [
+          "profile"
+        ]
+      },
+      "color-contrast": {
+        "impact": "serious",
+        "nodes": 31,
+        "pages": [
+          "notification-centre-open",
+          "catalog",
+          "search-results",
+          "checkout-shipping-errors",
+          "checkout-payment-errors",
+          "order-confirmation"
+        ]
+      }
+    }
+  },
   "security": null
 }
