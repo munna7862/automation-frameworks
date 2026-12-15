@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T16:19:09.921Z",
+  "generatedAt": "2026-12-15T16:27:36.223Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "a10abaf",
+    "commit": "bf7dfc0",
     "branch": "main",
-    "message": "fix(playwright): [Claude Duet] make WS_EVENT_02 purchase toast deterministic (#103)",
-    "ciRun": "56"
+    "message": "chore(deps): bump dotenv from 17.4.2 to 18.0.10 (#111)",
+    "ciRun": "34"
   },
   "kpis": {
     "totalTests": 396,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 297729,
+    "totalDurationMs": 307670,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 83073,
+        "durationMs": 93014,
         "passRate": "99.6%"
       },
       "highlights": [
