@@ -227,6 +227,7 @@ Every reusable-workflow run is also saved as data, so trends and flakiness can b
   - **Slowest tests** and **most frequent failures**: average duration (k6 thresholds excluded) and error-signature counts, top 10 each.
   - **Quarantine age**: every `@quarantine` title in `playwright-e2e/src`, dated by `git blame`, against the 14-day policy.
   - The page draws its chart as inline SVG instead of loading Chart.js, so the portal runs no third-party script. `npm run test:portal` checks the page against `scripts/analytics/fixtures/analytics-data.sample.json` in the PR gate.
+- **PR results comment** (`scripts/analytics/pr-comment.ts`): the PR gate's `results-comment` job normalises the smoke and burn-in `results.json`, compares them with `results-history/latest/main-Playwright.json` from Pages, and keeps one comment per PR (first line `<!-- test-results -->`) up to date: job outcomes, a results table per job, failures that are **new** compared with the main nightly (failures that also fail on main are only counted), flaky tests, and a link to the run. It uses `gh api` with `pull-requests: write` on that job only, instead of a third-party comment action, and it skips forks and Dependabot, whose tokens can't comment.
 
 ---
 

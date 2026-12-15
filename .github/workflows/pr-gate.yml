@@ -313,3 +313,83 @@ jobs:
         run: |
           echo "::error::Burn-in test execution failed! One or more changed specs failed across 5 repeats with 0 retries."
           exit 1
+
+  # Sprint 12.1 (US-AF-1214): one comment per PR, updated in place on every push.
+  # Skipped for forks and Dependabot, whose tokens can't write PR comments.
+  results-comment:
+    name: PR Results Comment
+    needs: [static-quality, smoke-e2e, burn-in]
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'false'
+
+      - name: Download Smoke Results
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pr-gate-smoke-artifacts
+          path: pr-results/smoke
+
+      - name: Download Burn-In Results
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pr-gate-burn-in-artifacts
+          path: pr-results/burn-in
+
+      - name: Build Results Comment
+        shell: bash
+        env:
+          TARGET_ENV: DOCKER
+          STATIC_RESULT: ${{ needs.static-quality.result }}
+          SMOKE_RESULT: ${{ needs.smoke-e2e.result }}
+          BURNIN_RESULT: ${{ needs.burn-in.result }}
+        run: |
+          for job in smoke burn-in; do
+            npx tsx scripts/analytics/normalize-results.ts --framework playwright \
+              --input "pr-results/${job}/test-results/results.json" --out "pr-results/${job}.json" || true
+          done
+          OWNER="${GITHUB_REPOSITORY%/*}"
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          curl -fsSL --max-time 30 -o pr-results/baseline.json \
+            "https://${OWNER}.github.io/${REPO_NAME}/results-history/latest/main-Playwright.json" || echo "No main baseline published yet."
+          npx tsx scripts/analytics/pr-comment.ts \
+            --job "Static quality=${STATIC_RESULT}" --job "Smoke=${SMOKE_RESULT}" --job "Burn-in=${BURNIN_RESULT}" \
+            --current "Smoke (Chrome UI + API)=pr-results/smoke.json" \
+            --current "Burn-in (changed specs 5x)=pr-results/burn-in.json" \
+            --baseline pr-results/baseline.json \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --out pr-results/comment.md
+          cat pr-results/comment.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or Update Sticky Comment
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          COMMENT_ID=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100" --paginate \
+            --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- test-results -->")))][0].id // empty' | head -n1)
+          if [ -n "$COMMENT_ID" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${COMMENT_ID}" -F body=@pr-results/comment.md --silent
+            echo "Updated results comment ${COMMENT_ID}."
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -F body=@pr-results/comment.md --silent
+            echo "Posted results comment."
+          fi
