@@ -1,0 +1,3 @@
+[2026-12-16 02:12:11] INFO: Last item on page 1 ID: 5
+[2026-12-16 02:12:11] INFO: First item on page 2 ID: 6
+[2026-12-16 02:12:11] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797349331611-0807fb0e

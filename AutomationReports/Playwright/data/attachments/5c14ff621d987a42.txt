@@ -1,0 +1,4 @@
+[2026-12-16 02:11:44] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+[2026-12-16 02:11:44] INFO:  Response status code should be 401 Success !! Actual and Expected Values are:: 401
+[2026-12-16 02:11:44] INFO:  Error message for missing token Success !! Actual and Expected Values are:: Unauthorized: Token required
+[2026-12-16 02:11:44] INFO: Cleaned up ephemeral API test session: pw-api-w1-1-1797349304624-b5da6662

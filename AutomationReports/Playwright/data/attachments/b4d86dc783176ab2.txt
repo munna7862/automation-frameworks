@@ -1,0 +1,5 @@
+[2026-12-16 02:12:30] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797349350604-8fda2279
+[2026-12-16 02:12:30] INFO: Network interception enabled with mode: api-only
+[2026-12-16 02:12:31] INFO: Asserting book card border-color is red (red >= 200), actual: rgba(239, 73, 73, 0.99) - Condition met (true)
+[2026-12-16 02:12:31] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_010_-c1ecb--Assertion-regression-chaos-chrome/network-log.json
+[2026-12-16 02:12:31] INFO: Cleaned up ephemeral test session: pw-w4-3-1797349350604-8fda2279
