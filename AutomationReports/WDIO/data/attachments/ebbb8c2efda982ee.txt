@@ -1,0 +1,12 @@
+[2026-12-16 03:28:56] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w7-2-1797353936064-1cab0176
+[2026-12-16 03:28:56] INFO: Network interception enabled with mode: api-only
+[2026-12-16 03:28:56] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:28:58] INFO: Checking if Sign In button is visible on Login page - Element is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:00] INFO: Waiting for cart status message: added to cart
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:01] INFO: Cart status message "added to cart" is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 03:29:05] INFO: Captured 17 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_012_KeyboardNavi-256d9-yboard-only-regression-a11y-chrome/network-log.json
+[2026-12-16 03:29:05] INFO: Cleaned up ephemeral test session: pw-w7-2-1797353936064-1cab0176
