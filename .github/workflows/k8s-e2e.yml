@@ -250,7 +250,9 @@ jobs:
             for f in "$RESULTS_DIR"/k6/*.log; do
               [ -e "$f" ] || continue
               echo "== $(basename "$f" .log)"
-              grep -E "checks|http_req_duration|http_req_failed|http_reqs|iterations|vus_max|✓|✗" "$f" | head -20
+              # The step shell runs with -e and pipefail, so a filter that matches nothing
+              # would end it silently. Show the end of each runner log, where k6 prints its summary.
+              tail -n 40 "$f" || true
             done
             echo '```'
           } > "$K6_MD"
