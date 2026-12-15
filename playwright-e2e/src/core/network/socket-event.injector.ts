@@ -29,19 +29,22 @@ export class SocketEventInjector {
 
   /** Must be called before the page opens its socket (i.e. before navigation). */
   public async attach(): Promise<void> {
-    await this.page.routeWebSocket(/\/socket\.io\//, (ws) => {
-      const server = ws.connectToServer();
-      // Setting onMessage stops auto-forwarding page -> server, so forward explicitly.
-      // Server -> page frames keep flowing untouched.
-      ws.onMessage((message) => {
-        server.send(message);
-        // Engine.IO "5" = the client has switched this connection to the WebSocket transport.
-        if (message === '5') {
-          this.route = ws;
-          this.markUpgraded();
-        }
-      });
-    });
+    await this.page.routeWebSocket(
+      (url) => url.pathname.startsWith('/socket.io/'),
+      (ws) => {
+        const server = ws.connectToServer();
+        // Setting onMessage stops auto-forwarding page -> server, so forward explicitly.
+        // Server -> page frames keep flowing untouched.
+        ws.onMessage((message) => {
+          server.send(message);
+          // Engine.IO "5" = the client has switched this connection to the WebSocket transport.
+          if (message === '5') {
+            this.route = ws;
+            this.markUpgraded();
+          }
+        });
+      }
+    );
   }
 
   /** Resolves once the Socket.IO client has upgraded to the WebSocket transport. */
