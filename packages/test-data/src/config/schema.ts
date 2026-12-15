@@ -1,14 +1,8 @@
 import { z } from 'zod';
 
 export const TARGET_ENV_ENUM = z.enum(['DOCKER', 'STAGING', 'INTEROP'], {
-  errorMap: (issue, ctx) => {
-    if (issue.code === 'invalid_enum_value') {
-      return {
-        message: `Invalid environment '${issue.received}'. Expected one of: 'DOCKER' | 'STAGING' | 'INTEROP'`
-      };
-    }
-    return { message: ctx.defaultError };
-  }
+  error: (issue) =>
+    `Invalid environment '${String(issue.input)}'. Expected one of: 'DOCKER' | 'STAGING' | 'INTEROP'`
 });
 
 export type TargetEnv = z.infer<typeof TARGET_ENV_ENUM>;
@@ -32,10 +26,14 @@ export const EnvConfigSchema = z
   .object({
     ENV: TARGET_ENV_ENUM,
     baseUrl: z
-      .string({ required_error: 'baseUrl is required' })
+      .string({
+        error: (issue) => (issue.input === undefined ? 'baseUrl is required' : undefined)
+      })
       .url('baseUrl must be a valid URL (e.g. http://localhost:5173)'),
     apiBaseUrl: z
-      .string({ required_error: 'apiBaseUrl is required' })
+      .string({
+        error: (issue) => (issue.input === undefined ? 'apiBaseUrl is required' : undefined)
+      })
       .url('apiBaseUrl must be a valid URL (e.g. http://localhost:4000)'),
     apiUrl: z.string().url().optional(),
     headless: z
@@ -55,14 +53,14 @@ export const EnvConfigSchema = z
     if (data.ENV === 'STAGING') {
       if (!data.userName || data.userName.trim() === '') {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'userName (E2E_USER_NAME / USER_NAME) is required when targeting ENV=STAGING',
           path: ['userName']
         });
       }
       if (!data.password || data.password.trim() === '') {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'password (E2E_USER_PASSWORD / PASSWORD) is required when targeting ENV=STAGING',
           path: ['password']
         });
@@ -82,7 +80,7 @@ export class EnvConfigValidationError extends Error {
 /**
  * Format zod issues into a clear, readable error block.
  */
-export function formatZodIssues(issues: z.ZodIssue[]): string {
+export function formatZodIssues(issues: z.core.$ZodIssue[]): string {
   const lines: string[] = [
     '================================================================================',
     '❌ ENVIRONMENT CONFIGURATION ERROR — FAST-FAIL GATE',
