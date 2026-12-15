@@ -123,7 +123,7 @@ export function buildComment(input: CommentInput): string {
   const onMain = input.baseline ? baselineStatus(input.baseline) : new Map();
   const newFailures = [...failing.values()].filter((f) => onMain.get(f.test.id) !== 'failed');
   const alsoOnMain = failing.size - newFailures.length;
-  if (!newFailures.length) lines.push('None.');
+  if (!newFailures.length) lines.push('', 'None.');
   if (newFailures.length) {
     lines.push('', '| Test | Job | Category | Error |', '| :--- | :--- | :--- | :--- |');
     for (const { test, jobs } of newFailures.slice(0, MAX_LISTED)) {
