@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.3-FREE-CLOUD-NATIVE-PLATFORM`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress (US-AF-1231 Helm chart and US-AF-1232 shard Job done)
+**Sprint Status**: In Progress (US-AF-1231 Helm chart, US-AF-1232 shard Job and US-AF-1233 k6-operator done)
 **Branch**: `feat/sprint-12.3-kind-k8s-platform`
 **Depends On**: Sprint 7.1 (GHCR images), Sprint 11.1 (k6 scenarios)
 **Sprint Goal**: Demonstrate cloud-native test execution at zero cost: a Kubernetes cluster (kind) inside GitHub Actions, BuggyBooks deployed by Helm from GHCR, Playwright shards running as a Kubernetes Indexed Job, and distributed k6 load through k6-operator.
@@ -57,9 +57,9 @@ infra/images/test-runner/Dockerfile        # FROM mcr.microsoft.com/playwright:v
 - [x] Results: each pod writes its blob report to an `emptyDir` and a final `kubectl cp` (or a sidecar uploading to a shared PVC from kind's local-path provisioner) collects them. Then `npx playwright merge-reports` runs on the runner and the merged report is uploaded as an artifact + Step Summary.
 
 ### US-AF-1233: Distributed load with k6-operator (1 SP)
-- [ ] Install k6-operator (pinned release manifest or Helm chart `grafana/k6-operator`).
-- [ ] `ConfigMap` from `k6-performance/scenarios/catalog-load.js` (+ the `config/` and `utils/` it imports — bundle with `esbuild` into one file first if the imports complicate the ConfigMap).
-- [ ] `TestRun` with `parallelism: 3`, `arguments: --tag testid=k8s-<run>`, env `BASE_URL=http://buggybooks-backend:4000`; wait for the `finished` stage, collect runner pod logs and the k6 summary into the Step Summary.
+- [x] Install k6-operator (pinned release manifest or Helm chart `grafana/k6-operator`). *(v1.8.0 `bundle.yaml`, SHA-256 checked, server-side apply.)*
+- [x] `ConfigMap` from `k6-performance/scenarios/catalog-load.js` (+ the `config/` and `utils/` it imports — bundle with `esbuild` into one file first if the imports complicate the ConfigMap). *(`k6 archive` packs the scenario and its imports into one tar, no esbuild needed.)*
+- [x] `TestRun` with `parallelism: 3`, `arguments: --tag testid=k8s-<run>`, env `BASE_URL=http://buggybooks-backend:4000`; wait for the `finished` stage, collect runner pod logs and the k6 summary into the Step Summary. *(Against its own `buggybooks` release; a crossed threshold is a warning, not a failure, on a shared runner.)*
 - [ ] Optional: point remote-write at a Prometheus deployed in the same cluster (reuse the Sprint 11.3 config) — stretch.
 
 ### US-AF-1234: Workflow & documentation (0.5 SP)
