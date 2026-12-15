@@ -21,6 +21,8 @@ spec:
       name: k6-catalog-load
       file: catalog-load.tar
   arguments: --tag testid=k8s-catalog-load
+  # k6-operator runs k6 with --quiet by default, which hides the end-of-test summary.
+  quiet: 'false'
   runner:
     image: grafana/k6:1.8.3
     env:
