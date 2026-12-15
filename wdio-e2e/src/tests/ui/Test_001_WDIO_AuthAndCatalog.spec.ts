@@ -1,6 +1,7 @@
 import { expect } from '@wdio/globals';
 import { LoginPage } from '@pages/LoginPage';
 import { CatalogPage } from '@pages/CatalogPage';
+import { BookDetailPage } from '@pages/BookDetailPage';
 import { getLoginCredentials } from '@config/env.config';
 
 describe('BuggyBooks WDIO Auth & Catalog — TC-WDIO-001 & TC-WDIO-002 @smoke @auth @catalog @wdio', function () {
@@ -73,5 +74,18 @@ describe('BuggyBooks WDIO Auth & Catalog — TC-WDIO-001 & TC-WDIO-002 @smoke @a
     await catalogPage.clearSearch();
     const restoredCount = await catalogPage.waitForBooksCount(8);
     expect(restoredCount).toBe(8);
+  });
+
+  it('TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog', async () => {
+    await catalogPage.navigateToCatalog();
+    await catalogPage.searchBooks('Mockingbird');
+    await catalogPage.waitForBooksCount(1);
+    await catalogPage.openFirstBookDetail();
+
+    const detail = new BookDetailPage();
+    expect(await detail.getTitle()).toBe('To Kill a Mockingbird Exception');
+    expect(await detail.getAuthor()).toBe('by Harper Lee');
+    expect(await detail.getPrice()).toBe('$15.50');
+    expect(await detail.getDescription()).toBe('A coming-of-age tale with unhandled exceptions.');
   });
 });

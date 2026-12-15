@@ -98,6 +98,10 @@ export class CatalogPage extends BasePage {
     return await this.doGetText(this.eleFirstBookTitle, 'Getting first book title');
   }
 
+  public async openFirstBookDetail(): Promise<void> {
+    await this.doClick($('.title-variant-2 a[href^="/books/"]'), 'Opening first book detail');
+  }
+
   // Search actions
   public async searchBooks(term: string): Promise<void> {
     await this.logMessage('INFO', `Searching catalog for: "${term}"`);
