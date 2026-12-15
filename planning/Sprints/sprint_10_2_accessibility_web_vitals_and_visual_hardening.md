@@ -57,7 +57,7 @@
 
 ### US-AF-1025: Visual hardening (0.5 SP)
 - [x] Generate baselines only inside `mcr.microsoft.com/playwright:v1.58.0-jammy` (with Chrome installed) via `npm run visual:update` (docker run wrapper); delete `catalog-baseline-chrome-win32.png`; set `snapshotPathTemplate` without the platform suffix, or skip visual tests outside Linux with a clear message. _Deviation: `npm run visual:update` uses the Playwright image that matches the installed version; in CI, `visual-baselines.yml` makes baselines on the same ubuntu-latest host runner as the nightly, so they match what the nightly compares. The win32 baseline is gone and `snapshotPathTemplate` has no platform suffix._
-- [ ] `mask` dynamic regions (prices if randomized, timestamps, avatars); add 3 component-level snapshots (book card, cart summary, Shadow DOM `<order-summary-box>`). _Status: masks done (`catalogPage.getVisualMasks()`); the 3 component snapshots are in `Test_011_ComponentSnapshots.spec.ts` (VIS_COMP_01), with baselines from `visual-baselines.yml`._
+- [x] `mask` dynamic regions (prices if randomized, timestamps, avatars); add 3 component-level snapshots (book card, cart summary, Shadow DOM `<order-summary-box>`). _Status: page-level masks via `catalogPage.getVisualMasks()`. The 3 component snapshots are `Test_011_ComponentSnapshots.spec.ts` (VIS_COMP_01); instead of masks they hide the sticky nav bar and the toasts with `stylePath` (`component-snapshots.css`). Baselines come from `visual-baselines.yml` on `ubuntu-latest`._
 
 ---
 
