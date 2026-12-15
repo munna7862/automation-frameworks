@@ -48,7 +48,7 @@
   ```
 - [ ] Tag requests (`tags: { name: 'GET /books' }`) and use per-endpoint thresholds:
   `'http_req_duration{name:GET /books}': ['p(95)<300']`, `'http_req_duration{name:POST /checkout/process}': ['p(95)<800']`, `checks: ['rate>0.99']`, `dropped_iterations: ['count<10']` (open model saturation signal).
-- [ ] `abortOnFail` + `delayAbortEval` on the stress and breakpoint thresholds.
+- [x] `abortOnFail` + `delayAbortEval` on the stress and breakpoint thresholds. Breakpoint already had them; the stress scenarios abort on their error-rate or crash thresholds after 10s.
 - [ ] Mixed-workload scenario `scenarios/mixed-workload.js` (70% browse, 20% cart, 10% checkout) with multiple `exec` functions.
 
 ### US-AF-1113: Real endurance soak (1 SP)
