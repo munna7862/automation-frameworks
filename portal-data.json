@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T17:13:34.223Z",
+  "generatedAt": "2026-12-15T17:14:17.817Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "aea576a",
     "branch": "main",
     "message": "feat(utils): [Claude Duet] Sprint 12.1 analytics KPIs and portal analytics page (#116)",
-    "ciRun": "27"
+    "ciRun": "52"
   },
   "kpis": {
-    "totalTests": 529,
-    "totalPassed": 527,
+    "totalTests": 350,
+    "totalPassed": 349,
     "totalFailed": 0,
-    "totalSkipped": 2,
+    "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 330193,
+    "totalDurationMs": 276226,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,12 +89,12 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 184,
-        "passed": 183,
+        "total": 5,
+        "passed": 5,
         "failed": 0,
-        "skipped": 1,
-        "durationMs": 61945,
-        "passRate": "99.5%"
+        "skipped": 0,
+        "durationMs": 7978,
+        "passRate": "100.0%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
