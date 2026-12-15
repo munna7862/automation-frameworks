@@ -98,6 +98,8 @@ function buildK6Env(k6Args, env = process.env, baseDir = rootDir) {
   const scenario = path.basename(script, '.js');
   childEnv.K6_WEB_DASHBOARD = 'true';
   if (!env.K6_WEB_DASHBOARD_PORT) childEnv.K6_WEB_DASHBOARD_PORT = '-1';
+  // The default 10s aggregation period skips the report for a 10s smoke run.
+  if (!env.K6_WEB_DASHBOARD_PERIOD) childEnv.K6_WEB_DASHBOARD_PERIOD = '2s';
   if (!env.K6_WEB_DASHBOARD_EXPORT) {
     childEnv.K6_WEB_DASHBOARD_EXPORT = path.join(
       baseDir,

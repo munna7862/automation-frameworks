@@ -12,6 +12,7 @@ describe('run-k6 dashboard export env', () => {
     const env = buildK6Env(['run', 'scenarios/smoke-load.js'], {}, baseDir);
     assert.strictEqual(env.K6_WEB_DASHBOARD, 'true');
     assert.strictEqual(env.K6_WEB_DASHBOARD_PORT, '-1');
+    assert.strictEqual(env.K6_WEB_DASHBOARD_PERIOD, '2s');
     assert.strictEqual(
       env.K6_WEB_DASHBOARD_EXPORT,
       path.join(baseDir, 'reports', 'k6-dashboard-smoke-load.html')
