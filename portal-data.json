@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T03:42:42.633Z",
+  "generatedAt": "2026-12-15T03:43:57.394Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "5105ee3",
     "branch": "main",
     "message": "fix(ci): publish gh-pages reports with a rebuild-and-retry loop (#97)",
-    "ciRun": "71"
+    "ciRun": "19"
   },
   "kpis": {
-    "totalTests": 736,
-    "totalPassed": 733,
+    "totalTests": 846,
+    "totalPassed": 843,
     "totalFailed": 0,
     "totalSkipped": 3,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 474431,
+    "totalDurationMs": 425355,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 114719,
+        "durationMs": 76785,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 114719,
+        "durationMs": 76785,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -113,12 +113,12 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 120,
-        "passed": 119,
+        "total": 230,
+        "passed": 229,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 49993,
-        "passRate": "99.2%"
+        "durationMs": 76785,
+        "passRate": "99.6%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
