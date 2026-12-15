@@ -1,0 +1,9 @@
+BuggyBooks is installed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+In-cluster URLs:
+  API:      http://{{ .Release.Name }}-backend:{{ .Values.backend.port }}
+  Frontend: http://{{ .Release.Name }}-frontend
+
+From your machine:
+  kubectl port-forward svc/{{ .Release.Name }}-backend {{ .Values.backend.port }}:{{ .Values.backend.port }}
+  kubectl port-forward svc/{{ .Release.Name }}-frontend 5173:80
