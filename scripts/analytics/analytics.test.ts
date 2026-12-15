@@ -48,8 +48,37 @@ test('allure categories cover every rule and compile as regular expressions', ()
     ['Known intentional bug', 'Environment', 'Test defect', 'Product defect']
   );
   for (const c of cats) {
-    // Allure runs these in Java; (?s) is the only inline flag used, so strip it for JS.
-    assert.doesNotThrow(() => new RegExp(String(c.messageRegex).replace('(?s)', '')));
+    // Allure runs these in Java; strip the leading inline flags for JS.
+    assert.doesNotThrow(() => new RegExp(String(c.messageRegex).replace(/^\(\?[si]+\)/, '')));
+  }
+});
+
+test('allure categories agree with classify(), first match wins as in Allure', () => {
+  const cats = allureCategories();
+  const allureCategory = (message: string): string | undefined =>
+    cats.find((c) => {
+      const src = String(c.messageRegex);
+      const flags = /^\(\?([si]+)\)/.exec(src)?.[1] ?? '';
+      return new RegExp(`^(?:${src.replace(/^\(\?[si]+\)/, '')})$`, flags).test(message);
+    })?.name as string | undefined;
+  const names: Record<string, string> = {
+    environment: 'Environment',
+    'test-defect': 'Test defect',
+    'product-defect': 'Product defect'
+  };
+  // Synthetic messages in each framework's own words.
+  for (const message of [
+    'Error: connect ECONNREFUSED 127.0.0.1:4000',
+    'Error: Request failed: econnreset',
+    'TimeoutError: locator.click: Timeout 5000ms exceeded.',
+    'NoSuchElementError: no such element: Unable to locate element',
+    'Error: element ("[data-testid=x]") still not displayed after 10000ms',
+    'Error: expect(locator).toHaveText(expected) failed\n\nExpected: "3"\nReceived: "2"',
+    'Expect $(`[data-testid="cart-count"]`) to have text\n\nExpected: "3"\nReceived: "2"',
+    "AssertionError: expected 'a' to equal 'b'",
+    'something odd happened'
+  ]) {
+    assert.equal(allureCategory(message), names[classify({ error: message })!], message);
   }
 });
 

@@ -7,16 +7,16 @@
   {
     "name": "Environment",
     "matchedStatuses": ["failed", "broken"],
-    "messageRegex": "(?s).*(ECONNREFUSED|ECONNRESET|\\b50[234]\\b|wait-on|net::ERR_|getaddrinfo|socket hang up).*"
+    "messageRegex": "(?si).*(ECONNREFUSED|ECONNRESET|\\b50[234]\\b|wait-on|net::ERR_|getaddrinfo|socket hang up).*"
   },
   {
     "name": "Test defect",
     "matchedStatuses": ["failed", "broken"],
-    "messageRegex": "(?s).*(strict mode violation|locator\\.[A-Za-z]+:? Timeout|TimeoutError|toHaveScreenshot|Screenshot comparison failed|Target (page, context or browser )?(has been )?closed|NoSuchElementError|StaleElementReferenceError|element \\(\".*\"\\) still not (displayed|existing)).*"
+    "messageRegex": "(?si).*(strict mode violation|locator\\.[A-Za-z]+:? Timeout|TimeoutError|toHaveScreenshot|Screenshot comparison failed|Target (page, context or browser )?(has been )?closed|NoSuchElementError|StaleElementReferenceError|element \\(\".*\"\\) still not (displayed|existing)).*"
   },
   {
     "name": "Product defect",
     "matchedStatuses": ["failed", "broken"],
-    "messageRegex": "(?s).*(expect\\(received\\)|AssertionError|expected .* to (equal|be|include)).*"
+    "messageRegex": "(?s).*"
   }
 ]
