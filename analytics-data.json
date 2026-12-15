@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T21:37:21.315Z",
+  "generatedAt": "2026-12-15T21:37:50.566Z",
   "windowDays": 30,
   "runCount": 25,
   "frameworks": [
@@ -12,20 +12,20 @@
     "selenium": [
       {
         "date": "2026-12-15",
-        "passed": 235,
+        "passed": 243,
         "failed": 0,
         "flaky": 0,
-        "total": 235,
+        "total": 243,
         "passRate": 1
       }
     ],
     "wdio": [
       {
         "date": "2026-12-15",
-        "passed": 66,
+        "passed": 58,
         "failed": 0,
         "flaky": 0,
-        "total": 66,
+        "total": 58,
         "passRate": 1
       }
     ],

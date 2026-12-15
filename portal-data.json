@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-15T21:37:21.422Z",
+  "generatedAt": "2026-12-15T21:37:50.674Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "def030c",
     "branch": "main",
     "message": "fix(utils): [Claude Duet] make Allure failure categories agree with the analytics (#138)",
-    "ciRun": "93"
+    "ciRun": "34"
   },
   "kpis": {
     "totalTests": 414,
