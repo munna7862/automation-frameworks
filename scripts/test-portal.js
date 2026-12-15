@@ -4,6 +4,13 @@ const path = require('path');
 const { chromium } = require('@playwright/test');
 
 const portalDir = path.resolve(__dirname, '..', 'docs', 'portal');
+// The analytics page is checked against synthetic sample data, not the empty committed file.
+const analyticsSample = path.resolve(
+  __dirname,
+  'analytics',
+  'fixtures',
+  'analytics-data.sample.json'
+);
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -26,6 +33,10 @@ const server = http.createServer((req, res) => {
     targetFile = 'index.html';
   } else if (pathname === '/portal-data.json') {
     targetFile = 'portal-data.json';
+  } else if (pathname === '/analytics.html') {
+    targetFile = 'analytics.html';
+  } else if (pathname === '/analytics-data.json') {
+    targetFile = 'analytics-data.json';
   }
 
   if (!targetFile) {
@@ -34,7 +45,8 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const safeFilePath = path.join(portalDir, targetFile);
+  const safeFilePath =
+    targetFile === 'analytics-data.json' ? analyticsSample : path.join(portalDir, targetFile);
   const ext = path.extname(safeFilePath);
   const contentType = MIME_TYPES[ext] || 'text/plain';
 
@@ -92,10 +104,39 @@ server.listen(8099, async () => {
     const mobileCardsCount = await page.locator('.framework-card:visible').count();
     console.log('Mobile Viewport Cards Count:', mobileCardsCount);
 
+    // Analytics page (Sprint 12.1): linked from the portal, renders the sample data.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const analyticsLink = await page.locator('a[href="./analytics.html"]').count();
+    await page.goto('http://localhost:8099/analytics.html');
+    await page.waitForFunction(() => document.getElementById('kpi-runs').textContent !== '–');
+    const analyticsRuns = await page.locator('#kpi-runs').textContent();
+    const trendLines = await page.locator('#trend-chart .trend-line').count();
+    const flakyRows = await page.locator('#flaky-table tbody tr').count();
+    const errorRows = await page.locator('#errors-table tbody tr').count();
+    const overdue = await page.locator('#kpi-quarantine').textContent();
+    console.log('Analytics link on portal:', analyticsLink);
+    console.log(
+      'Analytics runs:',
+      analyticsRuns,
+      'trend lines:',
+      trendLines,
+      'flaky rows:',
+      flakyRows
+    );
+    console.log('Analytics error rows:', errorRows, 'quarantine past policy:', overdue);
+    const analyticsOk =
+      analyticsLink === 1 &&
+      analyticsRuns === '10' &&
+      trendLines === 3 &&
+      flakyRows === 3 &&
+      errorRows === 2 &&
+      overdue === '1 / 1';
+
     await browser.close();
     server.close();
 
     if (
+      !analyticsOk ||
       errors.length > 0 ||
       allCards !== 7 ||
       visibleCards === 0 ||

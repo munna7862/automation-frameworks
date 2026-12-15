@@ -123,6 +123,10 @@ jobs:
         with:
           install-chrome: 'true'
 
+      # Static pages only (served from docs/portal); no BuggyBooks needed.
+      - name: Quality Portal & Analytics Page Check
+        run: npm run test:portal
+
       - name: Start Ephemeral BuggyBooks Environment
         uses: ./.github/actions/buggybooks-up
 

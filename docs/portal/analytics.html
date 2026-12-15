@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Analytics | BuggyBooks Quality Portal</title>
+  <meta name="description" content="Flakiness, pass-rate trends, MTTR, slowest tests and top failure signatures across the BuggyBooks automation frameworks.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M3 3v18h18M7 14l4-4 4 4 5-6'/></svg>">
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.75);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #6366f1;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --gradient-brand: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #ec4899 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+    header.portal-nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background-color: rgba(9, 13, 22, 0.85);
+      border-bottom: 1px solid var(--border-card);
+      padding: 0.85rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 700; }
+    header h1 span { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-link-btn {
+      color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      padding: 0.45rem 0.9rem; border: 1px solid var(--border-card); border-radius: 8px;
+    }
+    .nav-link-btn:hover { color: var(--text-primary); border-color: rgba(56, 189, 248, 0.35); }
+    main { max-width: 1280px; margin: 0 auto; padding: 2rem; display: grid; gap: 1.5rem; }
+    .meta { color: var(--text-muted); font-size: 0.85rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 1.25rem 1.4rem; }
+    .kpi-label { color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.9rem; font-weight: 700; margin-top: 0.25rem; }
+    .kpi-hint { color: var(--text-muted); font-size: 0.78rem; }
+    h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    h2 + p { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.9rem; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th { text-align: left; color: var(--text-secondary); font-weight: 600; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border-card); }
+    td { padding: 0.45rem 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: top; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem; color: #cbd5e1; word-break: break-word; }
+    .empty { color: var(--text-muted); font-size: 0.85rem; padding: 0.5rem 0; }
+    .pill { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; border: 1px solid var(--border-card); }
+    .pill.warn { color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.4); }
+    .pill.bad { color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.4); }
+    .pill.ok { color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); }
+    #trend-chart svg { width: 100%; height: auto; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-secondary); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; vertical-align: middle; }
+    @media (max-width: 600px) {
+      main { padding: 1rem; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-nav">
+    <h1>BuggyBooks <span>Test Analytics</span></h1>
+    <a href="./" class="nav-link-btn" id="back-to-portal">Back to Quality Portal</a>
+  </header>
+
+  <main>
+    <p class="meta" id="analytics-meta">Loading analytics…</p>
+
+    <section class="kpi-grid" aria-label="Key figures">
+      <div class="card"><div class="kpi-label">Runs in window</div><div class="kpi-value" id="kpi-runs">–</div><div class="kpi-hint" id="kpi-window">last 30 days</div></div>
+      <div class="card"><div class="kpi-label">Mean time to green (main)</div><div class="kpi-value" id="kpi-mttr">–</div><div class="kpi-hint" id="kpi-mttr-hint">nightly red to next green</div></div>
+      <div class="card"><div class="kpi-label">Flaky tests</div><div class="kpi-value" id="kpi-flaky">–</div><div class="kpi-hint">failed, then passed on retry</div></div>
+      <div class="card"><div class="kpi-label">Quarantine candidates</div><div class="kpi-value" id="kpi-candidates">–</div><div class="kpi-hint">flakiness index above 10%</div></div>
+      <div class="card"><div class="kpi-label">Quarantined past policy</div><div class="kpi-value" id="kpi-quarantine">–</div><div class="kpi-hint" id="kpi-quarantine-hint">older than 14 days</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Pass rate by framework</h2>
+      <p>Daily share of tests that passed (flaky counts as passed), per framework.</p>
+      <div id="trend-chart" role="img" aria-label="Daily pass rate per framework"></div>
+      <div class="legend" id="trend-legend"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h2>Flakiest tests</h2>
+        <p>Runs where the test was flaky, divided by the runs where it ran.</p>
+        <div class="table-wrap" id="flaky-table"></div>
+      </section>
+      <section class="card">
+        <h2>Quarantine candidates</h2>
+        <p>Flakiness above 10% over at least 3 runs, and not already quarantined.</p>
+        <div class="table-wrap" id="candidates-table"></div>
+      </section>
+      <section class="card">
+        <h2>Slowest tests</h2>
+        <p>Average duration across the window.</p>
+        <div class="table-wrap" id="slowest-table"></div>
+      </section>
+      <section class="card">
+        <h2>Most frequent failures</h2>
+        <p>Normalised error signatures and their failure category.</p>
+        <div class="table-wrap" id="errors-table"></div>
+      </section>
+      <section class="card">
+        <h2>Quarantined tests</h2>
+        <p id="quarantine-policy">Tests tagged @quarantine and how long they have been there.</p>
+        <div class="table-wrap" id="quarantine-table"></div>
+      </section>
+      <section class="card">
+        <h2>Red nightly runs on main</h2>
+        <p>Each period from a red nightly run to the next green one.</p>
+        <div class="table-wrap" id="mttr-table"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var COLORS = ['#38bdf8', '#a855f7', '#10b981', '#f59e0b', '#f43f5e', '#6366f1'];
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function el(tag, text, cls) {
+        var node = document.createElement(tag);
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        if (cls) node.className = cls;
+        return node;
+      }
+      function setText(id, text) {
+        var node = document.getElementById(id);
+        if (node) node.textContent = text;
+      }
+      function pct(n) { return (Math.round(n * 1000) / 10) + '%'; }
+      function secs(ms) { return ms >= 1000 ? (Math.round(ms / 100) / 10) + ' s' : ms + ' ms'; }
+      function shortDate(iso) { return iso ? iso.slice(0, 16).replace('T', ' ') + ' UTC' : 'still red'; }
+
+      // Builds a table with textContent only, so error text from test output can't inject markup.
+      function table(containerId, headers, rows, emptyText) {
+        var box = document.getElementById(containerId);
+        box.textContent = '';
+        if (!rows.length) {
+          box.appendChild(el('p', emptyText, 'empty'));
+          return;
+        }
+        var t = el('table');
+        var head = el('tr');
+        headers.forEach(function (h) { head.appendChild(el('th', h.label)); });
+        t.appendChild(el('thead')).appendChild(head);
+        var body = el('tbody');
+        rows.forEach(function (row) {
+          var tr = el('tr');
+          headers.forEach(function (h) {
+            var value = row[h.key];
+            var td = el('td', null, h.num ? 'num' : '');
+            if (value instanceof Node) td.appendChild(value);
+            else td.textContent = value === undefined || value === null ? '' : String(value);
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+        t.appendChild(body);
+        box.appendChild(t);
+      }
+
+      function pill(text, kind) { return el('span', text, 'pill ' + kind); }
+      function code(text) { return el('code', text); }
+
+      function drawTrend(trend) {
+        var box = document.getElementById('trend-chart');
+        var legend = document.getElementById('trend-legend');
+        box.textContent = '';
+        legend.textContent = '';
+        var frameworks = Object.keys(trend || {}).filter(function (fw) { return trend[fw].length; });
+        var dates = [];
+        frameworks.forEach(function (fw) {
+          trend[fw].forEach(function (d) { if (dates.indexOf(d.date) === -1) dates.push(d.date); });
+        });
+        dates.sort();
+        if (!dates.length) {
+          box.appendChild(el('p', 'No runs in the window yet. The chart fills in after the next nightly run.', 'empty'));
+          return;
+        }
+        var W = 900, H = 260, L = 44, R = 12, T = 12, B = 30;
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        function x(i) { return dates.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (dates.length - 1); }
+        function y(rate) { return T + (1 - rate) * (H - T - B); }
+        function line(x1, y1, x2, y2, stroke, dash) {
+          var l = document.createElementNS(SVG_NS, 'line');
+          l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+          l.setAttribute('stroke', stroke); l.setAttribute('stroke-width', '1');
+          if (dash) l.setAttribute('stroke-dasharray', dash);
+          svg.appendChild(l);
+        }
+        function label(tx, ty, text, anchor) {
+          var t = document.createElementNS(SVG_NS, 'text');
+          t.setAttribute('x', tx); t.setAttribute('y', ty);
+          t.setAttribute('fill', '#64748b'); t.setAttribute('font-size', '11');
+          t.setAttribute('text-anchor', anchor || 'end');
+          t.textContent = text;
+          svg.appendChild(t);
+        }
+        [0, 0.5, 0.8, 1].forEach(function (r) {
+          line(L, y(r), W - R, y(r), 'rgba(255,255,255,0.08)', r === 1 ? '' : '3 4');
+          label(L - 6, y(r) + 4, Math.round(r * 100) + '%');
+        });
+        var step = Math.max(1, Math.ceil(dates.length / 8));
+        dates.forEach(function (d, i) {
+          if (i % step === 0 || i === dates.length - 1) label(x(i), H - 10, d.slice(5), 'middle');
+        });
+        frameworks.forEach(function (fw, n) {
+          var color = COLORS[n % COLORS.length];
+          var points = trend[fw].map(function (d) { return x(dates.indexOf(d.date)) + ',' + y(d.passRate); });
+          var path = document.createElementNS(SVG_NS, 'polyline');
+          path.setAttribute('points', points.join(' '));
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '2');
+          path.setAttribute('class', 'trend-line');
+          svg.appendChild(path);
+          trend[fw].forEach(function (d) {
+            var c = document.createElementNS(SVG_NS, 'circle');
+            c.setAttribute('cx', x(dates.indexOf(d.date)));
+            c.setAttribute('cy', y(d.passRate));
+            c.setAttribute('r', '3');
+            c.setAttribute('fill', color);
+            var tip = document.createElementNS(SVG_NS, 'title');
+            tip.textContent = fw + ' ' + d.date + ': ' + pct(d.passRate) + ' (' + d.failed + ' failed of ' + d.total + ')';
+            c.appendChild(tip);
+            svg.appendChild(c);
+          });
+          var item = el('span');
+          var swatch = el('i');
+          swatch.style.background = color;
+          item.appendChild(swatch);
+          item.appendChild(document.createTextNode(fw));
+          legend.appendChild(item);
+        });
+        box.appendChild(svg);
+      }
+
+      function render(data) {
+        var generated = data.generatedAt ? new Date(data.generatedAt) : null;
+        setText('analytics-meta',
+          'Last ' + data.windowDays + ' days, updated ' +
+          (generated ? generated.toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'unknown') +
+          (data.frameworks && data.frameworks.length ? ' · ' + data.frameworks.join(', ') : ''));
+        setText('kpi-runs', data.runCount);
+        setText('kpi-window', 'last ' + data.windowDays + ' days');
+        setText('kpi-mttr', data.mttr && data.mttr.meanHours !== null ? data.mttr.meanHours + ' h' : 'n/a');
+        setText('kpi-mttr-hint', data.mttr && data.mttr.open ? 'main nightly is red right now' : 'nightly red to next green');
+        setText('kpi-flaky', (data.flakiness || []).length);
+        setText('kpi-candidates', (data.quarantineCandidates || []).length);
+        var quarantined = (data.quarantine && data.quarantine.tests) || [];
+        var policy = (data.quarantine && data.quarantine.policyDays) || 14;
+        setText('kpi-quarantine', quarantined.filter(function (q) { return q.overPolicy; }).length + ' / ' + quarantined.length);
+        setText('kpi-quarantine-hint', 'older than ' + policy + ' days');
+
+        drawTrend(data.passRateTrend);
+
+        var flakyHeaders = [
+          { key: 'test', label: 'Test' }, { key: 'framework', label: 'Framework' },
+          { key: 'ratio', label: 'Flaky / runs', num: true }, { key: 'index', label: 'Index', num: true }
+        ];
+        function flakyRows(list) {
+          return list.map(function (f) {
+            return { test: code(f.id + ' ' + f.title), framework: f.framework, ratio: f.flakyRuns + ' / ' + f.runs,
+              index: pill(pct(f.index), f.index > 0.1 ? 'bad' : 'warn') };
+          });
+        }
+        table('flaky-table', flakyHeaders, flakyRows(data.flakiness || []), 'No flaky tests in the window.');
+        table('candidates-table', flakyHeaders, flakyRows(data.quarantineCandidates || []), 'No new quarantine candidates.');
+        table('slowest-table',
+          [{ key: 'test', label: 'Test' }, { key: 'framework', label: 'Framework' }, { key: 'avg', label: 'Average', num: true }, { key: 'runs', label: 'Runs', num: true }],
+          (data.slowest || []).map(function (s) { return { test: code(s.id + ' ' + s.title), framework: s.framework, avg: secs(s.avgMs), runs: s.runs }; }),
+          'No timed tests in the window.');
+        table('errors-table',
+          [{ key: 'sig', label: 'Signature' }, { key: 'category', label: 'Category' }, { key: 'count', label: 'Failures', num: true }, { key: 'tests', label: 'Tests', num: true }],
+          (data.topErrors || []).map(function (e) { return { sig: code(e.signature), category: e.category || 'unclassified', count: e.count, tests: e.tests }; }),
+          'No failures in the window.');
+        table('quarantine-table',
+          [{ key: 'title', label: 'Test' }, { key: 'file', label: 'File' }, { key: 'age', label: 'Age', num: true }],
+          quarantined.map(function (q) {
+            return { title: code(q.title), file: code(q.file + ':' + q.line),
+              age: q.ageDays === null ? 'unknown' : pill(q.ageDays + ' d', q.overPolicy ? 'bad' : 'ok') };
+          }),
+          'No tests are quarantined.');
+        table('mttr-table',
+          [{ key: 'workflow', label: 'Workflow' }, { key: 'red', label: 'Red from' }, { key: 'green', label: 'Green at' }, { key: 'hours', label: 'Hours', num: true }],
+          ((data.mttr && data.mttr.incidents) || []).slice().reverse().map(function (i) {
+            return { workflow: i.workflow, red: shortDate(i.redAt), green: i.greenAt ? shortDate(i.greenAt) : pill('still red', 'bad'),
+              hours: i.hours === null ? '' : i.hours };
+          }),
+          'No red nightly runs on main in the window.');
+      }
+
+      fetch('./analytics-data.json', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(render)
+        .catch(function (err) {
+          setText('analytics-meta', 'Analytics data is not available yet (' + err.message + '). It is published by the nightly regression run.');
+          drawTrend({});
+        });
+    })();
+  </script>
+</body>
+</html>
