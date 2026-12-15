@@ -110,6 +110,13 @@ function writeEnvironmentFile(targetDir, properties) {
   const filePath = path.join(targetDir, 'environment.properties');
   fs.writeFileSync(filePath, properties, 'utf-8');
   console.log(`[Allure Environment] Generated metadata at: ${filePath}`);
+
+  // Shared failure categories (Sprint 12.1): environment, intentional bug, test defect,
+  // product defect. Generated from scripts/analytics/classify.ts.
+  const categories = path.join(rootDir, 'scripts', 'analytics', 'allure-categories.json');
+  if (fs.existsSync(categories)) {
+    fs.copyFileSync(categories, path.join(targetDir, 'categories.json'));
+  }
 }
 
 function main() {
