@@ -145,8 +145,10 @@ export class CartPage extends BasePage {
   }
 
   public async getItemTitles(): Promise<string[]> {
-    const selector = '.cart-item > span:first-child';
-    await this.waitForVisible($(selector));
+    await browser.waitUntil(async () => (await this.cartItemTitles.length) > 0, {
+      timeout: 10000,
+      timeoutMsg: 'Expected at least one cart item title'
+    });
     const elements = await this.cartItemTitles;
     const titles: string[] = [];
     for (const element of elements) {
