@@ -1,0 +1,62 @@
+[2026-12-16 12:40:43] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797387043297-24df471a
+[2026-12-16 12:40:43] INFO: Network interception enabled with mode: api-only
+[2026-12-16 12:40:44] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:45] INFO: Entering full name: Full user_a_cart_5Swmk
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:45] INFO: Entering username: user_a_cart_5Swmk
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:45] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:45] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:45] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:46] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:46] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:46] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:46] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:47] INFO: Total Books displayed in Catalog page are: 8
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:47] INFO: Clicking on Add to Cart button for book id: 1
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Waiting for cart status message: added to cart
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Cart status message "added to cart" is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Verifying User A cart contains added item - Matched: [1]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Clicking on Logout button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:49] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:50] INFO: Entering full name: Full user_b_cart_txfrj
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:50] INFO: Entering username: user_b_cart_txfrj
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:50] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:50] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:50] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:51] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:51] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:51] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:51] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:51] INFO: Checking if 'Your cart is empty.' message is visible - Element is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:56] INFO: Verifying User B cart is completely empty - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:40:56] INFO: Captured 27 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Checkout-Test_003_CartAndC-883c7-r-Cart-Isolation-regression-chrome/network-log.json
+[2026-12-16 12:40:56] INFO: Cleaned up ephemeral test session: pw-w2-1-1797387043297-24df471a
