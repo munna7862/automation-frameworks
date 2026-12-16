@@ -72,8 +72,43 @@ export const topologies = {
     }
   },
 
-  // Endurance & Memory Soak Profile (Steady 15 VUs)
-  soak: {
+  // Open model (Sprint 11.1): fixed arrival rate, so a slow API drops iterations instead of
+  // quietly lowering the load. Spread into a scenario's options; the script must export `browse`.
+  throughput: {
+    scenarios: {
+      browse: {
+        executor: 'constant-arrival-rate',
+        rate: 50,
+        timeUnit: '1s',
+        duration: '2m',
+        preAllocatedVUs: 50,
+        maxVUs: 200,
+        exec: 'browse'
+      }
+    },
+    thresholds: { dropped_iterations: ['count<10'], checks: ['rate>0.99'] }
+  },
+
+  rampingRps: {
+    scenarios: {
+      ramp: {
+        executor: 'ramping-arrival-rate',
+        startRate: 10,
+        timeUnit: '1s',
+        stages: [
+          { target: 50, duration: '1m' },
+          { target: 100, duration: '2m' },
+          { target: 0, duration: '30s' }
+        ],
+        preAllocatedVUs: 50,
+        maxVUs: 300
+      }
+    },
+    thresholds: { dropped_iterations: ['count<10'], checks: ['rate>0.99'] }
+  },
+
+  // Short soak smoke (40s at 15 VUs), the old `soak` topology (Sprint 11.1, US-AF-1113).
+  soakSmoke: {
     stages: [
       { duration: '5s', target: 15 },
       { duration: '30s', target: 15 },
@@ -82,6 +117,20 @@ export const topologies = {
     thresholds: {
       http_req_duration: ['p(95)<1000'],
       http_req_failed: ['rate<0.02']
+    }
+  },
+
+  // Real endurance soak: 10 min ramp, 60 min steady at 20 VUs, 5 min ramp-down.
+  // SOAK_DURATION overrides the steady phase. scenarios/soak-load.js adds a 1-VU sampler.
+  soak: {
+    stages: [
+      { duration: '10m', target: 20 },
+      { duration: __ENV.SOAK_DURATION || '60m', target: 20 },
+      { duration: '5m', target: 0 }
+    ],
+    thresholds: {
+      http_req_duration: ['p(95)<300'],
+      http_req_failed: ['rate<0.01']
     }
   }
 };

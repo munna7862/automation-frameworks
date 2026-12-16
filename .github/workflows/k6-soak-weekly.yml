@@ -1,0 +1,145 @@
+name: k6 Weekly Endurance Soak
+
+# Sprint 11.1 US-AF-1113: a real soak (10 min ramp, 60 min steady at 20 VUs, 5 min down)
+# against the ephemeral Docker app, with a 1-VU sampler reading heap use every 60s.
+on:
+  schedule:
+    - cron: '0 4 * * 0' # Sunday 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      soak_duration:
+        description: 'Steady phase length (e.g. 60m). Ramp is 10m up and 5m down.'
+        required: false
+        default: '60m'
+        type: string
+  # A PR that touches the soak runs a 2-minute rehearsal so the scenario is proven before Sunday.
+  pull_request:
+    branches: [main]
+    paths:
+      - 'k6-performance/scenarios/soak-load.js'
+      - 'k6-performance/utils/soak-stats.js'
+      - '.github/workflows/k6-soak-weekly.yml'
+
+permissions: {}
+
+concurrency:
+  group: k6-soak-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  soak:
+    name: k6 Endurance Soak (DOCKER)
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+
+    permissions:
+      contents: read
+
+    env:
+      BASE_URL: http://localhost:4000
+      TARGET_ENV: DOCKER
+      CI: 'true'
+      SOAK_VUS: '20'
+      SOAK_HEAP_GROWTH_MAX: '30'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Choose Soak Profile
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DURATION: ${{ inputs.soak_duration }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            {
+              echo "SOAK_VUS=5"
+              echo "SOAK_RAMP=20s"
+              echo "SOAK_DURATION=2m"
+              echo "SOAK_RAMP_DOWN=10s"
+              echo "SOAK_WINDOW=30s"
+              echo "SOAK_SAMPLE_INTERVAL=10s"
+              # 30 s windows hold 3 samples, so GC swings dominate; the rehearsal only
+              # proves the sampler, and the 30% verdict applies to the real soak.
+              echo "SOAK_HEAP_GROWTH_MAX=100"
+            } >> "$GITHUB_ENV"
+          else
+            DURATION="${INPUT_DURATION:-60m}"
+            if ! [[ "$DURATION" =~ ^[0-9]+[smh]$ ]]; then
+              echo "::error::soak_duration must look like 60m, 90s or 1h"
+              exit 1
+            fi
+            {
+              echo "SOAK_RAMP=10m"
+              echo "SOAK_DURATION=${DURATION}"
+              echo "SOAK_RAMP_DOWN=5m"
+              echo "SOAK_WINDOW=10m"
+              echo "SOAK_SAMPLE_INTERVAL=60s"
+            } >> "$GITHUB_ENV"
+          fi
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'false'
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.1.0
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Pre-Flight State Reset
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Run k6 Endurance Soak
+        id: soak
+        run: npm run perf:soak --workspace=k6-performance
+
+      - name: Soak Verdict
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: |
+          if [ ! -f perf-summary-soak.json ]; then
+            echo "No soak summary was written." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "### k6 Endurance Soak (DOCKER)"
+            echo ""
+            echo "Profile: ${SOAK_VUS} VUs, ramp ${SOAK_RAMP}, steady ${SOAK_DURATION}, down ${SOAK_RAMP_DOWN}"
+            echo ""
+            jq -r '.metrics as $m | [
+              ["p95 latency (ms)", ($m.http_req_duration.values["p(95)"] // "n/a")],
+              ["failed requests", ($m.http_req_failed.values.rate // "n/a")],
+              ["heap growth, first vs last window (%)", ($m.soak_heap_growth_percent.values.value // "n/a")],
+              ["heap used p95 (MB)", ($m.node_heap_used_mb.values["p(95)"] // "n/a")]
+            ] | .[] | "- \(.[0]): \(.[1])"' perf-summary-soak.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Teardown State Reset
+        if: always()
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Stop Ephemeral BuggyBooks Environment
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+        with:
+          artifact-name: k6-soak-buggybooks-container-logs
+
+      - name: Upload Soak Reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: k6-soak-reports
+          path: |
+            k6-performance/report-soak.html
+            k6-performance/perf-summary-soak.json
+          retention-days: 30

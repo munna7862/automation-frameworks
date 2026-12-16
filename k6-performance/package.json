@@ -12,6 +12,7 @@
     "perf:checkout": "node scripts/run-k6.js scenarios/checkout-stress.js",
     "perf:soak": "node scripts/run-k6.js scenarios/soak-load.js",
     "perf:breakpoint": "node scripts/run-k6.js scenarios/breakpoint-test.js",
+    "perf:mixed": "node scripts/run-k6.js scenarios/mixed-workload.js",
     "perf:drift-check": "node scripts/report-perf-summary.js --check-drift",
     "perf:recalibrate": "node scripts/recalibrate-baselines.js",
     "lint": "eslint scripts/ utils/ __tests__/",

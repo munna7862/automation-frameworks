@@ -12,6 +12,10 @@ export class CartPage extends BasePage {
     return $$('.cart-item');
   }
 
+  private get cartItemTitles(): ChainablePromiseArray {
+    return $$('.cart-item > span:first-child');
+  }
+
   private get removeButtons(): ChainablePromiseArray {
     return $$('.cart-remove-btn');
   }
@@ -143,7 +147,7 @@ export class CartPage extends BasePage {
   public async getItemTitles(): Promise<string[]> {
     const selector = '.cart-item > span:first-child';
     await this.waitForVisible($(selector));
-    const elements = await $(selector);
+    const elements = await this.cartItemTitles;
     const titles: string[] = [];
     for (const element of elements) {
       titles.push(await element.getText());
