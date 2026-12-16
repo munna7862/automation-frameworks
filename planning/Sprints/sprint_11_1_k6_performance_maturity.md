@@ -62,7 +62,7 @@
 - [ ] Add a `perf:hybrid` npm script; run it in the nightly perf job (not the PR).
 
 ### US-AF-1115: Housekeeping (0.5 SP)
-- [ ] Enable the k6 web dashboard export (`K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/k6-dashboard-<scenario>.html`) in `scripts/run-k6.js`; publish to the portal under `AutomationReports/k6/`.
+- [x] Enable the k6 web dashboard export (`K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/k6-dashboard-<scenario>.html`) in `scripts/run-k6.js`; publish to the portal under `AutomationReports/k6/`. Done: the weekly soak publishes its dashboard to `AutomationReports/k6/soak/`; PR runs keep theirs in the k6 artifact.
 - [x] Unit tests (`node --test`) for `utils/summary-handler.js` and `utils/html-reporter.js` key functions (alongside the existing `history-tracker.test.js`). The PR gate runs them.
 
 ---

@@ -149,6 +149,7 @@ jobs:
             k6-performance/report*.html
             k6-performance/perf-summary*.json
             k6-performance/k6-summary.md
+            k6-performance/reports/k6-dashboard-*.html
           retention-days: 14
 
   # Render staging is informational only: manual dispatch, at most 5 VUs, no drift gate.

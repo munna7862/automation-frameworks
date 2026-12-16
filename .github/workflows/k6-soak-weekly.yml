@@ -41,6 +41,8 @@ jobs:
       CI: 'true'
       SOAK_VUS: '20'
       SOAK_HEAP_GROWTH_MAX: '30'
+      # A 75-minute run needs no 2s dashboard points; 10s keeps the HTML small.
+      K6_WEB_DASHBOARD_PERIOD: '10s'
 
     steps:
       - name: Checkout repository
@@ -142,4 +144,51 @@ jobs:
           path: |
             k6-performance/report-soak.html
             k6-performance/perf-summary-soak.json
+            k6-performance/reports/k6-dashboard-soak-load.html
           retention-days: 30
+
+  # Sprint 11.1 US-AF-1115: the weekly soak's k6 web dashboard goes to the portal.
+  # Never on PRs, so a rehearsal can't overwrite the real report.
+  publish-dashboard:
+    name: Publish Soak Dashboard to Portal
+    needs: soak
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Download Soak Reports
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: k6-soak-reports
+          path: soak-artifacts
+
+      - name: Stage Dashboard
+        id: stage
+        run: |
+          DASH="$(find soak-artifacts -name 'k6-dashboard-soak-load.html' | head -1)"
+          if [ -z "$DASH" ]; then
+            echo "No soak dashboard in the artifact; nothing to publish."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p k6-pages
+          cp "$DASH" k6-pages/index.html
+          REPORT="$(find soak-artifacts -name 'report-soak.html' | head -1)"
+          if [ -n "$REPORT" ]; then cp "$REPORT" k6-pages/report-soak.html; fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to gh-pages (AutomationReports/k6/soak)
+        if: steps.stage.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-gh-pages.sh k6-pages AutomationReports/k6/soak

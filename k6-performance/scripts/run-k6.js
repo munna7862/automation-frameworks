@@ -83,6 +83,34 @@ function resolveK6Executable() {
   throw new Error('Could not locate extracted k6 executable in ' + binDir);
 }
 
+/**
+ * Environment for the k6 child process. Turns on the k6 web dashboard export
+ * (Sprint 11.1, US-AF-1115) so every run leaves reports/k6-dashboard-<scenario>.html.
+ * The dashboard's HTTP server stays off (port -1); set K6_WEB_DASHBOARD=false to skip it.
+ */
+function buildK6Env(k6Args, env = process.env, baseDir = rootDir) {
+  const childEnv = Object.assign({}, env);
+  if (k6Args[0] !== 'run' || String(env.K6_WEB_DASHBOARD).toLowerCase() === 'false') {
+    return childEnv;
+  }
+  const script = k6Args.slice(1).find((arg) => arg.endsWith('.js'));
+  if (!script) return childEnv;
+  const scenario = path.basename(script, '.js');
+  childEnv.K6_WEB_DASHBOARD = 'true';
+  if (!env.K6_WEB_DASHBOARD_PORT) childEnv.K6_WEB_DASHBOARD_PORT = '-1';
+  // The default 10s aggregation period skips the report for a 10s smoke run.
+  if (!env.K6_WEB_DASHBOARD_PERIOD) childEnv.K6_WEB_DASHBOARD_PERIOD = '2s';
+  if (!env.K6_WEB_DASHBOARD_EXPORT) {
+    childEnv.K6_WEB_DASHBOARD_EXPORT = path.join(
+      baseDir,
+      'reports',
+      `k6-dashboard-${scenario}.html`
+    );
+  }
+  ensureDirectoryExists(path.dirname(path.resolve(baseDir, childEnv.K6_WEB_DASHBOARD_EXPORT)));
+  return childEnv;
+}
+
 function main() {
   const args = process.argv.slice(2);
   let k6Executable;
@@ -101,7 +129,8 @@ function main() {
   console.log(`🚀 Executing: ${k6Executable} ${k6Args.join(' ')}`);
   const child = spawn(k6Executable, k6Args, {
     stdio: 'inherit',
-    shell: false
+    shell: false,
+    env: buildK6Env(k6Args)
   });
 
   child.on('exit', (code) => {
@@ -109,4 +138,8 @@ function main() {
   });
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { buildK6Env };
