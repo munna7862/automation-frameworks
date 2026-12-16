@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T01:37:15.006Z",
+  "generatedAt": "2026-12-16T02:13:35.814Z",
   "windowDays": 30,
-  "runCount": 39,
+  "runCount": 41,
   "frameworks": [
     "playwright",
     "selenium",
@@ -38,10 +38,10 @@
       },
       {
         "date": "2026-12-16",
-        "passed": 9,
+        "passed": 30,
         "failed": 0,
         "flaky": 0,
-        "total": 9,
+        "total": 30,
         "passRate": 1
       }
     ],
