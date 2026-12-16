@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T12:44:44.759Z",
+  "generatedAt": "2026-12-16T12:44:49.211Z",
   "windowDays": 30,
   "runCount": 45,
   "frameworks": [
@@ -38,10 +38,10 @@
       },
       {
         "date": "2026-12-16",
-        "passed": 41,
+        "passed": 30,
         "failed": 0,
         "flaky": 0,
-        "total": 41,
+        "total": 30,
         "passRate": 1
       }
     ],
@@ -56,10 +56,10 @@
       },
       {
         "date": "2026-12-16",
-        "passed": 976,
+        "passed": 982,
         "failed": 0,
         "flaky": 0,
-        "total": 976,
+        "total": 982,
         "passRate": 1
       }
     ]
