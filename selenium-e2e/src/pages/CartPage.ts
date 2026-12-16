@@ -18,4 +18,23 @@ export class CartPage extends BasePage {
     const titles = await this.driver.findElements(this.cartItemTitles);
     return Promise.all(titles.map((element) => element.getText()));
   }
+
+  public async getCartTotalAmount(): Promise<number> {
+    const text = await this.doGetText(By.css('.cart-total-header'), 'Reading the cart total');
+    const amount = text.match(/\$(\d+\.\d{2})\s*$/);
+    return amount ? Number(amount[1]) : Number.NaN;
+  }
+
+  public async removeFirstCartItem(): Promise<void> {
+    const previousCount = (await this.getItemTitles()).length;
+    const button = By.css('.cart-item:first-child .cart-remove-btn');
+    await this.waitForClickable(button);
+    await this.doClick(button, 'Removing the first cart item');
+    await this.driver.wait(
+      async () =>
+        (await this.driver.findElements(this.cartItemTitles)).length === previousCount - 1,
+      10000,
+      'Expected exactly one cart item to be removed'
+    );
+  }
 }

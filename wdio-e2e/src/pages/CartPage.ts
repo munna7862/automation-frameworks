@@ -12,6 +12,10 @@ export class CartPage extends BasePage {
     return $$('.cart-item');
   }
 
+  private get cartItemTitles(): ChainablePromiseArray {
+    return $$('.cart-item > span:first-child');
+  }
+
   private get removeButtons(): ChainablePromiseArray {
     return $$('.cart-remove-btn');
   }
@@ -138,5 +142,18 @@ export class CartPage extends BasePage {
     const isEmptyVisible = await this.msgEmptyCart.isDisplayed().catch(() => false);
     const count = await this.cartItems.length;
     return isEmptyVisible || count === 0;
+  }
+
+  public async getItemTitles(): Promise<string[]> {
+    await browser.waitUntil(async () => (await this.cartItemTitles.length) > 0, {
+      timeout: 10000,
+      timeoutMsg: 'Expected at least one cart item title'
+    });
+    const elements = await this.cartItemTitles;
+    const titles: string[] = [];
+    for (const element of elements) {
+      titles.push(await element.getText());
+    }
+    return titles;
   }
 }
