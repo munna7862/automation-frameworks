@@ -1,24 +1,32 @@
 {
   "schemaVersion": 1,
-  "runId": "49693481271",
+  "runId": "49698963992",
   "runAttempt": 1,
   "workflow": "Selenium Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "98c29e6",
+  "commit": "79d0566",
   "branch": "main",
   "event": "push",
   "framework": "selenium",
-  "startedAt": "2026-12-16T01:32:52.944Z",
-  "durationMs": 20642,
+  "startedAt": "2026-12-16T02:10:55.011Z",
+  "durationMs": 19864,
   "tests": [
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 881
+    },
     {
       "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
       "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
       "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1327
+      "durationMs": 1212
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_006_Selenium_CartTotals.spec.ts::TC-SEL-009 PAR-07: Cart changes update count and total @smoke @cart",
@@ -26,31 +34,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_006_Selenium_CartTotals.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 6083
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts::TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "title": "TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "file": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3565
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
-      "title": "TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2401
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "title": "TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 980
+      "durationMs": 5795
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts::TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth",
@@ -58,7 +42,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1525
+      "durationMs": 1415
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1 PAR-04: Initial catalog shows titled books",
+      "title": "TC-SEL-002.1 PAR-04: Initial catalog shows titled books",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 737
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
@@ -66,15 +58,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1249
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
-      "title": "TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 819
+      "durationMs": 1246
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
@@ -82,7 +66,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1378
+      "durationMs": 1260
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
+      "title": "TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3292
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
@@ -90,7 +82,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 976
+      "durationMs": 978
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts::TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "title": "TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "file": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2686
     }
   ]
 }
