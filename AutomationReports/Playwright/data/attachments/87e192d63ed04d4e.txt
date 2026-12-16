@@ -1,0 +1,5 @@
+[2026-12-16 12:02:56] INFO: Verifying GET /api/test/config status is 200
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:02:56] INFO: Verifying visualChaos default value is false
+no test runtime is found. Please check test framework configuration
+[2026-12-16 12:02:56] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797384776381-b4364be1
