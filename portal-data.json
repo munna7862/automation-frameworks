@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T01:35:53.460Z",
+  "generatedAt": "2026-12-16T01:36:18.338Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "2366779",
     "branch": "main",
     "message": "fix(infra): [Claude Duet] point baseline recalibration at k6-performance/baselines (#153)",
-    "ciRun": "37"
+    "ciRun": "111"
   },
   "kpis": {
     "totalTests": 419,
