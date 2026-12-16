@@ -52,9 +52,9 @@
 - [x] Mixed-workload scenario `scenarios/mixed-workload.js` (70% browse, 20% cart, 10% checkout) with multiple `exec` functions. It runs in the PR k6 job at 10 it/s for 20s.
 
 ### US-AF-1113: Real endurance soak (1 SP)
-- [ ] Rename the current 40s `soak` topology to `soakSmoke`; new `soak` = 10 min ramp → **60 min** steady @ 20 VUs (configurable `SOAK_DURATION`) → 5 min down.
-- [ ] Every 60s a `setInterval`-style scenario (`constant-vus: 1`, `exec: 'sampleMetrics'`) reads `GET /api/metrics` and emits custom `Trend` metrics (heap used, RSS, active handles — whatever the diagnostics payload exposes); the soak verdict includes "heap growth < X% from the first to the last 10 min".
-- [ ] `.github/workflows/k6-soak-weekly.yml` — `schedule: '0 4 * * 0'` (Sunday 04:00 UTC), DOCKER, `timeout-minutes: 100`.
+- [x] Rename the current 40s `soak` topology to `soakSmoke`; new `soak` = 10 min ramp → **60 min** steady @ 20 VUs (configurable `SOAK_DURATION`) → 5 min down.
+- [x] Every 60s a `setInterval`-style scenario (`constant-vus: 1`, `exec: 'sampleMetrics'`) reads `GET /api/metrics` and emits custom `Trend` metrics (heap used, RSS, active handles — whatever the diagnostics payload exposes); the soak verdict includes "heap growth < X% from the first to the last 10 min".
+- [x] `.github/workflows/k6-soak-weekly.yml` — `schedule: '0 4 * * 0'` (Sunday 04:00 UTC), DOCKER, `timeout-minutes: 100`.
 
 ### US-AF-1114: Browser + protocol hybrid with Google Chrome (0.5 SP)
 - [ ] `scenarios/hybrid-browser-load.js`: scenario A = protocol `ramping-vus` to 30 VUs on the API; scenario B = `k6/browser` with 2 VUs navigating catalog → detail → add to cart, measuring `browser_web_vital_lcp`/`cls` thresholds under load.
@@ -87,7 +87,7 @@ npm run perf:drift-check
 - [ ] No load scenario defaults to the Render URL (`grep -rn onrender k6-performance/scenarios` is empty; Render only via an explicit env var).
 - [ ] Thresholds are tagged per endpoint; `checks` threshold present.
 - [ ] Open-model scenarios set `preAllocatedVUs`/`maxVUs` sensibly and assert `dropped_iterations`.
-- [ ] Soak metric sampling doesn't add meaningful load (1 VU, 60s cadence).
+- [x] Soak metric sampling doesn't add meaningful load (1 VU, 60s cadence).
 - [ ] The browser scenario uses the Google Chrome executable path.
 - [ ] Baselines record runner metadata; the recalibration method is documented.
 
