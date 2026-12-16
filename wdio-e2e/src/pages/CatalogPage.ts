@@ -247,4 +247,12 @@ export class CatalogPage extends BasePage {
       return false;
     }
   }
+
+  public async addSearchResultToCart(): Promise<void> {
+    const button = $('button[id^="add-to-cart-"]');
+    await this.waitForClickable(button);
+    await this.doClick(button, 'Adding the matching book to the cart');
+    // The app disables this button until the cart request settles.
+    await button.waitForEnabled({ timeout: 15000 });
+  }
 }
