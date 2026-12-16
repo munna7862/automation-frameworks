@@ -84,9 +84,9 @@ npm run perf:drift-check
 
 ## 5. Code Review Checklist
 
-- [ ] No load scenario defaults to the Render URL (`grep -rn onrender k6-performance/scenarios` is empty; Render only via an explicit env var).
+- [x] No load scenario defaults to the Render URL (`grep -rn onrender k6-performance/scenarios` is empty; Render only via an explicit env var). Checked Dec 16: the grep is empty; `config/options.js` defaults to DOCKER and uses Render only with `TARGET_ENV=STAGING`/`INTEROP`.
 - [ ] Thresholds are tagged per endpoint; `checks` threshold present.
-- [ ] Open-model scenarios set `preAllocatedVUs`/`maxVUs` sensibly and assert `dropped_iterations`.
+- [x] Open-model scenarios set `preAllocatedVUs`/`maxVUs` sensibly and assert `dropped_iterations`. Checked Dec 16: `mixed-workload.js` and the `throughput`/`rampingRps` topologies all do (#148).
 - [x] Soak metric sampling doesn't add meaningful load (1 VU, 60s cadence).
 - [ ] The browser scenario uses the Google Chrome executable path.
 - [ ] Baselines record runner metadata; the recalibration method is documented.
@@ -96,7 +96,7 @@ npm run perf:drift-check
 ## 6. Definition of Done
 
 - [ ] PR drift gate on DOCKER, 5 consecutive green runs on unchanged `main`.
-- [ ] Weekly soak workflow merged and one 60-min run completed with a report.
+- [x] Weekly soak workflow merged and one 60-min run completed with a report. Workflow merged in #149; full run on `main` Dec 16 (Actions run 49683718198): 75 min, 160,138 iterations, all thresholds green, steady-phase heap growth about -15% to +6% (limit 30%), `report-soak.html` uploaded.
 - [ ] Hybrid scenario runs in nightly perf.
 - [ ] Catalog entries `TC-PERF-K6-*` updated in both catalogs.
 

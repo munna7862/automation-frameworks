@@ -28,8 +28,8 @@ export class CatalogPage extends BasePage {
     return $('.catalog-empty');
   }
 
-  private get eleFirstBookTitle(): ChainablePromiseElement {
-    return $('.title-variant-2 a, .book-card h3');
+  private get eleBookTitles(): ChainablePromiseArray {
+    return $$('.title-variant-2 a, .book-card h3');
   }
 
   private get btnFirstAddToCart(): ChainablePromiseElement {
@@ -94,8 +94,13 @@ export class CatalogPage extends BasePage {
   }
 
   public async getFirstBookTitle(): Promise<string> {
-    await this.waitForVisible(this.eleFirstBookTitle);
-    return await this.doGetText(this.eleFirstBookTitle, 'Getting first book title');
+    await browser.waitUntil(async () => (await this.eleBookTitles.length) > 0, {
+      timeout: 10000,
+      timeoutMsg: 'Expected at least one catalog title'
+    });
+    const [first] = await this.eleBookTitles;
+    await first.waitForDisplayed({ timeout: 10000 });
+    return first.getText();
   }
 
   public async openFirstBookDetail(): Promise<void> {
