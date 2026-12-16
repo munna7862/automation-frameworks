@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "runId": "49798736119",
+  "runAttempt": 1,
+  "workflow": "Nightly Regression Suite",
+  "project": "all",
+  "targetEnv": "DOCKER",
+  "commit": "125cd73",
+  "branch": "main",
+  "event": "schedule",
+  "framework": "wdio",
+  "startedAt": "2026-12-16T12:41:21.000Z",
+  "durationMs": 20132,
+  "tests": [
+    {
+      "id": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts::TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "title": "TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "file": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3730
+    },
+    {
+      "id": "TC-WDIO-002",
+      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 485
+    },
+    {
+      "id": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts::TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "title": "TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "file": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 758
+    },
+    {
+      "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
+      "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1472
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 727
+    },
+    {
+      "id": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts::TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
+      "title": "TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
+      "file": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4895
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 393
+    },
+    {
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 6761
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
+      "title": "TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1876
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 6211
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-011 PAR-04: Initial catalog shows titled books",
+      "title": "TC-WDIO-011 PAR-04: Initial catalog shows titled books",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 159
+    }
+  ]
+}
