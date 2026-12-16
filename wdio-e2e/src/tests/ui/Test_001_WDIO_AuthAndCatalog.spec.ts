@@ -61,6 +61,13 @@ describe('BuggyBooks WDIO Auth & Catalog — TC-WDIO-001 & TC-WDIO-002 @smoke @a
     expect(errorText).toContain('Invalid credentials');
   });
 
+  it('TC-WDIO-011 PAR-04: Initial catalog shows titled books', async () => {
+    await catalogPage.navigateToCatalog();
+    expect(await catalogPage.getBooksCount()).toBeGreaterThan(0);
+    const firstTitle = await catalogPage.getFirstBookTitle();
+    expect(firstTitle.trim()).not.toBe('');
+  });
+
   it('TC-WDIO-002: Catalog Search Filtering and Reset', async () => {
     await catalogPage.navigateToCatalog();
     const initialCount = await catalogPage.getBooksCount();
