@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T01:36:18.338Z",
+  "generatedAt": "2026-12-16T01:37:15.139Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "2366779",
     "branch": "main",
     "message": "fix(infra): [Claude Duet] point baseline recalibration at k6-performance/baselines (#153)",
-    "ciRun": "111"
+    "ciRun": "80"
   },
   "kpis": {
-    "totalTests": 419,
-    "totalPassed": 418,
+    "totalTests": 421,
+    "totalPassed": 420,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 315413,
+    "totalDurationMs": 319631,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 9,
-        "passed": 9,
+        "total": 10,
+        "passed": 10,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 15809,
+        "durationMs": 20642,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 9,
-        "passed": 9,
+        "total": 10,
+        "passed": 10,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 18570,
+        "durationMs": 17955,
         "passRate": "100.0%"
       },
       "highlights": [
