@@ -20,13 +20,13 @@ describe('BuggyBooks Selenium Catalog — TC-SEL-002 @smoke @catalog @selenium',
     }
   });
 
-  it('TC-SEL-002.1: Verify Initial Catalog Load and Book Cards Display', async () => {
+  it('TC-SEL-002.1 PAR-04: Initial catalog shows titled books', async () => {
     await catalogPage.navigateToCatalog();
     const count = await catalogPage.getBooksCount();
     expect(count).to.be.greaterThan(0);
 
     const firstTitle = await catalogPage.getFirstBookTitle();
-    expect(firstTitle).to.be.a('string').and.not.be.empty;
+    expect(firstTitle.trim()).not.to.be.empty;
   });
 
   it('TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search', async () => {
