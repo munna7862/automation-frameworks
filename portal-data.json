@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T00:06:42.909Z",
+  "generatedAt": "2026-12-16T01:35:53.460Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "3de9875",
+    "commit": "2366779",
     "branch": "main",
-    "message": "test(selenium): [GPT Dot] cover one-book cart parity across Chrome frameworks",
-    "ciRun": "79"
+    "message": "fix(infra): [Claude Duet] point baseline recalibration at k6-performance/baselines (#153)",
+    "ciRun": "37"
   },
   "kpis": {
     "totalTests": 419,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 296721,
+    "totalDurationMs": 315413,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 244,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 67342,
+        "durationMs": 86034,
         "passRate": "99.6%"
       },
       "highlights": [
