@@ -15,6 +15,15 @@ const utilsDir = fs.existsSync(path.resolve(__dirname, 'utils'))
   : path.resolve(__dirname, '..', 'utils');
 const { getGitCommitSha } = require(path.join(utilsDir, 'history-tracker.js'));
 
+/**
+ * Baselines live in k6-performance/baselines. This script sits in scripts/, so look next
+ * to it first (old flat layout) and then one level up.
+ */
+function resolveBaselinesDir(scriptDir = __dirname) {
+  const local = path.resolve(scriptDir, 'baselines');
+  return fs.existsSync(local) ? local : path.resolve(scriptDir, '..', 'baselines');
+}
+
 const TIER_MAPPINGS = {
   smoke: {
     summaryFile: 'perf-summary-smoke.json',
@@ -99,7 +108,7 @@ function recalibrateTier(tierKey, customSummaryPath = null) {
     );
   }
 
-  const baseDir = path.resolve(__dirname, 'baselines');
+  const baseDir = resolveBaselinesDir();
   const baselinePath = path.join(baseDir, config.baselineFile);
   const summaryPath = customSummaryPath
     ? path.resolve(customSummaryPath)
@@ -309,4 +318,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { recalibrateTier, TIER_MAPPINGS, generateDiffMarkdown };
+module.exports = { recalibrateTier, resolveBaselinesDir, TIER_MAPPINGS, generateDiffMarkdown };
