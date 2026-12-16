@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T02:13:35.900Z",
+  "generatedAt": "2026-12-16T02:14:16.165Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "79d0566",
     "branch": "main",
     "message": "test(selenium): [GPT Dot] align initial catalog smoke across frameworks",
-    "ciRun": "117"
+    "ciRun": "38"
   },
   "kpis": {
-    "totalTests": 421,
-    "totalPassed": 420,
+    "totalTests": 422,
+    "totalPassed": 421,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 309535,
+    "totalDurationMs": 311011,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 10,
-        "passed": 10,
+        "total": 11,
+        "passed": 11,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 17955,
+        "durationMs": 19431,
         "passRate": "100.0%"
       },
       "highlights": [
