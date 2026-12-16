@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T00:06:04.102Z",
+  "generatedAt": "2026-12-16T00:06:42.909Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "3de9875",
     "branch": "main",
     "message": "test(selenium): [GPT Dot] cover one-book cart parity across Chrome frameworks",
-    "ciRun": "36"
+    "ciRun": "79"
   },
   "kpis": {
-    "totalTests": 417,
-    "totalPassed": 416,
+    "totalTests": 419,
+    "totalPassed": 418,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 284238,
+    "totalDurationMs": 296721,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 8,
-        "passed": 8,
+        "total": 9,
+        "passed": 9,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10904,
+        "durationMs": 15809,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 8,
-        "passed": 8,
+        "total": 9,
+        "passed": 9,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 10992,
+        "durationMs": 18570,
         "passRate": "100.0%"
       },
       "highlights": [
