@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T02:14:16.165Z",
+  "generatedAt": "2026-12-16T02:14:48.642Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "79d0566",
     "branch": "main",
     "message": "test(selenium): [GPT Dot] align initial catalog smoke across frameworks",
-    "ciRun": "38"
+    "ciRun": "81"
   },
   "kpis": {
     "totalTests": 422,
