@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-16T00:05:37.878Z",
+  "generatedAt": "2026-12-16T00:06:04.102Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "3de9875",
     "branch": "main",
     "message": "test(selenium): [GPT Dot] cover one-book cart parity across Chrome frameworks",
-    "ciRun": "104"
+    "ciRun": "36"
   },
   "kpis": {
     "totalTests": 417,
