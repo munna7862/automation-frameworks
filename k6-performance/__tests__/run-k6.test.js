@@ -3,7 +3,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { describe, it } = require('node:test');
-const { buildK6Env } = require('../scripts/run-k6.js');
+const { buildK6Env, curlCommand, tarExtractArgs } = require('../scripts/run-k6.js');
 
 describe('run-k6 dashboard export env', () => {
   const baseDir = fs.mkdtempSync(path.join(os.tmpdir(), 'k6-env-'));
@@ -40,4 +40,20 @@ describe('run-k6 dashboard export env', () => {
     const version = buildK6Env(['version'], {}, baseDir);
     assert.strictEqual(version.K6_WEB_DASHBOARD, undefined);
   });
+});
+
+it('curlCommand uses curl.exe only on Windows', () => {
+  assert.strictEqual(curlCommand('win32'), 'curl.exe');
+  assert.strictEqual(curlCommand('linux'), 'curl');
+  assert.strictEqual(curlCommand('darwin'), 'curl');
+});
+
+it('tarExtractArgs strips the versioned top folder so k6 lands in bin/', () => {
+  assert.deepStrictEqual(tarExtractArgs('/b/k6.zip', '/b'), [
+    '-xzf',
+    '/b/k6.zip',
+    '-C',
+    '/b',
+    '--strip-components=1'
+  ]);
 });

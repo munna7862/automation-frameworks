@@ -33,12 +33,25 @@ function ensureDirectoryExists(dir) {
   }
 }
 
+/** curl is `curl.exe` on Windows (to skip the PowerShell alias) and plain `curl` elsewhere. */
+function curlCommand(platform = process.platform) {
+  return platform === 'win32' ? 'curl.exe' : 'curl';
+}
+
+/**
+ * The Linux tarball holds k6-<version>-linux-amd64/k6. Strip that top folder so the binary
+ * lands at bin/k6, where resolveK6Executable() looks for it.
+ */
+function tarExtractArgs(archivePath, targetDir) {
+  return ['-xzf', archivePath, '-C', targetDir, '--strip-components=1'];
+}
+
 function extractZip(zipPath, targetDir) {
   if (isWindows) {
     const psCmd = `Expand-Archive -Path "${zipPath}" -DestinationPath "${targetDir}" -Force; Get-ChildItem -Path "${targetDir}" -Recurse -Filter "k6.exe" | Select-Object -First 1 | ForEach-Object { Copy-Item $_.FullName -Destination "${localBinary}" -Force }`;
     spawnSync('powershell', ['-NoProfile', '-Command', psCmd], { stdio: 'inherit' });
   } else {
-    spawnSync('tar', ['-xzf', zipPath, '-C', targetDir], { stdio: 'inherit' });
+    spawnSync('tar', tarExtractArgs(zipPath, targetDir), { stdio: 'inherit' });
   }
 }
 
@@ -63,7 +76,9 @@ function resolveK6Executable() {
       : `https://github.com/grafana/k6/releases/download/${version}/k6-${version}-linux-amd64.tar.gz`;
 
     console.log(`📥 Downloading k6 binary via curl: ${downloadUrl}`);
-    const curlRes = spawnSync('curl.exe', ['-L', '-o', zipPath, downloadUrl], { stdio: 'inherit' });
+    const curlRes = spawnSync(curlCommand(), ['-L', '-o', zipPath, downloadUrl], {
+      stdio: 'inherit'
+    });
     if (curlRes.status !== 0) {
       throw new Error(`Failed to download k6 archive via curl: status ${curlRes.status}`);
     }
@@ -142,4 +157,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { buildK6Env };
+module.exports = { buildK6Env, curlCommand, tarExtractArgs };
