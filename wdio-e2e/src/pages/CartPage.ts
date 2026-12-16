@@ -139,4 +139,15 @@ export class CartPage extends BasePage {
     const count = await this.cartItems.length;
     return isEmptyVisible || count === 0;
   }
+
+  public async getItemTitles(): Promise<string[]> {
+    const selector = '.cart-item > span:first-child';
+    await this.waitForVisible($(selector));
+    const elements = await $(selector);
+    const titles: string[] = [];
+    for (const element of elements) {
+      titles.push(await element.getText());
+    }
+    return titles;
+  }
 }
