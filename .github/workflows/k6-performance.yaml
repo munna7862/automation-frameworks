@@ -104,12 +104,27 @@ jobs:
           MIX_DURATION: '20s'
         run: npm run perf:mixed --workspace=k6-performance
 
+      - name: Mid-Run State Reset (journey)
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Run k6 E-commerce Journey (5 VUs, short stages)
+        id: journey
+        if: ${{ !cancelled() }}
+        env:
+          VUS: '5'
+          STAGE_DURATION: '10s'
+        run: npm run perf:journey --workspace=k6-performance
+
       - name: Print Calibration Data
         if: ${{ !cancelled() }}
         working-directory: k6-performance
         run: |
           echo "runner.os=${RUNNER_OS} runner.arch=${RUNNER_ARCH} cpus=$(nproc)"
-          for f in perf-summary-smoke.json perf-summary-catalog.json perf-summary-mixed.json; do
+          for f in perf-summary-smoke.json perf-summary-catalog.json perf-summary-mixed.json \
+            perf-summary-journey.json; do
             if [ -f "$f" ]; then
               echo "CALIBRATION ${f}"
               jq -c '.metrics | with_entries(select((.key | endswith("_duration")) or .key == "http_req_failed" or .key == "http_reqs")) | map_values(.values)' "$f"

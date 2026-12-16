@@ -24,6 +24,19 @@ const profileCount = new Counter('journey_managers_total');
 const TARGET_VUS = parseInt(__ENV.VUS || '50', 10);
 const STAGE_DURATION = __ENV.STAGE_DURATION || '10s';
 
+/**
+ * Adds the login token as a bearer header. The API reads `Authorization`, and the k6
+ * cookie jar doesn't carry the session on plain http, so cookie-only calls got 401.
+ */
+function withBearer(headers, loginRes) {
+  try {
+    const token = JSON.parse(loginRes.body).token;
+    return token ? Object.assign({}, headers, { Authorization: `Bearer ${token}` }) : headers;
+  } catch {
+    return headers;
+  }
+}
+
 const SEARCH_QUERIES = ['gatsby', 'mockingbird', '1984', 'pride', 'buggy', 'refactoring', 'deploy'];
 
 export const options = {
@@ -165,9 +178,10 @@ export default function () {
       'shopper login: status is 200': (r) => r.status === 200
     });
     errorRate.add(!loginOk);
+    const authHeaders = withBearer(baseHeaders, loginRes);
 
     // 2. Fetch current cart
-    const cartGetRes = http.get(`${BASE_URL}/api/cart`, { headers: baseHeaders });
+    const cartGetRes = http.get(`${BASE_URL}/api/cart`, { headers: authHeaders });
     const cartGetOk = check(cartGetRes, {
       'shopper get cart: status is 200': (r) => r.status === 200
     });
@@ -184,7 +198,7 @@ export default function () {
       JSON.stringify({
         bookId: bookToAdd
       }),
-      { headers: baseHeaders }
+      { headers: authHeaders }
     );
 
     const cartPostOk = check(cartPostRes, {
@@ -208,6 +222,7 @@ export default function () {
       { headers: baseHeaders }
     );
     check(loginRes, { 'buyer login: status is 200': (r) => r.status === 200 });
+    const authHeaders = withBearer(baseHeaders, loginRes);
 
     // 2. Add book to cart
     const bookToAdd = String(Math.floor(Math.random() * 15) + 1);
@@ -216,7 +231,7 @@ export default function () {
       JSON.stringify({
         bookId: bookToAdd
       }),
-      { headers: baseHeaders }
+      { headers: authHeaders }
     );
     cartDuration.add(cartRes.timings.duration);
 
@@ -231,7 +246,7 @@ export default function () {
     });
 
     const checkoutRes = http.post(`${BASE_URL}/api/checkout/process`, checkoutPayload, {
-      headers: baseHeaders
+      headers: authHeaders
     });
     const checkoutOk = check(checkoutRes, {
       'buyer checkout: status is 200': (r) => r.status === 200,
@@ -248,7 +263,7 @@ export default function () {
     errorRate.add(!checkoutOk);
 
     // 4. Verify orders history
-    const ordersRes = http.get(`${BASE_URL}/api/orders`, { headers: baseHeaders });
+    const ordersRes = http.get(`${BASE_URL}/api/orders`, { headers: authHeaders });
     const ordersOk = check(ordersRes, {
       'buyer orders: status is 200': (r) => r.status === 200
     });
@@ -268,8 +283,9 @@ export default function () {
       { headers: baseHeaders }
     );
     check(loginRes, { 'profile login: status is 200': (r) => r.status === 200 });
+    const authHeaders = withBearer(baseHeaders, loginRes);
 
-    const profileRes = http.get(`${BASE_URL}/api/profile`, { headers: baseHeaders });
+    const profileRes = http.get(`${BASE_URL}/api/profile`, { headers: authHeaders });
     const profileOk = check(profileRes, {
       'profile: status is 200': (r) => r.status === 200,
       'profile: contains username': (r) => {
