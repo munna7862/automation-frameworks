@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T07:34:49.796Z",
+  "generatedAt": "2026-12-17T07:35:20.247Z",
   "windowDays": 30,
   "runCount": 46,
   "frameworks": [
@@ -25,14 +25,6 @@
         "flaky": 0,
         "total": 39,
         "passRate": 1
-      },
-      {
-        "date": "2026-12-17",
-        "passed": 10,
-        "failed": 0,
-        "flaky": 0,
-        "total": 10,
-        "passRate": 1
       }
     ],
     "wdio": [
@@ -50,6 +42,14 @@
         "failed": 0,
         "flaky": 0,
         "total": 41,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-17",
+        "passed": 11,
+        "failed": 0,
+        "flaky": 0,
+        "total": 11,
         "passRate": 1
       }
     ],
@@ -72,10 +72,10 @@
       },
       {
         "date": "2026-12-17",
-        "passed": 6,
+        "passed": 82,
         "failed": 0,
         "flaky": 0,
-        "total": 6,
+        "total": 82,
         "passRate": 1
       }
     ]
