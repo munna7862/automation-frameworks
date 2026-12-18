@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "runId": "50001222926",
+  "runId": "50243639784",
   "runAttempt": 1,
   "workflow": "Nightly Regression Suite",
   "project": "all",
@@ -9,32 +9,16 @@
   "branch": "main",
   "event": "schedule",
   "framework": "playwright",
-  "startedAt": "2026-12-17T07:31:31.103Z",
-  "durationMs": 5070,
+  "startedAt": "2026-12-18T06:55:20.389Z",
+  "durationMs": 5893,
   "tests": [
     {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
-      "title": "Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 666
-    },
-    {
-      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
-      "title": "authenticate seed user and cache storage state",
-      "file": "playwright-e2e.auth.setup.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1352
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
-      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
+      "title": "Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1673
+      "durationMs": 2722
     },
     {
       "id": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts::Verify Books Count in pagination @smoke @regression @staging-contract",
@@ -42,7 +26,7 @@
       "file": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1509
+      "durationMs": 2036
     },
     {
       "id": "API_COV_09",
@@ -50,15 +34,31 @@
       "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 355
+      "durationMs": 318
     },
     {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
-      "title": "Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
+      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
+      "title": "authenticate seed user and cache storage state",
+      "file": "playwright-e2e.auth.setup.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2353
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
+      "title": "Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 577
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1780
+      "durationMs": 3147
     }
   ]
 }
