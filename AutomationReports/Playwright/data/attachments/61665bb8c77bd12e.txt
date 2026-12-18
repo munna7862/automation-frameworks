@@ -1,0 +1,3 @@
+[2026-12-18 17:25:00] INFO: Verifying API preserves custom x-correlation-id header
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:00] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1797576900646-37cd2a3e

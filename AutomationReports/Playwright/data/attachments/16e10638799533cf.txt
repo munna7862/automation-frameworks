@@ -1,0 +1,16 @@
+[2026-12-18 17:25:36] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1797576936895-038699a0
+[2026-12-18 17:25:36] INFO: Network interception enabled with mode: api-only
+[2026-12-18 17:25:36] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Clicking the mobile navigation menu button
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Verifying the menu button reports aria-expanded="true" - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Verifying the "Catalog" link is visible in the open mobile menu - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Verifying the "Login" link is visible in the open mobile menu - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Verifying the "Sign Up" link is visible in the open mobile menu - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-18 17:25:37] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Responsive-Test_001_Respon-30a19--link-responsive-regression-chrome/network-log.json
+[2026-12-18 17:25:37] INFO: Cleaned up ephemeral test session: pw-w2-1-1797576936895-038699a0
