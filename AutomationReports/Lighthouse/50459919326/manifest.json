@@ -1,0 +1,119 @@
+[
+  {
+    "url": "http://localhost:5173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_33-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_33-report.json",
+    "summary": {
+      "performance": 0.99,
+      "accessibility": 0.93,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_50-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_50-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.93,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/books/1",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_29_58-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_29_58-report.json",
+    "summary": {
+      "performance": 0.99,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/books/1",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_30_10-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_30_10-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/login",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_15-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_15-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/login",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_23-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_23-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_43-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/-2026_12_19_07_29_43-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.93,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/books/1",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_30_04-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/books_1-2026_12_19_07_30_04-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:5173/login",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_31-report.html",
+    "jsonPath": "/home/runner/work/automation-frameworks/automation-frameworks/tools/lighthouse/reports/lighthouse/login-2026_12_19_07_30_31-report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91,
+      "agentic-browsing": 0.5
+    }
+  }
+]
