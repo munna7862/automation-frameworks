@@ -1,0 +1,22 @@
+[2026-12-19 17:10:26] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w7-3-1797662426863-937e61e9
+[2026-12-19 17:10:26] INFO: Network interception enabled with mode: api-only
+[2026-12-19 17:10:26] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:30] INFO: Filling search input with: the
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:30] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:32] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:32] INFO: Clicking on book title link for book ID: 1
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:33] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:34] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:35] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:35] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-19 17:10:36] INFO: Captured 31 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_013_A11yPageCove-666e1-2-2-AA-scan-regression-a11y-chrome/network-log.json
+[2026-12-19 17:10:36] INFO: Cleaned up ephemeral test session: pw-w7-3-1797662426863-937e61e9
