@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endurance Soak Benchmark (20 VUs, 60m steady) | BuggyBooks Performance Report</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --color-pass: #10b981;
+      --color-fail: #ef4444;
+      --color-warn: #f59e0b;
+      --color-accent: #38bdf8;
+      --color-purple: #818cf8;
+      --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title p {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .status-badge {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-pass { background-color: rgba(16, 185, 129, 0.15); color: var(--color-pass); border: 1px solid var(--color-pass); }
+    .badge-fail { background-color: rgba(239, 68, 68, 0.15); color: var(--color-fail); border: 1px solid var(--color-fail); }
+    .badge-warn { background-color: rgba(245, 158, 11, 0.15); color: var(--color-warn); border: 1px solid var(--color-warn); }
+    .badge-info { background-color: rgba(56, 189, 248, 0.15); color: var(--color-accent); border: 1px solid var(--color-accent); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .chart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 0;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(15, 23, 42, 0.6);
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+      color: var(--text-primary);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: rgba(56, 189, 248, 0.03); }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+      width: 120px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--color-pass);
+      border-radius: 3px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 24px 0 12px 0;
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-title">
+        <h1>⚡ Endurance Soak Benchmark (20 VUs, 60m steady)</h1>
+        <p>Executed: Sun, 20 Dec 2026 11:11:42 GMT | Engine: k6 v2.2.0 (Portable Node Runner)</p>
+      </div>
+      <div>
+        <span class="status-badge badge-pass">PASSED</span>
+      </div>
+    </header>
+
+    <!-- Executive KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Peak Concurrency</div>
+        <div class="kpi-value">21 <span style="font-size:14px;color:var(--text-secondary)">VUs</span></div>
+        <div class="kpi-sub">160788 iterations</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Requests</div>
+        <div class="kpi-value">482222</div>
+        <div class="kpi-sub">HTTP requests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Throughput</div>
+        <div class="kpi-value" style="color:var(--color-accent)">107.2</div>
+        <div class="kpi-sub">Requests / second</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">p95 Latency</div>
+        <div class="kpi-value" style="color:var(--color-pass)">
+          1.1 <span style="font-size:14px;color:var(--text-secondary)">ms</span>
+        </div>
+        <div class="kpi-sub">Target: &lt; 300ms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Error Rate</div>
+        <div class="kpi-value" style="color:var(--color-pass)">
+          0.00%
+        </div>
+        <div class="kpi-sub">SLA: &lt; 2.00%</div>
+      </div>
+    </div>
+
+    <!-- Response Latency Distribution Chart -->
+    <div class="section">
+      <div class="section-title">📊 HTTP Request Duration Percentile Distribution (ms)</div>
+      <div class="chart-container">
+        <svg width="500" height="180" viewBox="0 0 500 180">
+          <!-- Horizontal grid lines -->
+          <line x1="30" y1="155" x2="480" y2="155" stroke="#334155" stroke-width="1"/>
+          
+      <g class="bar-group">
+        <rect x="30" y="149" width="60" height="6" rx="6" fill="#38bdf8" opacity="0.9">
+          <title>p50: 0.46 ms</title>
+        </rect>
+        <text x="60" y="141" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.5ms</text>
+        <text x="60" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p50</text>
+      </g>
+    
+      <g class="bar-group">
+        <rect x="125" y="142" width="60" height="13" rx="6" fill="#818cf8" opacity="0.9">
+          <title>p90: 0.95 ms</title>
+        </rect>
+        <text x="155" y="134" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.9ms</text>
+        <text x="155" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p90</text>
+      </g>
+    
+      <g class="bar-group">
+        <rect x="220" y="139" width="60" height="16" rx="6" fill="#10b981" opacity="0.9">
+          <title>p95: 1.14 ms</title>
+        </rect>
+        <text x="250" y="131" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.1ms</text>
+        <text x="250" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p95</text>
+      </g>
+    
+      <g class="bar-group">
+        <rect x="315" y="151" width="60" height="4" rx="6" fill="#f59e0b" opacity="0.9">
+          <title>p99: 0.00 ms</title>
+        </rect>
+        <text x="345" y="143" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.0ms</text>
+        <text x="345" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p99</text>
+      </g>
+    
+      <g class="bar-group">
+        <rect x="410" y="46" width="60" height="109" rx="6" fill="#ec4899" opacity="0.9">
+          <title>max: 7.80 ms</title>
+        </rect>
+        <text x="440" y="38" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">7.8ms</text>
+        <text x="440" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">max</text>
+      </g>
+    
+        </svg>
+      </div>
+    </div>
+
+    
+
+    
+    <!-- Endpoint Health Checks -->
+    <div class="section">
+      <div class="section-title">🩺 Endpoint Assertion Health Checks</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Health Check Assertion</th>
+            <th>Passes</th>
+            <th>Fails</th>
+            <th>Success Rate</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>catalog status is 200</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>catalog returns items</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>search status is 200</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>search returns results</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>detail status is 200</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td>detail contains id</td>
+              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--text-muted)">0</td>
+              <td>
+                100.0%
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100.0%; background-color: var(--color-pass)"></div>
+                </div>
+              </td>
+              <td><span class="tag badge-pass">PASSED</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+    <!-- Node.js Runtime Telemetry & Event Loop Observability -->
+    <div class="section">
+      <div class="section-title">🧠 Node.js Runtime Telemetry & Event Loop Observability</div>
+      <div class="kpi-grid" style="margin-bottom:16px">
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Event Loop Lag (Avg / p95)</div>
+          <div class="kpi-value" style="font-size:20px; color:var(--color-pass)">
+            21.13 / 21.14 ms
+          </div>
+          <div class="kpi-sub">SLA: p(95) &lt; 50.00 ms 🟢</div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Process CPU % (Avg / Max)</div>
+          <div class="kpi-value" style="font-size:20px">5.0% / 76.3%</div>
+          <div class="kpi-sub">Differential CPU Sampling</div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Active libuv Handles</div>
+          <div class="kpi-value" style="font-size:20px">24</div>
+          <div class="kpi-sub">I/O & Timer Descriptors</div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Heap Used (Avg / Max)</div>
+          <div class="kpi-value" style="font-size:20px">23.4 / 32.1 MB</div>
+          <div class="kpi-sub">V8 Memory Space</div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Process RSS (Max)</div>
+          <div class="kpi-value" style="font-size:20px">103.2 MB</div>
+          <div class="kpi-sub">Resident Set Size</div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-label">Heap Drift %</div>
+          <div class="kpi-value" style="font-size:20px; color:var(--color-pass)">
+            40.5%
+          </div>
+          <div class="kpi-sub">SLA: &le; +30.00%</div>
+        </div>
+        
+      </div>
+
+      <!-- Server Vitals vs Client Response Latency Comparison -->
+      <div style="background:rgba(30,41,59,0.5);border:1px solid var(--border-color);border-radius:8px;padding:16px;margin-top:12px">
+        <div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">
+          ⚡ Latency Attribution Analysis: Client Response Time vs Server Event Loop Delay
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+              <span>Client HTTP p95 Latency</span>
+              <strong style="color:var(--color-accent)">1.14 ms</strong>
+            </div>
+            <div class="progress-bar" style="height:8px">
+              <div class="progress-fill" style="width:100%;background:var(--color-accent)"></div>
+            </div>
+          </div>
+          
+          <div style="flex:1;min-width:240px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+              <span>Server Event Loop Lag (p95)</span>
+              <strong style="color:var(--color-pass)">21.14 ms</strong>
+            </div>
+            <div class="progress-bar" style="height:8px">
+              <div class="progress-fill" style="width:100%;background:var(--color-pass)"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:8px">
+          🟢 Event loop lag is minimal (21.14ms), confirming application latency is I/O-bound rather than blocked by synchronous CPU computations or GC pauses.
+        </div>
+      </div>
+    </div>
+
+    
+
+    
+    <!-- Threshold Evaluations -->
+    <div class="section">
+      <div class="section-title">🎯 Threshold Rule Evaluations</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Rule Definition</th>
+            <th>Evaluation</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><code>http_req_duration</code></td>
+            <td><code>p(90)&lt;250</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration</code></td>
+            <td><code>p(99)&lt;600</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_failed</code></td>
+            <td><code>rate&lt;0.01</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>soak_heap_growth_percent</code></td>
+            <td><code>value&lt;30</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>search_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>catalog_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>api_error_rate</code></td>
+            <td><code>rate&lt;0.01</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>detail_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>node_event_loop_lag_ms</code></td>
+            <td><code>p(95)&lt;50</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>soak_req_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      BuggyBooks Quality Engineering &bull; Performance Architecture v1.0 &bull; Generated automatically by k6 Performance Suite
+    </footer>
+  </div>
+</body>
+</html>
