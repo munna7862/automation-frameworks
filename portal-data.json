@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-20T06:53:41.065Z",
+  "generatedAt": "2026-12-21T07:37:39.325Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "125cd73",
     "branch": "main",
     "message": "docs(infra): [Claude Duet] add TC-PERF-K6 catalog entries for sprint 11.1 (#157)",
-    "ciRun": "83"
+    "ciRun": "84"
   },
   "kpis": {
     "totalTests": 422,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 320803,
+    "totalDurationMs": 311047,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 244,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 83138,
+        "durationMs": 73382,
         "passRate": "99.6%"
       },
       "highlights": [
