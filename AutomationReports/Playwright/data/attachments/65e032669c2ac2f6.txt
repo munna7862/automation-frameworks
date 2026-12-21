@@ -1,0 +1,14 @@
+[2026-12-21 18:04:36] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w1-0-1797838476935-c58863da
+[2026-12-21 18:04:36] INFO: Network interception enabled with mode: api-only
+[2026-12-21 18:04:37] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-21 18:04:37] INFO: Verifying no horizontal scroll at mobile 390x844 - Matched: [false]
+no test runtime is found. Please check test framework configuration
+[2026-12-21 18:04:37] INFO: Verifying the first Add to Cart button is visible at mobile 390x844 - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-21 18:04:37] INFO: Verifying the mobile menu button is shown at mobile 390x844 - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2026-12-21 18:04:37] INFO: Verifying the nav links are hidden at mobile 390x844 - Matched: [false]
+no test runtime is found. Please check test framework configuration
+[2026-12-21 18:04:37] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Responsive-Test_001_Respon-592a3-0x844-responsive-regression-chrome/network-log.json
+[2026-12-21 18:04:37] INFO: Cleaned up ephemeral test session: pw-w1-0-1797838476935-c58863da
