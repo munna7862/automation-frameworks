@@ -35,16 +35,17 @@ Only synthetic data is used: every user is registered by the plan itself with a 
 
 Every knob is a JMeter property with a default, set with `-J<name>=<value>` (or `-G` for distributed workers):
 
-| Property                          | Default                                         | Meaning                                                                                                      |
-| :-------------------------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| `host` / `port` / `protocol`      | `localhost` / `4000` / `http`                   | Target API (HTTP Request Defaults). Render: `buggy-books.onrender.com` / `443` / `https`.                    |
-| `basePath`                        | `api`                                           | API prefix.                                                                                                  |
-| `threads` / `rampup` / `duration` | `10` (journey and inventory `5`) / `10` / `120` | Duration-based Thread Group: seconds of load, loops forever until then.                                      |
-| `thinkMs`                         | `500`                                           | Gaussian think time, ±30%.                                                                                   |
-| `searchCsv`                       | `../TestData/catalog_search.csv`                | Search terms for the catalog plan (relative to `Tests/`).                                                    |
-| `testBookId`                      | `1`                                             | Book that setUp stocks and the journey adds to the cart.                                                     |
-| `inventoryDelayMs`                | `0`                                             | Chaos latency that setUp sets on the API; used by the SLA breach drill.                                      |
-| `includecontroller.prefix`        | _(unset)_                                       | Needed only when the plan runs from another folder (Taurus): set it to the absolute path of `jmeter/Tests/`. |
+| Property                          | Default                                         | Meaning                                                                                                                                     |
+| :-------------------------------- | :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| `host` / `port` / `protocol`      | `localhost` / `4000` / `http`                   | Target API (HTTP Request Defaults). Render: `buggy-books.onrender.com` / `443` / `https`.                                                   |
+| `basePath`                        | `api`                                           | API prefix.                                                                                                                                 |
+| `threads` / `rampup` / `duration` | `10` (journey and inventory `5`) / `10` / `120` | Duration-based Thread Group: seconds of load, loops forever until then.                                                                     |
+| `thinkMs`                         | `500`                                           | Gaussian think time, ±30%.                                                                                                                  |
+| `searchCsv`                       | `../TestData/catalog_search.csv`                | Search terms for the catalog plan (relative to `Tests/`).                                                                                   |
+| `testBookId`                      | `1`                                             | Book that setUp stocks and the journey adds to the cart.                                                                                    |
+| `sessionId`                       | `jmeter-perf`                                   | BuggyBooks test session (`x-test-session-id`) shared by every thread and the setUp group, so chaos, stock and users apply to the whole run. |
+| `inventoryDelayMs`                | `0`                                             | Chaos latency that setUp sets on the API; used by the SLA breach drill.                                                                     |
+| `includecontroller.prefix`        | _(unset)_                                       | Needed only when the plan runs from another folder (Taurus): set it to the absolute path of `jmeter/Tests/`.                                |
 
 The setUp group switches chaos off (apart from `inventoryDelayMs`) and stocks the test book; the tearDown group calls `POST /api/test/reset`.
 

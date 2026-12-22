@@ -1,0 +1,133 @@
+name: k6 Nightly Hybrid (Browser + API)
+
+# Sprint 11.1 US-AF-1114: every night, a protocol load on the API (ramping to 30 VUs)
+# runs alongside 2 k6/browser shoppers on Google Chrome, so Core Web Vitals are
+# measured under load. Ephemeral Docker app only.
+on:
+  schedule:
+    - cron: '30 2 * * *' # 02:30 UTC daily
+  workflow_dispatch:
+  # A PR that touches the hybrid scenario runs a short rehearsal so it's proven before tonight.
+  pull_request:
+    branches: [main]
+    paths:
+      - 'k6-performance/scenarios/hybrid-browser-load.js'
+      - '.github/workflows/k6-nightly.yml'
+
+permissions: {}
+
+concurrency:
+  group: k6-nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hybrid:
+    name: k6 Hybrid Browser + API (DOCKER)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    env:
+      BASE_URL: http://localhost:4000
+      UI_URL: http://localhost:5173
+      TARGET_ENV: DOCKER
+      CI: 'true'
+      HYBRID_API_VUS: '30'
+      HYBRID_UI_VUS: '2'
+      HYBRID_RAMP: '30s'
+      HYBRID_DURATION: '2m'
+      K6_BROWSER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      K6_BROWSER_HEADLESS: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Choose Rehearsal Profile
+        if: github.event_name == 'pull_request'
+        run: |
+          {
+            echo "HYBRID_API_VUS=10"
+            echo "HYBRID_RAMP=10s"
+            echo "HYBRID_DURATION=40s"
+          } >> "$GITHUB_ENV"
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'false'
+
+      # GitHub's Ubuntu runners ship Google Chrome; fail early with a clear message if not.
+      - name: Check Google Chrome
+        run: |
+          if [ ! -x "$K6_BROWSER_EXECUTABLE_PATH" ]; then
+            echo "::error::Google Chrome not found at $K6_BROWSER_EXECUTABLE_PATH"
+            exit 1
+          fi
+          "$K6_BROWSER_EXECUTABLE_PATH" --version
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.1.0
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Pre-Flight State Reset
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Run k6 Hybrid Scenario
+        id: hybrid
+        run: npm run perf:hybrid --workspace=k6-performance
+
+      - name: Hybrid Summary
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: |
+          if [ ! -f perf-summary-hybrid.json ]; then
+            echo "No hybrid summary was written." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "### k6 Hybrid Browser + API (DOCKER)"
+            echo ""
+            echo "Profile: ${HYBRID_API_VUS} API VUs + ${HYBRID_UI_VUS} Chrome VUs, ramp ${HYBRID_RAMP}, steady ${HYBRID_DURATION}"
+            echo ""
+            jq -r '.metrics as $m | [
+              ["API p95 latency (ms)", ($m.http_req_duration.values["p(95)"] // "n/a")],
+              ["API failed requests", ($m.http_req_failed.values.rate // "n/a")],
+              ["LCP p75 (ms)", ($m.browser_web_vital_lcp.values["p(75)"] // "n/a")],
+              ["CLS p75", ($m.browser_web_vital_cls.values["p(75)"] // "n/a")],
+              ["checks passed", ($m.checks.values.rate // "n/a")]
+            ] | .[] | "- \(.[0]): \(.[1])"' perf-summary-hybrid.json
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Teardown State Reset
+        if: always()
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: Stop Ephemeral BuggyBooks Environment
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+        with:
+          artifact-name: k6-hybrid-buggybooks-container-logs
+
+      - name: Upload Hybrid Reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: k6-hybrid-reports
+          path: |
+            k6-performance/report-hybrid.html
+            k6-performance/perf-summary-hybrid.json
+            k6-performance/reports/k6-dashboard-hybrid-browser-load.html
+            k6-performance/reports/hybrid-ui-failure-*.png
+          retention-days: 14
