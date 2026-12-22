@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:34:50.026Z",
+  "generatedAt": "2026-12-22T05:37:35.584Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "de69154",
     "branch": "main",
     "message": "refactor(wdio): [Claude Duet] replace fixed pauses with condition waits (#178)",
-    "ciRun": "88"
+    "ciRun": "149"
   },
   "kpis": {
-    "totalTests": 819,
-    "totalPassed": 818,
+    "totalTests": 820,
+    "totalPassed": 819,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 347018,
+    "totalDurationMs": 567246,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -38,11 +38,11 @@
       "reportPath": "./AutomationReports/Playwright/",
       "status": "PASSED",
       "metrics": {
-        "total": 245,
-        "passed": 244,
+        "total": 246,
+        "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 105336,
+        "durationMs": 325564,
         "passRate": "99.6%"
       },
       "highlights": [
