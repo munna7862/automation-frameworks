@@ -57,23 +57,23 @@
 ## 4. Sprint Backlog & User Stories
 
 ### US-AF-1031: Selenium parity + parallel + Grid (1.5 SP)
-- [ ] Add POMs: `RegisterPage`, `BookDetailPage`, `CartPage`, `CheckoutPage` (Shadow DOM via `getShadowRoot()`), `ProfilePage`.
-- [ ] Specs: `Test_003…Test_00N` covering PAR-01…12 (reuse the existing auth/catalog specs where they already match).
-- [ ] `.mocharc.json`: `parallel: true`, `jobs: 4` (each test file gets its own driver, which `DriverFactory` already supports per suite — verify).
-- [ ] `DriverFactory`: `SELENIUM_REMOTE_URL` → `Builder().usingServer(url)`; otherwise local ChromeDriver. Chrome options shared (headless new, window size 1280×720, `--disable-notifications`).
-- [ ] CI: `services: selenium: image: selenium/standalone-chrome:<pinned>` with `shm-size: 2gb`, used when `SELENIUM_GRID=true` (nightly). This image ships Google Chrome.
-- [ ] Seed state through `@automationframeworks/test-data` `ApiSeeder` (axios adapter) for PAR-10.
+- [x] Add POMs: `RegisterPage`, `BookDetailPage`, `CartPage`, `CheckoutPage` (Shadow DOM via `getShadowRoot()`), `ProfilePage`. _Done (#173; Register, BookDetail and Cart existed from Kira's Dec 16 work)._
+- [x] Specs: `Test_003…Test_00N` covering PAR-01…12 (reuse the existing auth/catalog specs where they already match). _PAR-01, 03 to 07 and 11 from Kira (#154 and the Dec 16 night); PAR-02, 08, 09, 10 and 12 in #173._
+- [x] `.mocharc.json`: `parallel: true`, `jobs: 4` (each test file gets its own driver, which `DriverFactory` already supports per suite — verify).
+- [x] `DriverFactory`: `SELENIUM_REMOTE_URL` → `Builder().usingServer(url)`; otherwise local ChromeDriver. Chrome options shared (headless new, window size 1280×720, `--disable-notifications`). _Decision: window size stays 1920×1080, which the existing specs and page objects were written for; the rest is as planned (#173)._
+- [x] CI: `services: selenium: image: selenium/standalone-chrome:<pinned>` with `shm-size: 2gb`, used when `SELENIUM_GRID=true` (nightly). This image ships Google Chrome. _Decision: a `docker run --network host` step instead of a job service, because BuggyBooks listens on the runner's loopback, which a service container can't reach. Image `standalone-chrome:159.0` pinned by digest; the nightly passes `selenium-grid: true`, and the Selenium PR check runs a Grid leg on every PR._
+- [x] Seed state through `@automationframeworks/test-data` `ApiSeeder` (axios adapter) for PAR-10. _BuggyBooks has no order history screen (checked Dec 22: not on the profile, and `/orders`-style routes fall back to the catalog shell), so PAR-10 checks the seeded order in `GET /api/orders` for that user and checks in the UI that the seeded account owns the profile._
 
 ### US-AF-1032: WDIO parity + reporting (1.5 SP)
-- [ ] Add POMs: `RegisterPage`, `BookDetailPage`, `ProfilePage` (Cart/Checkout/Login/Catalog exist).
-- [ ] Specs covering PAR-01…12.
-- [ ] `@wdio/allure-reporter` steps (`addStep` / `step`) in POM actions; network interceptor output (redacted) attached on failure.
-- [ ] `maxInstances: 4` in CI; consistent `browserName: 'chrome'` + `goog:chromeOptions`.
+- [x] Add POMs: `RegisterPage`, `BookDetailPage`, `ProfilePage` (Cart/Checkout/Login/Catalog exist). _`ProfilePage` added in #174; the others existed._
+- [x] Specs covering PAR-01…12. _PAR-02, 08, 10 and 12 in #174; PAR-09 tag on the existing purchase test._
+- [x] `@wdio/allure-reporter` steps (`addStep` / `step`) in POM actions; network interceptor output (redacted) attached on failure. _`BasePage` click, type and set-value actions are `allureReporter.step`s; a failed test gets its redacted API log (#174)._
+- [x] `maxInstances: 4` in CI; consistent `browserName: 'chrome'` + `goog:chromeOptions`.
 
 ### US-AF-1033: Traceability & benchmark refresh (1 SP)
-- [ ] Catalogs: add a `Parity ID` column, or put a `PAR-xx` tag in `Tags`, for the Playwright, Selenium and WDIO rows; the `Covered` column lists the spec path per framework.
-- [ ] `scripts/parity-report.ts`: reads all three frameworks' results (Playwright JSON, Mocha/WDIO Allure results) and prints a PAR-01…12 × framework matrix (✅/❌/➖) to the Step Summary in the nightly run.
-- [ ] Re-run the benchmark (3 runs each, DOCKER, same runner type) and rewrite §2 of `docs/architecture/framework_comparison_benchmark.md` with like-for-like numbers (wall time, mean per test, setup overhead, LOC per scenario).
+- [x] Catalogs: add a `Parity ID` column, or put a `PAR-xx` tag in `Tags`, for the Playwright, Selenium and WDIO rows; the `Covered` column lists the spec path per framework. _PAR tags in `Tags` for all three frameworks, both catalogs (#176)._
+- [x] `scripts/parity-report.ts`: reads all three frameworks' results (Playwright JSON, Mocha/WDIO Allure results) and prints a PAR-01…12 × framework matrix (✅/❌/➖) to the Step Summary in the nightly run. _Reads the Allure results of all three frameworks (Playwright's carry `@PAR-xx` tags) and adds the matrix to the nightly summary (#176)._
+- [x] Re-run the benchmark (3 runs each, DOCKER, same runner type) and rewrite §2 of `docs/architecture/framework_comparison_benchmark.md` with like-for-like numbers (wall time, mean per test, setup overhead, LOC per scenario). _`framework-benchmark.yml` (#177), run 50984198106: medians 31.2 s Playwright, 20.8 s Selenium, 59.0 s WDIO for the 12 parity tests._
 
 ---
 
@@ -92,20 +92,20 @@ npx tsx ../scripts/parity-report.ts
 
 ## 6. Code Review Checklist
 
-- [ ] No `driver.sleep` / `browser.pause`; explicit waits only.
-- [ ] Locators live in POMs; specs read like the Playwright equivalents (same Arrange/Act/Assert steps).
-- [ ] Each framework uses **Google Chrome** (Grid image = standalone-chrome).
-- [ ] Parallel Mocha: no shared mutable state between files (driver per file, unique users per test).
-- [ ] Chaos specs reset in `afterEach`.
-- [ ] Benchmark numbers are reproducible (method documented: runner, env, 3-run median).
+- [x] No `driver.sleep` / `browser.pause`; explicit waits only. _The last four `browser.pause` calls went in #178._
+- [x] Locators live in POMs; specs read like the Playwright equivalents (same Arrange/Act/Assert steps).
+- [x] Each framework uses **Google Chrome** (Grid image = standalone-chrome).
+- [x] Parallel Mocha: no shared mutable state between files (driver per file, unique users per test). _Each spec builds its own driver and seeds its own user; the PAR-12 chaos knob is on only around one payment press._
+- [x] Chaos specs reset in `afterEach`.
+- [x] Benchmark numbers are reproducible (method documented: runner, env, 3-run median). _Method in §2.1 of the benchmark doc; dispatch the workflow to repeat it._
 
 ---
 
 ## 7. Definition of Done
 
-- [ ] Selenium ≥ 12 tests and WDIO ≥ 12 tests green 3× on DOCKER.
+- [x] Selenium ≥ 12 tests and WDIO ≥ 12 tests green 3× on DOCKER. _Selenium 15 tests: main runs 50979950984, 50980901523, 50983209136. WDIO 16 tests: main runs 50980005234 and 50981805201, then all 3 benchmark runs of 50984198106 after the PAR-12 retry fix (#179)._
 - [ ] Parity matrix shows PAR-01…12 ✅ in all three frameworks (or documented ➖ with a reason).
-- [ ] Catalogs updated in lockstep; benchmark doc refreshed.
+- [x] Catalogs updated in lockstep; benchmark doc refreshed.
 
 ---
 

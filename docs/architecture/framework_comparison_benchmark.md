@@ -1,10 +1,10 @@
 # Cross-Framework Comparative Benchmark & Architectural Evaluation
 
-**Document Version**: `1.0.0`  
+**Document Version**: `2.0.0` (benchmark re-run Dec 22, 2026)  
 **Target Application**: [BuggyBooks E-Commerce Platform](https://buggy-books-fe.onrender.com)  
 **Evaluated Frameworks**: Playwright (`playwright-e2e`), Selenium WebDriver (`selenium-e2e`), WebdriverIO (`wdio-e2e`)  
 **Browser Runtime**: Google Chrome (`channel: 'chrome'` or Chrome Headless W3C)  
-**Execution Environment**: Render Staging (`https://buggy-books-fe.onrender.com` / `https://buggy-books.onrender.com`)  
+**Execution Environment**: Ephemeral BuggyBooks in Docker (`DOCKER`) on GitHub-hosted `ubuntu-latest` runners (Sprint 10.3); the 2026-10 figures were taken on Render staging  
 
 ---
 
@@ -24,21 +24,39 @@ This document records the empirical performance benchmarks, architectural charac
 
 ## 2. Empirical Benchmark Results
 
-### 2.1 Benchmark Run Data
+### 2.1 Like-for-like run (Sprint 10.3, Dec 22, 2026)
 
-All benchmarks were captured executing against the BuggyBooks Render staging environment following cold-start probe verification (`npx wait-on` warm-up):
+Each framework ran **only its parity set** (PAR-01 to PAR-12, the same 12 scenarios in all three; see `planning/Sprints/sprint_10_3_selenium_and_wdio_parity_expansion.md`) against the ephemeral Docker app, with **4 parallel workers each**, on the same runner type, **3 times**. The table shows the median of the three runs. Source: `.github/workflows/framework-benchmark.yml`, Actions run 50984198106 (9 of 9 jobs green); the summary comes from `scripts/benchmark-summary.js`.
 
 | Metric | Playwright (`playwright-e2e`) | Selenium WebDriver (`selenium-e2e`) | WebdriverIO (`wdio-e2e`) |
+| :--- | :---: | :---: | :---: |
+| **Green runs** | 3 of 3 | 3 of 3 | 3 of 3 |
+| **Parity tests run** | 12 | 12 | 12 |
+| **Wall time (median)** | 31.2 s | **20.8 s** | 59.0 s |
+| **Mean wall time per test** | 2.60 s | **1.73 s** | 4.92 s |
+| **Start-up with no tests** (filter that matches nothing) | **1.0 s** | 3.9 s | 12.3 s |
+| **Spec lines per scenario** (test bodies only) | 38 | **21** | **21** |
+| **Parallelism** | 4 Playwright workers | Mocha `--parallel`, 4 jobs | `maxInstances: 4` |
+| **Browser** | Google Chrome (`channel: 'chrome'`) | Google Chrome via ChromeDriver | Google Chrome via WebDriver |
+
+How to read it:
+- **Start-up** is the framework's own cost before the first test: TypeScript loading, runner and worker bootstrap. WebdriverIO's runner and per-worker session setup is the heaviest (about 12 s), Playwright's the lightest (about 1 s).
+- **Wall time** also reflects how each suite sets up data. The Selenium and WebdriverIO parity specs seed users through `ApiSeeder` and then sign in once; several Playwright reference tests register through the UI and wrap every action in `test.step` with explicit verifications, which costs time and lines but gives a richer report. So the gap is partly test design, not engine speed.
+- **Spec lines per scenario** count non-blank, non-comment lines of the parity test bodies only; page objects and helpers are excluded.
+- The first benchmark run (Actions run 50981805594) caught a WebdriverIO PAR-12 failure in 1 of 3 runs (the payment retry looked for a button while the wizard was re-rendering). It was fixed in #179 before the run above.
+
+Re-run it with **Actions → Framework Benchmark (parity set) → Run workflow** and copy the summary table here.
+
+### 2.2 Earlier run (2026-10, Render staging, not like-for-like)
+
+Kept for history. The suites differed (7, 5 and 5 tests covering different scenarios) and ran against Render staging with cold starts, so these numbers can't be compared with each other or with 2.1.
+
+| Metric | Playwright | Selenium WebDriver | WebdriverIO |
 | :--- | :--- | :--- | :--- |
-| **Test Suite Evaluated** | Login, Catalog Search, E2E Purchase Flow | Auth Smoke (`Test_001`), Catalog Smoke (`Test_002`) | Auth & Catalog (`Test_001`), Cart & Checkout (`Test_002`) |
 | **Total Test Cases** | 7 tests | 5 tests | 5 tests |
-| **Total Execution Duration** | **19.9s** | **18.0s** | **34.2s** |
-| **Mean Duration per Test** | **~2.84s** | **~3.60s** | **~6.84s** |
-| **Browser Initialization Overhead** | ~1.2s (single browser instance) | ~2.5s (ChromeDriver process spawn) | ~4.5s (WDIO runner + worker bootstrap) |
-| **Parallel Execution Mode** | Native worker processes (configurable) | Sequential (Mocha runner) | Multi-worker spec execution (`maxInstances: 5`) |
-| **Auth State Caching** | Native `storageState` (`.auth/user.json`) | Re-login per suite / manual cookie injection | Re-login per spec / session storage script |
-| **Flakiness / Retry Requirement** | 0 retries (100% deterministic pass) | 0 retries (explicit `WebDriverWait`) | 0 retries (dynamic polling assertions) |
-| **Pass Rate** | 100% (7/7 passed) | 100% (5/5 passed) | 100% (5/5 passed) |
+| **Total Execution Duration** | 19.9s | 18.0s | 34.2s |
+| **Mean Duration per Test** | ~2.84s | ~3.60s | ~6.84s |
+| **Parallel Execution Mode** | Native worker processes | Sequential (Mocha runner) | `maxInstances: 5` |
 
 ---
 
@@ -108,7 +126,7 @@ BuggyBooks features dynamic client-side React rendering and deliberate asynchron
 
 | Criterion | Playwright | Selenium WebDriver | WebdriverIO |
 | :--- | :--- | :--- | :--- |
-| **Execution Velocity** | ⭐️⭐️⭐️⭐️⭐️ (Fastest) | ⭐️⭐️⭐️⭐️ (Fast) | ⭐️⭐️⭐️ (Moderate) |
+| **Execution Velocity** (§2.1, parity set) | ⭐️⭐️⭐️⭐️ (fastest start-up, richer per-step reporting) | ⭐️⭐️⭐️⭐️⭐️ (fastest wall time) | ⭐️⭐️⭐️ (slowest start-up and wall time) |
 | **Shadow DOM Piercing** | ⭐️⭐️⭐️⭐️⭐️ (Seamless) | ⭐️⭐️⭐️ (Verbose) | ⭐️⭐️⭐️⭐️ (Intuitive) |
 | **Auto-Waiting Hygiene** | ⭐️⭐️⭐️⭐️⭐️ (Built-in) | ⭐️⭐️⭐️ (Explicit waits) | ⭐️⭐️⭐️⭐️ (Configurable) |
 | **Ecosystem & Community** | ⭐️⭐️⭐️⭐️⭐️ (Dominant) | ⭐️⭐️⭐️⭐️⭐️ (Legacy Standard) | ⭐️⭐️⭐️⭐️ (Enterprise JS) |
