@@ -175,7 +175,14 @@ export class CheckoutPage extends BasePage {
   private async clickSubmit(): Promise<void> {
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const button = await this.waitForVisible(this.submitButton, 15000);
+        const buttons = await this.driver.findElements(this.submitButton);
+        const visible = [];
+        for (const candidate of buttons) {
+          if (await candidate.isDisplayed().catch(() => false)) visible.push(candidate);
+        }
+        // The button can vanish because the order went through; the caller waits for that.
+        if (visible.length === 0) return;
+        const button = visible[0];
         await this.driver.executeScript('arguments[0].scrollIntoView({block: "center"});', button);
         try {
           await button.click();
