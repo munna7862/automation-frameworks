@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T06:21:34.816Z",
+  "generatedAt": "2026-12-22T06:38:21.004Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "f16bcce",
+    "commit": "daaff63",
     "branch": "main",
-    "message": "fix(selenium): [Claude Duet] keep Allure results in parallel Mocha mode (#180)",
-    "ciRun": "86"
+    "message": "chore: release main (#95)",
+    "ciRun": "89"
   },
   "kpis": {
     "totalTests": 835,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 358786,
+    "totalDurationMs": 385141,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 81632,
+        "durationMs": 100171,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 37401,
+        "durationMs": 42569,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 44753,
+        "durationMs": 47401,
         "passRate": "100.0%"
       },
       "highlights": [
