@@ -1,0 +1,5 @@
+[2026-12-22 16:28:29] INFO: Verifying status code is 400 Bad Request
+no test runtime is found. Please check test framework configuration
+[2026-12-22 16:28:29] INFO: Verifying error response body contains exact same correlationId
+no test runtime is found. Please check test framework configuration
+[2026-12-22 16:28:29] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797919109918-ef34957c
