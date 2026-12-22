@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runId": "50985542763",
+  "runAttempt": 1,
+  "workflow": "Nightly Regression Suite",
+  "project": "all",
+  "targetEnv": "DOCKER",
+  "commit": "ff04192",
+  "branch": "main",
+  "event": "workflow_dispatch",
+  "framework": "selenium",
+  "startedAt": "2026-12-22T06:01:02.304Z",
+  "durationMs": 0,
+  "tests": []
+}
