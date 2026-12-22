@@ -77,8 +77,17 @@ function headers() {
   return getStandardHeaders(SESSION_ID);
 }
 
+// The browser sends no x-test-session-id, so it sees BuggyBooks' default data store.
+// Setup must register shoppers and stock the book there too: a session header would
+// put them in an isolated store the browser can't see ("Invalid credentials").
+function sharedStoreHeaders() {
+  const h = headers();
+  delete h['x-test-session-id'];
+  return h;
+}
+
 export function setup() {
-  const params = { headers: headers() };
+  const params = { headers: sharedStoreHeaders() };
   http.post(
     `${BASE_URL}/api/test/config`,
     JSON.stringify({ checkoutFailureRate: 0, inventoryLockingRate: 0, inventoryDelayMs: 0 }),
@@ -200,7 +209,7 @@ export async function ui(data) {
 }
 
 export function teardown() {
-  http.post(`${BASE_URL}/api/test/reset`, null, { headers: headers() });
+  http.post(`${BASE_URL}/api/test/reset`, null, { headers: sharedStoreHeaders() });
 }
 
 export const handleSummary = createSummaryHandler({
