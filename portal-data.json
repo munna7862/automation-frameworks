@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T04:05:44.955Z",
+  "generatedAt": "2026-12-22T04:23:42.869Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "51d8327",
+    "commit": "caf217f",
     "branch": "main",
-    "message": "chore(ci): bump the github-actions group with 4 updates (#161)",
-    "ciRun": "121"
+    "message": "docs(planning): [Claude Duet] mark sprint 6.4 done with verification evidence (#164)",
+    "ciRun": "126"
   },
   "kpis": {
     "totalTests": 422,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 304598,
+    "totalDurationMs": 304829,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -93,7 +93,7 @@
         "passed": 10,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 19139,
+        "durationMs": 19257,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 11,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 23255,
+        "durationMs": 23368,
         "passRate": "100.0%"
       },
       "highlights": [
