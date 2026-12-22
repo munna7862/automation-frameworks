@@ -158,7 +158,18 @@ export class CheckoutPage extends BasePage {
     if (await nextBtn.isDisplayed().catch(() => false)) {
       await this.doClick(nextBtn, 'Clicking Next Step button in checkout wizard');
       nextWasClicked = true;
-      await browser.pause(1000);
+      // Sprint 10.3: wait for what the click leads to instead of a fixed pause.
+      await browser
+        .waitUntil(
+          async () =>
+            (await this.isOrderConfirmed()) ||
+            (await this.isPaymentErrorVisible()) ||
+            (await $$('button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]')
+              .filter((b) => b.isDisplayed())
+              .then((visible) => visible.length > 0)),
+          { timeout: 5000 }
+        )
+        .catch(() => undefined);
     }
 
     // BuggyBooks renders Next and Submit in the same slot, so React flips the clicked button's
@@ -315,7 +326,6 @@ export class CheckoutPage extends BasePage {
           'WARN',
           `Order confirmation not visible after 20s on attempt ${attempt}. Retrying submit...`
         );
-        await browser.pause(2000);
       }
     }
 
