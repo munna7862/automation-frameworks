@@ -1,0 +1,5 @@
+[2026-12-22 15:28:20] INFO: Verifying POST /api/test/config status is 200
+no test runtime is found. Please check test framework configuration
+[2026-12-22 15:28:20] INFO: Verifying visualChaos field is true in response config
+no test runtime is found. Please check test framework configuration
+[2026-12-22 15:28:20] INFO: Cleaned up ephemeral API test session: pw-api-w1-1-1797915500413-1196f73f
