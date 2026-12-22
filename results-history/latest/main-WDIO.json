@@ -1,64 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "50968097760",
+  "runId": "50970807918",
   "runAttempt": 1,
   "workflow": "WebdriverIO Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "94d9109",
+  "commit": "28cc749",
   "branch": "main",
   "event": "push",
   "framework": "wdio",
-  "startedAt": "2026-12-22T04:02:15.494Z",
-  "durationMs": 23368,
+  "startedAt": "2026-12-22T04:20:09.265Z",
+  "durationMs": 18237,
   "tests": [
     {
-      "id": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts::TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
-      "title": "TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
-      "file": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts",
+      "id": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts::TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "title": "TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "file": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 702
-    },
-    {
-      "id": "TC-WDIO-003",
-      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5715
-    },
-    {
-      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
-      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 7262
-    },
-    {
-      "id": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts::TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
-      "title": "TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
-      "file": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 7224
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
-      "title": "TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2337
-    },
-    {
-      "id": "TC-WDIO-002",
-      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
-      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 551
+      "durationMs": 2476
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-006 PAR-05: Search and open book detail @smoke @catalog",
@@ -66,23 +26,23 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 670
+      "durationMs": 407
     },
     {
-      "id": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts::TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "title": "TC-WDIO-009 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "file": "src.tests.ui.Test_005_WDIO_AddToCart.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5146
-    },
-    {
-      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "id": "TC-WDIO-002",
+      "title": "TC-WDIO-002: Catalog Search Filtering and Reset",
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 899
+      "durationMs": 498
+    },
+    {
+      "id": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts::TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "title": "TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 6704
     },
     {
       "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-011 PAR-04: Initial catalog shows titled books",
@@ -90,7 +50,7 @@
       "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 152
+      "durationMs": 195
     },
     {
       "id": "src.tests.ui.Test_003_WDIO_Register.spec.ts::TC-WDIO-007 PAR-01: Register a new user @smoke @auth",
@@ -98,7 +58,47 @@
       "file": "src.tests.ui.Test_003_WDIO_Register.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1308
+      "durationMs": 1226
+    },
+    {
+      "id": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts::TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
+      "title": "TC-WDIO-010 PAR-07: Cart changes update count and total @smoke @cart",
+      "file": "src.tests.ui.Test_006_WDIO_CartTotals.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4190
+    },
+    {
+      "id": "TC-WDIO-003",
+      "title": "TC-WDIO-003: Add Book to Cart, Review Cart, and Navigate Multi-Step Checkout",
+      "file": "src.tests.ui.Test_002_WDIO_CartAndCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4958
+    },
+    {
+      "id": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts::TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "title": "TC-WDIO-008 PAR-03: Anonymous routes redirect to Login @smoke @auth",
+      "file": "src.tests.ui.Test_004_WDIO_AnonymousNavigation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 772
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-WDIO-001.2: Login Validation Error with Invalid Password",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 672
+    },
+    {
+      "id": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts::TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
+      "title": "TC-WDIO-001.1 PAR-11: Logout remains signed out after reload",
+      "file": "src.tests.ui.Test_001_WDIO_AuthAndCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1643
     }
   ]
 }
