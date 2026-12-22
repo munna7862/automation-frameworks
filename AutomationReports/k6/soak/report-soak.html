@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Endurance Soak Benchmark (20 VUs, 60m steady) | BuggyBooks Performance Report</title>
+  <title>Endurance Soak Benchmark (20 VUs, 3m steady) | BuggyBooks Performance Report</title>
   <style>
     :root {
       --bg-primary: #0b0f19;
@@ -215,8 +215,8 @@
   <div class="container">
     <header>
       <div class="header-title">
-        <h1>⚡ Endurance Soak Benchmark (20 VUs, 60m steady)</h1>
-        <p>Executed: Sun, 20 Dec 2026 11:11:42 GMT | Engine: k6 v2.2.0 (Portable Node Runner)</p>
+        <h1>⚡ Endurance Soak Benchmark (20 VUs, 3m steady)</h1>
+        <p>Executed: Tue, 22 Dec 2026 05:13:29 GMT | Engine: k6 v2.2.0 (Portable Node Runner)</p>
       </div>
       <div>
         <span class="status-badge badge-pass">PASSED</span>
@@ -228,22 +228,22 @@
       <div class="kpi-card">
         <div class="kpi-label">Peak Concurrency</div>
         <div class="kpi-value">21 <span style="font-size:14px;color:var(--text-secondary)">VUs</span></div>
-        <div class="kpi-sub">160788 iterations</div>
+        <div class="kpi-sub">24751 iterations</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Total Requests</div>
-        <div class="kpi-value">482222</div>
+        <div class="kpi-value">74225</div>
         <div class="kpi-sub">HTTP requests</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Throughput</div>
-        <div class="kpi-value" style="color:var(--color-accent)">107.2</div>
+        <div class="kpi-value" style="color:var(--color-accent)">68.7</div>
         <div class="kpi-sub">Requests / second</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">p95 Latency</div>
         <div class="kpi-value" style="color:var(--color-pass)">
-          1.1 <span style="font-size:14px;color:var(--text-secondary)">ms</span>
+          1.4 <span style="font-size:14px;color:var(--text-secondary)">ms</span>
         </div>
         <div class="kpi-sub">Target: &lt; 300ms</div>
       </div>
@@ -265,26 +265,26 @@
           <line x1="30" y1="155" x2="480" y2="155" stroke="#334155" stroke-width="1"/>
           
       <g class="bar-group">
-        <rect x="30" y="149" width="60" height="6" rx="6" fill="#38bdf8" opacity="0.9">
-          <title>p50: 0.46 ms</title>
+        <rect x="30" y="147" width="60" height="8" rx="6" fill="#38bdf8" opacity="0.9">
+          <title>p50: 0.56 ms</title>
         </rect>
-        <text x="60" y="141" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.5ms</text>
+        <text x="60" y="139" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.6ms</text>
         <text x="60" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p50</text>
       </g>
     
       <g class="bar-group">
-        <rect x="125" y="142" width="60" height="13" rx="6" fill="#818cf8" opacity="0.9">
-          <title>p90: 0.95 ms</title>
+        <rect x="125" y="139" width="60" height="16" rx="6" fill="#818cf8" opacity="0.9">
+          <title>p90: 1.14 ms</title>
         </rect>
-        <text x="155" y="134" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.9ms</text>
+        <text x="155" y="131" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.1ms</text>
         <text x="155" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p90</text>
       </g>
     
       <g class="bar-group">
-        <rect x="220" y="139" width="60" height="16" rx="6" fill="#10b981" opacity="0.9">
-          <title>p95: 1.14 ms</title>
+        <rect x="220" y="136" width="60" height="19" rx="6" fill="#10b981" opacity="0.9">
+          <title>p95: 1.36 ms</title>
         </rect>
-        <text x="250" y="131" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.1ms</text>
+        <text x="250" y="128" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.4ms</text>
         <text x="250" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p95</text>
       </g>
     
@@ -297,10 +297,10 @@
       </g>
     
       <g class="bar-group">
-        <rect x="410" y="46" width="60" height="109" rx="6" fill="#ec4899" opacity="0.9">
-          <title>max: 7.80 ms</title>
+        <rect x="410" y="55" width="60" height="100" rx="6" fill="#ec4899" opacity="0.9">
+          <title>max: 7.18 ms</title>
         </rect>
-        <text x="440" y="38" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">7.8ms</text>
+        <text x="440" y="47" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">7.2ms</text>
         <text x="440" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">max</text>
       </g>
     
@@ -328,7 +328,7 @@
           
             <tr>
               <td>catalog status is 200</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -340,7 +340,7 @@
             </tr>
             <tr>
               <td>catalog returns items</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -352,7 +352,7 @@
             </tr>
             <tr>
               <td>search status is 200</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -364,7 +364,7 @@
             </tr>
             <tr>
               <td>search returns results</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -376,7 +376,7 @@
             </tr>
             <tr>
               <td>detail status is 200</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -388,7 +388,7 @@
             </tr>
             <tr>
               <td>detail contains id</td>
-              <td style="color:var(--color-pass)">160714</td>
+              <td style="color:var(--color-pass)">24734</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -411,14 +411,14 @@
         <div class="kpi-card">
           <div class="kpi-label">Event Loop Lag (Avg / p95)</div>
           <div class="kpi-value" style="font-size:20px; color:var(--color-pass)">
-            21.13 / 21.14 ms
+            21.11 / 21.14 ms
           </div>
           <div class="kpi-sub">SLA: p(95) &lt; 50.00 ms 🟢</div>
         </div>
         
         <div class="kpi-card">
           <div class="kpi-label">Process CPU % (Avg / Max)</div>
-          <div class="kpi-value" style="font-size:20px">5.0% / 76.3%</div>
+          <div class="kpi-value" style="font-size:20px">6.7% / 72.9%</div>
           <div class="kpi-sub">Differential CPU Sampling</div>
         </div>
         
@@ -430,20 +430,20 @@
         
         <div class="kpi-card">
           <div class="kpi-label">Heap Used (Avg / Max)</div>
-          <div class="kpi-value" style="font-size:20px">23.4 / 32.1 MB</div>
+          <div class="kpi-value" style="font-size:20px">24.2 / 31.2 MB</div>
           <div class="kpi-sub">V8 Memory Space</div>
         </div>
         
         <div class="kpi-card">
           <div class="kpi-label">Process RSS (Max)</div>
-          <div class="kpi-value" style="font-size:20px">103.2 MB</div>
+          <div class="kpi-value" style="font-size:20px">103.3 MB</div>
           <div class="kpi-sub">Resident Set Size</div>
         </div>
         
         <div class="kpi-card">
           <div class="kpi-label">Heap Drift %</div>
           <div class="kpi-value" style="font-size:20px; color:var(--color-pass)">
-            40.5%
+            50.6%
           </div>
           <div class="kpi-sub">SLA: &le; +30.00%</div>
         </div>
@@ -459,7 +459,7 @@
           <div style="flex:1;min-width:240px">
             <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
               <span>Client HTTP p95 Latency</span>
-              <strong style="color:var(--color-accent)">1.14 ms</strong>
+              <strong style="color:var(--color-accent)">1.36 ms</strong>
             </div>
             <div class="progress-bar" style="height:8px">
               <div class="progress-fill" style="width:100%;background:var(--color-accent)"></div>
@@ -499,6 +499,51 @@
         <tbody>
           
           <tr>
+            <td><code>http_req_failed</code></td>
+            <td><code>rate&lt;0.01</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>api_error_rate</code></td>
+            <td><code>rate&lt;0.01</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration{name:GET /api/books/:id}</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration{name:GET /api/books?q}</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>search_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>node_event_loop_lag_ms</code></td>
+            <td><code>p(95)&lt;50</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>checks</code></td>
+            <td><code>rate&gt;0.99</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>detail_duration</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration{name:GET /api/books}</code></td>
+            <td><code>p(95)&lt;300</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
             <td><code>http_req_duration</code></td>
             <td><code>p(90)&lt;250</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
@@ -514,42 +559,17 @@
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
           <tr>
-            <td><code>http_req_failed</code></td>
-            <td><code>rate&lt;0.01</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
             <td><code>soak_heap_growth_percent</code></td>
             <td><code>value&lt;30</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
           <tr>
-            <td><code>search_duration</code></td>
+            <td><code>soak_req_duration</code></td>
             <td><code>p(95)&lt;300</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
           <tr>
             <td><code>catalog_duration</code></td>
-            <td><code>p(95)&lt;300</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>api_error_rate</code></td>
-            <td><code>rate&lt;0.01</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>detail_duration</code></td>
-            <td><code>p(95)&lt;300</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>node_event_loop_lag_ms</code></td>
-            <td><code>p(95)&lt;50</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>soak_req_duration</code></td>
             <td><code>p(95)&lt;300</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
