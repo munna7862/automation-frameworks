@@ -80,7 +80,12 @@ jobs:
           run_suite 'NO_TEST_MATCHES_THIS' > empty.log 2>&1 || true
           oend=$(date +%s.%N)
           mkdir -p bench
-          tests=$(sed 's/\x1b\[[0-9;]*m//g' suite.log | grep -oE '[0-9]+ (passed|passing)' | awk '{s+=$1} END {print s+0}')
+          if [ "$FRAMEWORK" = wdio ]; then
+            # WDIO prints a passing count per worker; count the ticked tests instead.
+            tests=$(sed 's/\x1b\[[0-9;]*m//g' suite.log | grep -c '✓' || true)
+          else
+            tests=$(sed 's/\x1b\[[0-9;]*m//g' suite.log | grep -oE '[0-9]+ (passed|passing)' | awk '{s+=$1} END {print s+0}')
+          fi
           jq -n --arg fw "$FRAMEWORK" --argjson run "$RUN" --argjson status "$status" \
             --argjson tests "$tests" \
             --argjson wall "$(echo "$end - $start" | bc)" \

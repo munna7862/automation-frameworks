@@ -154,6 +154,20 @@ export class CheckoutPage extends BasePage {
     });
 
     const nextBtn = $('button#wizard-next-btn');
+    const submitSel = 'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]';
+    // After a failed payment the wizard briefly shows neither button while it re-renders, so
+    // wait for one of them (or the confirmation) before choosing what to press.
+    await browser
+      .waitUntil(
+        async () =>
+          (await this.isOrderConfirmed()) ||
+          (await nextBtn.isDisplayed().catch(() => false)) ||
+          (await $$(submitSel)
+            .filter((b) => b.isDisplayed())
+            .then((visible) => visible.length > 0)),
+        { timeout: 15000 }
+      )
+      .catch(() => undefined);
     let nextWasClicked = false;
     if (await nextBtn.isDisplayed().catch(() => false)) {
       await this.doClick(nextBtn, 'Clicking Next Step button in checkout wizard');
