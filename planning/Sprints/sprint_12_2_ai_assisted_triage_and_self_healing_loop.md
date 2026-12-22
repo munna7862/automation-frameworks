@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.2-AI-TRIAGE-AND-HEALER-LOOP`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: Done (model accuracy still to measure: GitHub Models unreachable from this repo's runners, see `docs/ai/triage_evaluation.md`)
+**Sprint Status**: Done (rule-based triage; the three GitHub Models lines were dropped on Dec 22 after GitHub retired the service)
 **Branch**: `feat/sprint-12.2-ai-triage`
 **Depends On**: Sprint 6.1 (redaction), Sprint 12.1 (classification + signatures)
 **Sprint Goal**: Use free LLM inference to turn failed runs into actionable root-cause hypotheses, and run a human-in-the-loop healer workflow that proposes fixes as draft PRs — measured, redacted, never auto-merged.
@@ -67,7 +67,7 @@
 ### US-AF-1224: Evaluation & documentation (0.5 SP)
 - [x] Seed 6 known failures on a throwaway branch (2 locator breaks, 1 removed wait condition, 1 data issue, 1 env outage simulated with a wrong port, 1 intentional bug) → record category accuracy and healer success rate in `docs/ai/triage_evaluation.md`.
 - [x] `docs/AI_TESTING_USER_GUIDE.md`: add a CI triage + healer section (providers, privacy rules, how to run locally with Ollama).
-- Notes: rule-based triage right on 4 of the 5 seeds that failed (it calls stale test data a product defect); the removed-wait seed did not fail on the local stack. GitHub Models answered every request with a plain `OK` from Actions here, so model accuracy and the healer's patch rate are still unmeasured; triage now names that case. The seeds stay on the unmerged `claude/eval-seeded-failures` branch.
+- Notes: rule-based triage right on 4 of the 5 seeds that failed (it calls stale test data a product defect); the removed-wait seed did not fail on the local stack. GitHub Models answered every request with a plain `OK` from Actions here, so model accuracy and the healer's patch rate are still unmeasured; triage now names that case. The seeds were on the unmerged `claude/eval-seeded-failures` branch (last commit `786ec82`), which is set for deletion with the other old branches (Dec 22).
 
 ---
 
@@ -102,14 +102,13 @@ gh workflow run healer.yml -f spec_path=src/tests/ui/BookCatalog/Test_001_Initia
 
 ## 6. Definition of Done
 
-- [ ] A failed nightly run shows an AI Triage section (GitHub Models) and `triage.json`.
-  - The section and `triage.json` appear with the rule-based fallback; a GitHub Models answer needs the account's model access first.
-- [ ] Healer produced at least 1 valid draft PR on the evaluation branch.
-  - Blocked on the same model access, and on the "Allow GitHub Actions to create and approve pull requests" setting.
-- [ ] Evaluation doc published with accuracy numbers.
-  - Partly: `docs/ai/triage_evaluation.md` has the rule-based numbers (4 of 5 seeds, 10 of 11 contexts). Model accuracy is still unmeasured because GitHub Models answered `OK` from this repo's runners.
+- [x] A failed nightly run shows a triage section and `triage.json`.
+  - Met with the rule-based triage, which stays as the triage for this repo.
+- ~~A failed nightly run shows an AI Triage section from GitHub Models.~~ **Dropped (Dec 22).**
+- ~~Healer produced at least 1 valid draft PR on the evaluation branch.~~ **Dropped (Dec 22).**
+- ~~Evaluation doc published with model accuracy numbers.~~ **Dropped (Dec 22).** `docs/ai/triage_evaluation.md` keeps the rule-based numbers (4 of 5 seeds, 10 of 11 contexts).
 
-> **Dec 22 update:** GitHub retired GitHub Models on July 30, 2026 (GitHub changelog), which is why the runners got a plain `OK` instead of a model answer. No repository or account setting can turn it back on, so the three open lines above can't be met as written. The "Allow GitHub Actions to create and approve pull requests" setting is already on: release-please updates PR #95 with the workflow token. Choosing a replacement (a free local model in Actions, a paid model API, or closing these lines on the rule-based triage) is the product owner's call.
+> **Dec 22 decision:** the three model lines are dropped, not done. GitHub retired GitHub Models on July 30, 2026, which is why the runners got a plain `OK` instead of a model answer, and no setting can turn it back on. The product owner chose to keep the rule-based triage rather than move to a local model in Actions or a paid model API. The `GitHubModelsProvider` and `OllamaProvider` code stays in `scripts/ai/triage.ts`, so a model can be plugged in later without new plumbing.
 
 ---
 

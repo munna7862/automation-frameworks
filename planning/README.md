@@ -163,7 +163,7 @@ Suggested order: `6.1 → 6.2 → 7.1 → 6.3 → 6.4 → 7.2 → 8.1 → 10.1 �
 | **SPRINT-11.2** | [JMeter Engineering & Taurus Gating](Sprints/sprint_11_2_jmeter_engineering_and_taurus_gating.md) | Phase 11 | 5 SP | Performance Engineer | Done |
 | **SPRINT-11.3** | [Observability Stack & Performance Reporting](Sprints/sprint_11_3_observability_stack_and_performance_reporting.md) | Phase 11 | 5 SP | Performance Engineer | Done (2 items need BuggyBooks changes) |
 | **SPRINT-12.1** | [Test Analytics & Failure Intelligence](Sprints/sprint_12_1_test_analytics_and_failure_intelligence.md) | Phase 12 | 5 SP | SDET Architect | Done |
-| **SPRINT-12.2** | [AI-Assisted Triage & Self-Healing Loop](Sprints/sprint_12_2_ai_assisted_triage_and_self_healing_loop.md) | Phase 12 | 4 SP | SDET Architect | Done (model lines blocked: GitHub Models retired) |
+| **SPRINT-12.2** | [AI-Assisted Triage & Self-Healing Loop](Sprints/sprint_12_2_ai_assisted_triage_and_self_healing_loop.md) | Phase 12 | 4 SP | SDET Architect | Done (model lines dropped: GitHub Models retired) |
 | **SPRINT-12.3** | [Free Cloud-Native Execution Platform](Sprints/sprint_12_3_free_cloud_native_execution_platform.md) | Phase 12 | 4 SP | DevOps Engineer | Done |
 | **TOTAL** | **21 Sprints across 7 Phases** | **6–12** | **95 SP** | **Virtual Sprint Team + Claude review** | **In Progress (45/95 SP)** |
 

@@ -11,7 +11,7 @@
 
 ## Method
 
-Seeds live on the throwaway branch `claude/eval-seeded-failures` (never merged), as one patch per seed under `eval/seeds/`. Its workflow runs one matrix job per seed on a clean checkout with **only that seed applied**, so a seed in a shared page object cannot break another seed's spec (the first round, with all seeds applied together, showed exactly that: the search-input seed broke the a11y spec too). Each job runs the spec with `--retries=0`, collects the failure context, and triages with both `none` and `github-models`.
+Seeds lived on the throwaway branch `claude/eval-seeded-failures` (never merged; set for deletion on Dec 22, 2026, last commit `786ec823217b9135fff0934f7403b2d7acbb7a6b`), as one patch per seed under `eval/seeds/`. Its workflow runs one matrix job per seed on a clean checkout with **only that seed applied**, so a seed in a shared page object cannot break another seed's spec (the first round, with all seeds applied together, showed exactly that: the search-input seed broke the a11y spec too). Each job runs the spec with `--retries=0`, collects the failure context, and triages with both `none` and `github-models`.
 
 The healer (`healer.yml`) was dispatched once per spec on the same branch with `provider=github-models`.
 
@@ -39,6 +39,8 @@ S6 is a real BuggyBooks defect (the catalog author line's contrast), made to fai
 3. The rule-based fallback is useful on its own for locators, timeouts, outages and real assertion failures. Stale test data is where it is weakest, which is exactly where the model is meant to add value.
 
 ## How to repeat it
+
+Recreate the seed branch first if it is gone: `git push origin 786ec823217b9135fff0934f7403b2d7acbb7a6b:refs/heads/claude/eval-seeded-failures` from a clone that still has the commit. GitHub Models was retired on July 30, 2026, so only `provider=none` (rule-based) or `ollama` can run now.
 
 ```bash
 git switch claude/eval-seeded-failures   # throwaway; do not merge
