@@ -109,6 +109,8 @@ gh workflow run healer.yml -f spec_path=src/tests/ui/BookCatalog/Test_001_Initia
 - [ ] Evaluation doc published with accuracy numbers.
   - Partly: `docs/ai/triage_evaluation.md` has the rule-based numbers (4 of 5 seeds, 10 of 11 contexts). Model accuracy is still unmeasured because GitHub Models answered `OK` from this repo's runners.
 
+> **Dec 22 update:** GitHub retired GitHub Models on July 30, 2026 (GitHub changelog), which is why the runners got a plain `OK` instead of a model answer. No repository or account setting can turn it back on, so the three open lines above can't be met as written. The "Allow GitHub Actions to create and approve pull requests" setting is already on: release-please updates PR #95 with the workflow token. Choosing a replacement (a free local model in Actions, a paid model API, or closing these lines on the rule-based triage) is the product owner's call.
+
 ---
 
 ## 7. Deliverables Summary
