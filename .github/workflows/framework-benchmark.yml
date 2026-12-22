@@ -1,0 +1,127 @@
+name: Framework Benchmark (parity set)
+
+# Sprint 10.3 US-AF-1033: like-for-like numbers for docs/architecture/framework_comparison_benchmark.md.
+# Each framework runs only its PAR-01…PAR-12 parity tests against the ephemeral DOCKER app, with
+# 4 parallel workers each, on the same runner type, 3 times. A second, empty run (a filter that
+# matches no test) measures each framework's own start-up cost. Dispatch only.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: framework-benchmark
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: ${{ matrix.framework }} run ${{ matrix.run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        framework: [playwright, selenium, wdio]
+        run: [1, 2, 3]
+    env:
+      FRAMEWORK: ${{ matrix.framework }}
+      RUN: ${{ matrix.run }}
+      ENV: DOCKER
+      TARGET_ENV: DOCKER
+      ENVIRONMENT: DOCKER
+      HEADLESS: 'true'
+      BASE_URL: http://localhost:5173
+      API_BASE_URL: http://localhost:4000
+      CI: 'true'
+      NODE_OPTIONS: --no-experimental-strip-types
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up the monorepo and Google Chrome
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'true'
+
+      - name: Install the Playwright browser
+        if: matrix.framework == 'playwright'
+        run: npx playwright install --with-deps chromium
+
+      - name: Start ephemeral BuggyBooks
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Run the parity set and an empty run
+        shell: bash
+        run: |
+          set -uo pipefail
+          run_suite() {
+            local filter="$1"
+            case "$FRAMEWORK" in
+              playwright)
+                (cd playwright-e2e && npx playwright test --config=src/config/playwright.config.ts \
+                  --project=chrome --workers=4 --retries=0 --grep "$filter" --pass-with-no-tests \
+                  --reporter=list) ;;
+              selenium)
+                npm test --workspace=selenium-e2e -- --grep "$filter" --reporter spec ;;
+              wdio)
+                (cd wdio-e2e && npx wdio run src/config/wdio.conf.ts --mochaOpts.grep "$filter") ;;
+            esac
+          }
+          start=$(date +%s.%N)
+          run_suite '@?PAR-' 2>&1 | tee suite.log
+          status=${PIPESTATUS[0]}
+          end=$(date +%s.%N)
+          ostart=$(date +%s.%N)
+          run_suite 'NO_TEST_MATCHES_THIS' > empty.log 2>&1 || true
+          oend=$(date +%s.%N)
+          mkdir -p bench
+          tests=$(sed 's/\x1b\[[0-9;]*m//g' suite.log | grep -oE '[0-9]+ (passed|passing)' | awk '{s+=$1} END {print s+0}')
+          jq -n --arg fw "$FRAMEWORK" --argjson run "$RUN" --argjson status "$status" \
+            --argjson tests "$tests" \
+            --argjson wall "$(echo "$end - $start" | bc)" \
+            --argjson overhead "$(echo "$oend - $ostart" | bc)" \
+            '{framework: $fw, run: $run, exitCode: $status, tests: $tests, wallSeconds: $wall, startupSeconds: $overhead}' \
+            > "bench/${FRAMEWORK}-${RUN}.json"
+          cat "bench/${FRAMEWORK}-${RUN}.json"
+          exit "$status"
+
+      - name: Upload timing
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bench-${{ matrix.framework }}-${{ matrix.run }}
+          path: bench/
+          retention-days: 30
+
+      - name: Stop ephemeral BuggyBooks
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+
+  summary:
+    name: Benchmark summary
+    needs: run
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the LOC counter
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Download timings
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bench-*
+          path: bench
+          merge-multiple: true
+
+      - name: Median of 3 runs per framework
+        shell: bash
+        run: node scripts/benchmark-summary.js bench | tee -a "$GITHUB_STEP_SUMMARY"
