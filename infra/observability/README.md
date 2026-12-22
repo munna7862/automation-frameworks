@@ -2,12 +2,12 @@
 
 A free, self-hosted stack that puts k6 runs, JMeter runs and BuggyBooks server metrics on one timeline. Local use and the nightly CI snapshot only; nothing here is hosted.
 
-| Service       | Port (127.0.0.1) | Image                                      | Role                                                                    |
-| :------------ | :--------------- | :----------------------------------------- | :---------------------------------------------------------------------- |
-| Prometheus    | 9090             | `prom/prometheus:v3.17.0`                  | Remote-write receiver for k6; scrapes the backend through json-exporter |
-| json-exporter | 7979             | `prometheuscommunity/json-exporter:v0.8.0` | Turns `GET /api/metrics` (JSON) into Prometheus metrics                 |
-| InfluxDB v2   | 8086             | `influxdb:2.10.3`                          | JMeter Backend Listener target (org `buggybooks`, bucket `jmeter`)      |
-| Grafana       | 3000             | `grafana/grafana:13.4.0`                   | Three dashboards provisioned from files; anonymous read-only viewer     |
+| Service       | Port (127.0.0.1) | Image                                      | Role                                                                          |
+| :------------ | :--------------- | :----------------------------------------- | :---------------------------------------------------------------------------- |
+| Prometheus    | 9090             | `prom/prometheus:v3.17.0`                  | Remote-write receiver for k6; scrapes the backend through json-exporter       |
+| json-exporter | 7979             | `prometheuscommunity/json-exporter:v0.8.0` | Turns `GET /api/metrics` and `GET /api/health` (JSON) into Prometheus metrics |
+| InfluxDB v2   | 8086             | `influxdb:2.10.3`                          | JMeter Backend Listener target (org `buggybooks`, bucket `jmeter`)            |
+| Grafana       | 3000             | `grafana/grafana:13.4.0`                   | Three dashboards provisioned from files; anonymous read-only viewer           |
 
 Every port is bound to `127.0.0.1`, which is why Grafana's anonymous viewer is acceptable. Credentials (`GRAFANA_USER`, `GRAFANA_PASSWORD`, `INFLUX_USER`, `INFLUX_PASSWORD`, `INFLUX_TOKEN`) come from the environment, with local-only defaults; nothing secret is committed.
 
@@ -46,7 +46,7 @@ bzt jmeter/taurus/catalog-load.yml jmeter/taurus/with-influx.yml \
 
 ## Which backend metrics path is active
 
-The **json-exporter fallback** is active. BuggyBooks lives in a separate repository, and adding `prom-client` there (the preferred path) is a change to that app, not to this test repo. `GET /api/metrics` reports only uptime and Node.js memory, so the server dashboard has no CPU, event-loop lag or server-side latency per route. Request rate and latency per route come from k6 instead, and the correlation row pairs client latency with server memory. When `prom-client` lands in BuggyBooks with `GET /api/metrics/prometheus`, add a scrape job for it and switch the correlation panel to the server histogram.
+The **json-exporter fallback** is active. BuggyBooks lives in a separate repository, and adding `prom-client` there (the preferred path) is a change to that app, not to this test repo. `GET /api/metrics` reports uptime and Node.js memory, and a second json-exporter module (`buggybooks_health`) reads process CPU, event-loop lag and active handles from `GET /api/health`. The server dashboard therefore has CPU, heap, RSS and event-loop lag, but no server-side latency per route. Request rate and latency per route come from k6 instead, and the correlation row pairs client latency with server heap and event-loop lag. When `prom-client` lands in BuggyBooks with `GET /api/metrics/prometheus`, add a scrape job for it and switch the correlation panel to the server histogram.
 
 ## Nightly snapshot (`.github/workflows/observability.yml`)
 

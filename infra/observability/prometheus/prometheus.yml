@@ -24,3 +24,18 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: json-exporter:7979
+
+  # Sprint 11.3 US-AF-1132: CPU, event-loop lag and handles from GET /api/health.
+  - job_name: buggybooks-health
+    metrics_path: /probe
+    params:
+      module: [buggybooks_health]
+    static_configs:
+      - targets: ['http://host.docker.internal:4000/api/health']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979
