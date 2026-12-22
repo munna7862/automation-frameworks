@@ -140,7 +140,10 @@ export async function ui(data) {
   let detailShown = false;
   let added = false;
   try {
+    // The app opens on the catalog; the navbar's Login link opens the sign-in form.
     await page.goto(UI_URL, { waitUntil: 'networkidle' });
+    await page.locator("//a[text()='Login']").click();
+    await page.locator('.auth-card').waitFor({ state: 'visible', timeout: 15000 });
     await page.locator("input[name='txt_usr_77']").fill(username);
     await page.locator("input[name='txt_pwd_99']").fill(PASSWORD);
     await page.locator("button[name='btn_submit_login_rnd']").click();
