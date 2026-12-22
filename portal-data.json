@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T04:23:42.869Z",
+  "generatedAt": "2026-12-22T04:23:56.660Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "caf217f",
     "branch": "main",
     "message": "docs(planning): [Claude Duet] mark sprint 6.4 done with verification evidence (#164)",
-    "ciRun": "126"
+    "ciRun": "40"
   },
   "kpis": {
     "totalTests": 422,
