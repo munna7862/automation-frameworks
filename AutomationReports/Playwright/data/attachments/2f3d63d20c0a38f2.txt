@@ -1,0 +1,6 @@
+[2026-12-22 16:46:59] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1797920219719-eea914e0
+[2026-12-22 16:46:59] INFO: Network interception enabled with mode: api-only
+[2026-12-22 16:47:00] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-22 16:47:01] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Performance-Test_001_CoreW-498f2-r-budget-perf-ui-regression-chrome/network-log.json
+[2026-12-22 16:47:01] INFO: Cleaned up ephemeral test session: pw-w4-3-1797920219719-eea914e0
