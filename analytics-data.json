@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T05:46:21.940Z",
+  "generatedAt": "2026-12-22T05:53:15.048Z",
   "windowDays": 30,
-  "runCount": 65,
+  "runCount": 66,
   "frameworks": [
     "playwright",
     "selenium",
@@ -134,11 +134,11 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 63,
-        "failed": 0,
+        "passed": 77,
+        "failed": 1,
         "flaky": 0,
-        "total": 63,
-        "passRate": 1
+        "total": 78,
+        "passRate": 0.987
       }
     ],
     "playwright": [
@@ -238,18 +238,18 @@
       "runs": 29
     },
     {
+      "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "framework": "wdio",
+      "avgMs": 31140,
+      "runs": 3
+    },
+    {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "selenium",
       "avgMs": 30033,
       "runs": 1
-    },
-    {
-      "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "framework": "wdio",
-      "avgMs": 26560,
-      "runs": 2
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -287,7 +287,14 @@
       "runs": 29
     }
   ],
-  "topErrors": [],
+  "topErrors": [
+    {
+      "signature": "No visible submit button on the confirm step#17355b",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    }
+  ],
   "quarantine": {
     "policyDays": 14,
     "tests": []

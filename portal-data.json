@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:46:22.036Z",
+  "generatedAt": "2026-12-22T05:53:15.163Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "de69154",
+    "commit": "ff04192",
     "branch": "main",
-    "message": "refactor(wdio): [Claude Duet] replace fixed pauses with condition waits (#178)",
-    "ciRun": "44"
+    "message": "fix(wdio): [Claude Duet] wait for the wizard to settle before a payment retry (#179)",
+    "ciRun": "151"
   },
   "kpis": {
     "totalTests": 820,
