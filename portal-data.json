@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T06:03:25.594Z",
+  "generatedAt": "2026-12-22T06:19:14.959Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,21 +10,21 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "ff04192",
+    "commit": "f16bcce",
     "branch": "main",
-    "message": "fix(wdio): [Claude Duet] wait for the wizard to settle before a payment retry (#179)",
-    "ciRun": "85"
+    "message": "fix(selenium): [Claude Duet] keep Allure results in parallel Mocha mode (#180)",
+    "ciRun": "86"
   },
   "kpis": {
     "totalTests": 820,
-    "totalPassed": 818,
-    "totalFailed": 1,
+    "totalPassed": 819,
+    "totalFailed": 0,
     "totalSkipped": 1,
-    "overallPassRate": "99.9%",
+    "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 576165,
+    "totalDurationMs": 321385,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "ACTION REQUIRED"
+    "qualityGateStatus": "PASSED"
   },
   "frameworks": {
     "playwright": {
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 325564,
+        "durationMs": 81632,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "FAILED",
+      "status": "PASSED",
       "metrics": {
         "total": 15,
-        "passed": 14,
-        "failed": 1,
+        "passed": 15,
+        "failed": 0,
         "skipped": 0,
-        "durationMs": 55601,
-        "passRate": "93.3%"
+        "durationMs": 44753,
+        "passRate": "100.0%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
