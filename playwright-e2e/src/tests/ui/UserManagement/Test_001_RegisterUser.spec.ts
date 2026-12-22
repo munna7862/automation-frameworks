@@ -6,33 +6,33 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('Register New User', () => {
   let username: string, fullName: string;
-  test('Testcase 1: Register New User @smoke @regression', async ({
-    signUpPage,
-    commonFunctions,
-    page
-  }) => {
-    username = TestData.USER_NAME + commonFunctions.generateRandomString(5);
-    fullName = TestData.FULL_NAME + commonFunctions.generateRandomString(5);
-    await page.goto(envConfig.baseUrl);
+  test(
+    'Testcase 1: Register New User @smoke @regression',
+    { tag: '@PAR-01' },
+    async ({ signUpPage, commonFunctions, page }) => {
+      username = TestData.USER_NAME + commonFunctions.generateRandomString(5);
+      fullName = TestData.FULL_NAME + commonFunctions.generateRandomString(5);
+      await page.goto(envConfig.baseUrl);
 
-    await test.step('Navigate to SignUp Page', async () => {
-      await signUpPage.clickSignUp();
-    });
+      await test.step('Navigate to SignUp Page', async () => {
+        await signUpPage.clickSignUp();
+      });
 
-    await test.step('Perform SignUp', async () => {
-      const isRegistered = await signUpPage.registerNewUser(
-        fullName,
-        username,
-        TestData.PASSWORD,
-        TestData.PASSWORD
-      );
-      await commonFunctions.verifyValue(
-        isRegistered,
-        true,
-        'Verifying if user registered successfully'
-      );
-    });
-  });
+      await test.step('Perform SignUp', async () => {
+        const isRegistered = await signUpPage.registerNewUser(
+          fullName,
+          username,
+          TestData.PASSWORD,
+          TestData.PASSWORD
+        );
+        await commonFunctions.verifyValue(
+          isRegistered,
+          true,
+          'Verifying if user registered successfully'
+        );
+      });
+    }
+  );
 
   test('Testcase 2: Login With Registered User and Logout @smoke @regression', async ({
     signUpPage,

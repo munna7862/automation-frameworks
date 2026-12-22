@@ -73,85 +73,82 @@ test.describe('Multi-Step Checkout Wizard', () => {
     });
   });
 
-  test('UI_WIZ_02: Validation Messaging Validation @regression', async ({
-    signUpPage,
-    catalogPage,
-    cartPage,
-    checkoutPage,
-    commonFunctions,
-    page
-  }) => {
-    const testUser = TestData.USER_PREFIX + commonFunctions.generateRandomString(5);
+  test(
+    'UI_WIZ_02: Validation Messaging Validation @regression',
+    { tag: '@PAR-08' },
+    async ({ signUpPage, catalogPage, cartPage, checkoutPage, commonFunctions, page }) => {
+      const testUser = TestData.USER_PREFIX + commonFunctions.generateRandomString(5);
 
-    await test.step('Register user, add book to cart, and navigate to checkout', async () => {
-      await page.goto(envConfig.baseUrl);
-      await signUpPage.clickSignUp();
-      await signUpPage.registerNewUser(
-        `Full ${testUser}`,
-        testUser,
-        TestData.PASSWORD,
-        TestData.PASSWORD
-      );
+      await test.step('Register user, add book to cart, and navigate to checkout', async () => {
+        await page.goto(envConfig.baseUrl);
+        await signUpPage.clickSignUp();
+        await signUpPage.registerNewUser(
+          `Full ${testUser}`,
+          testUser,
+          TestData.PASSWORD,
+          TestData.PASSWORD
+        );
 
-      await catalogPage.navigateToCatalog(envConfig.baseUrl);
-      await catalogPage.getBooksCount();
-      await catalogPage.addBookToCart(1);
+        await catalogPage.navigateToCatalog(envConfig.baseUrl);
+        await catalogPage.getBooksCount();
+        await catalogPage.addBookToCart(1);
 
-      await cartPage.openCart();
-      await cartPage.proceedToCheckout();
-    });
+        await cartPage.openCart();
+        await cartPage.proceedToCheckout();
+      });
 
-    await test.step('Submit blank fields on Step 1 and verify inline error messages', async () => {
-      await checkoutPage.clickNextStepWithoutValidationWait();
-      const errorsStep1 = await checkoutPage.getFieldErrors();
+      await test.step('Submit blank fields on Step 1 and verify inline error messages', async () => {
+        await checkoutPage.clickNextStepWithoutValidationWait();
+        const errorsStep1 = await checkoutPage.getFieldErrors();
 
-      await commonFunctions.verifyCondition(
-        errorsStep1.includes(TestData.ERRORS.firstName),
-        'Verifying First Name required error on Step 1'
-      );
-      await commonFunctions.verifyCondition(
-        errorsStep1.includes(TestData.ERRORS.lastName),
-        'Verifying Last Name required error on Step 1'
-      );
-      await commonFunctions.verifyCondition(
-        errorsStep1.includes(TestData.ERRORS.address),
-        'Verifying Address required error on Step 1'
-      );
-      await commonFunctions.verifyCondition(
-        errorsStep1.includes(TestData.ERRORS.city),
-        'Verifying City required error on Step 1'
-      );
-    });
+        await commonFunctions.verifyCondition(
+          errorsStep1.includes(TestData.ERRORS.firstName),
+          'Verifying First Name required error on Step 1'
+        );
+        await commonFunctions.verifyCondition(
+          errorsStep1.includes(TestData.ERRORS.lastName),
+          'Verifying Last Name required error on Step 1'
+        );
+        await commonFunctions.verifyCondition(
+          errorsStep1.includes(TestData.ERRORS.address),
+          'Verifying Address required error on Step 1'
+        );
+        await commonFunctions.verifyCondition(
+          errorsStep1.includes(TestData.ERRORS.city),
+          'Verifying City required error on Step 1'
+        );
+      });
 
-    await test.step('Fill valid shipping details and advance to Step 2', async () => {
-      await checkoutPage.enterFirstName(TestData.SHIPPING.firstName);
-      await checkoutPage.enterLastName(TestData.SHIPPING.lastName);
-      await checkoutPage.enterShippingAddress(TestData.SHIPPING.address);
-      await checkoutPage.enterCity(TestData.SHIPPING.city);
-      await checkoutPage.clickNextStepWithoutValidationWait();
-    });
+      await test.step('Fill valid shipping details and advance to Step 2', async () => {
+        await checkoutPage.enterFirstName(TestData.SHIPPING.firstName);
+        await checkoutPage.enterLastName(TestData.SHIPPING.lastName);
+        await checkoutPage.enterShippingAddress(TestData.SHIPPING.address);
+        await checkoutPage.enterCity(TestData.SHIPPING.city);
+        await checkoutPage.clickNextStepWithoutValidationWait();
+      });
 
-    await test.step('Submit invalid inputs on Step 2 and verify payment inline error messages', async () => {
-      await checkoutPage.enterCardNumber(TestData.INVALID_PAYMENT.creditCard);
-      await checkoutPage.enterExpiry(TestData.INVALID_PAYMENT.expiry);
-      await checkoutPage.enterCvv(TestData.INVALID_PAYMENT.cvv);
-      await checkoutPage.clickNextStepWithoutValidationWait();
+      await test.step('Submit invalid inputs on Step 2 and verify payment inline error messages', async () => {
+        await checkoutPage.enterCardNumber(TestData.INVALID_PAYMENT.creditCard);
+        await checkoutPage.enterExpiry(TestData.INVALID_PAYMENT.expiry);
+        await checkoutPage.enterCvv(TestData.INVALID_PAYMENT.cvv);
+        await checkoutPage.clickNextStepWithoutValidationWait();
 
-      const errorsStep2 = await checkoutPage.getFieldErrors();
-      await commonFunctions.verifyCondition(
-        errorsStep2.includes(TestData.ERRORS.creditCard),
-        'Verifying Credit Card 16-digit error on Step 2'
-      );
-      await commonFunctions.verifyCondition(
-        errorsStep2.includes(TestData.ERRORS.expiry),
-        'Verifying Expiry MM/YY format error on Step 2'
-      );
-      await commonFunctions.verifyCondition(
-        errorsStep2.includes(TestData.ERRORS.cvv),
-        'Verifying CVV 3-digit error on Step 2'
-      );
-    });
-  });
+        const errorsStep2 = await checkoutPage.getFieldErrors();
+        await commonFunctions.verifyCondition(
+          errorsStep2.includes(TestData.ERRORS.creditCard),
+          'Verifying Credit Card 16-digit error on Step 2'
+        );
+        await commonFunctions.verifyCondition(
+          errorsStep2.includes(TestData.ERRORS.expiry),
+          'Verifying Expiry MM/YY format error on Step 2'
+        );
+        await commonFunctions.verifyCondition(
+          errorsStep2.includes(TestData.ERRORS.cvv),
+          'Verifying CVV 3-digit error on Step 2'
+        );
+      });
+    }
+  );
 
   test('UI_WIZ_03: Wizard Back Step History preservation @regression', async ({
     signUpPage,

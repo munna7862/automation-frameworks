@@ -68,63 +68,62 @@ test.describe('Book Catalog Search and Detail View', () => {
     });
   });
 
-  test('UI_CAT_05: Book Detail View @smoke @regression', async ({
-    catalogPage,
-    bookDetailPage,
-    commonFunctions,
-    page
-  }) => {
-    await catalogPage.navigateToCatalog(envConfig.baseUrl);
-    await catalogPage.getBooksCount();
+  test(
+    'UI_CAT_05: Book Detail View @smoke @regression',
+    { tag: '@PAR-05' },
+    async ({ catalogPage, bookDetailPage, commonFunctions, page }) => {
+      await catalogPage.navigateToCatalog(envConfig.baseUrl);
+      await catalogPage.getBooksCount();
 
-    await test.step('Navigate to book detail page by clicking book title', async () => {
-      await catalogPage.clickBookTitle(TestData.TARGET_BOOK_ID);
-      const currentUrl = page.url();
-      const expectedPattern = new RegExp(`/books/${TestData.TARGET_BOOK_ID}$`);
-      await commonFunctions.verifyCondition(
-        expectedPattern.test(currentUrl),
-        'Verifying book detail URL'
-      );
-    });
+      await test.step('Navigate to book detail page by clicking book title', async () => {
+        await catalogPage.clickBookTitle(TestData.TARGET_BOOK_ID);
+        const currentUrl = page.url();
+        const expectedPattern = new RegExp(`/books/${TestData.TARGET_BOOK_ID}$`);
+        await commonFunctions.verifyCondition(
+          expectedPattern.test(currentUrl),
+          'Verifying book detail URL'
+        );
+      });
 
-    await test.step('Verify book detail fields match expected data', async () => {
-      const title = await bookDetailPage.getBookTitle();
-      await commonFunctions.verifyValue(
-        title,
-        TestData.TARGET_BOOK_TITLE,
-        'Verifying book detail title'
-      );
+      await test.step('Verify book detail fields match expected data', async () => {
+        const title = await bookDetailPage.getBookTitle();
+        await commonFunctions.verifyValue(
+          title,
+          TestData.TARGET_BOOK_TITLE,
+          'Verifying book detail title'
+        );
 
-      const author = await bookDetailPage.getBookAuthor();
-      await commonFunctions.verifyValue(
-        author,
-        TestData.TARGET_BOOK_AUTHOR,
-        'Verifying book detail author'
-      );
+        const author = await bookDetailPage.getBookAuthor();
+        await commonFunctions.verifyValue(
+          author,
+          TestData.TARGET_BOOK_AUTHOR,
+          'Verifying book detail author'
+        );
 
-      const price = await bookDetailPage.getBookPrice();
-      await commonFunctions.verifyValue(
-        price,
-        TestData.TARGET_BOOK_PRICE,
-        'Verifying book detail price'
-      );
+        const price = await bookDetailPage.getBookPrice();
+        await commonFunctions.verifyValue(
+          price,
+          TestData.TARGET_BOOK_PRICE,
+          'Verifying book detail price'
+        );
 
-      const description = await bookDetailPage.getBookDescription();
-      await commonFunctions.verifyValue(
-        description,
-        TestData.TARGET_BOOK_DESCRIPTION,
-        'Verifying book detail description'
-      );
-    });
+        const description = await bookDetailPage.getBookDescription();
+        await commonFunctions.verifyValue(
+          description,
+          TestData.TARGET_BOOK_DESCRIPTION,
+          'Verifying book detail description'
+        );
+      });
 
-    await test.step('Verify back link navigates back to catalog', async () => {
-      await bookDetailPage.clickBackToCatalog();
-      const currentUrl = page.url();
-      const currentPath = new URL(currentUrl).pathname;
-      const isAtCatalog =
-        (currentPath === '/' || currentPath === '') &&
-        currentUrl.startsWith(envConfig.baseUrl.replace(/\/$/, ''));
-      await commonFunctions.verifyCondition(isAtCatalog, 'Verifying back to catalog URL');
-    });
-  });
+      await test.step('Verify back link navigates back to catalog', async () => {
+        await bookDetailPage.clickBackToCatalog();
+        const currentUrl = page.url();
+        const currentPath = new URL(currentUrl).pathname;
+        const isAtCatalog =
+          (currentPath === '/' || currentPath === '') &&
+          currentUrl.startsWith(envConfig.baseUrl.replace(/\/$/, ''));
+        await commonFunctions.verifyCondition(isAtCatalog, 'Verifying back to catalog URL');
+      });
+    }
+  );
 });
