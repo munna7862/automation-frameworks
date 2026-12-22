@@ -1,0 +1,40 @@
+.........Console Logs.........
+
+[32m[2026-12-22 16:47:30] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2026-12-22 16:47:31] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2026-12-22 16:47:31] INFO: Clicking Login link in navbar[39m
+[32m[2026-12-22 16:47:31] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:31] INFO: Set input value to missouri_w0_mxybao2o_00c1af_1[39m
+[32m[2026-12-22 16:47:32] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:32] INFO: Set input value to Password123![39m
+[32m[2026-12-22 16:47:32] INFO: Clicking Sign In button[39m
+[32m[2026-12-22 16:47:32] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2026-12-22 16:47:32] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:32] INFO: Set input value to Mockingbird[39m
+[32m[2026-12-22 16:47:32] INFO: Clicking Search button[39m
+[32m[2026-12-22 16:47:32] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 16:47:32] INFO: Adding the matching book to the cart[39m
+[32m[2026-12-22 16:47:34] INFO: Clicking Cart navigation link[39m
+[32m[2026-12-22 16:47:34] INFO: Clicking Proceed to Checkout button[39m
+[32m[2026-12-22 16:47:34] INFO: Entering shipping details for Chaos Tester[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to Chaos[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to Tester[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to 123 Buggy Lane[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to Stack City[39m
+[32m[2026-12-22 16:47:35] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2026-12-22 16:47:35] INFO: Entering payment details[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to 4532015112830366[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to 12/30[39m
+[32m[2026-12-22 16:47:35] INFO: Cleared input value[39m
+[32m[2026-12-22 16:47:35] INFO: Set input value to 123[39m
+[32m[2026-12-22 16:47:35] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2026-12-22 16:47:35] INFO: The Next click placed the payment request; it failed[39m
+[33m[2026-12-22 16:47:56] WARN: Order confirmation not visible after 20s on attempt 1. Retrying submit...[39m
+[32m[2026-12-22 16:47:56] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2026-12-22 16:47:56] INFO: Order already confirmed by the Next click[39m
