@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:26:19.454Z",
+  "generatedAt": "2026-12-22T05:30:56.591Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "973fe80",
+    "commit": "af9ea65",
     "branch": "main",
-    "message": "feat(governance): [Claude Duet] parity matrix PAR-01 to PAR-12 across the three web frameworks (#176)",
-    "ciRun": "145"
+    "message": "ci(ci): [Claude Duet] like-for-like framework benchmark on the parity set (#177)",
+    "ciRun": "43"
   },
   "kpis": {
-    "totalTests": 815,
-    "totalPassed": 814,
+    "totalTests": 819,
+    "totalPassed": 818,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 319112,
+    "totalDurationMs": 347018,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -113,11 +113,11 @@
       "reportPath": "./AutomationReports/WDIO/",
       "status": "PASSED",
       "metrics": {
-        "total": 11,
-        "passed": 11,
+        "total": 15,
+        "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 18776,
+        "durationMs": 46682,
         "passRate": "100.0%"
       },
       "highlights": [
