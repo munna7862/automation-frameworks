@@ -104,7 +104,7 @@ npx tsx ../scripts/parity-report.ts
 ## 7. Definition of Done
 
 - [x] Selenium ≥ 12 tests and WDIO ≥ 12 tests green 3× on DOCKER. _Selenium 15 tests: main runs 50979950984, 50980901523, 50983209136. WDIO 16 tests: main runs 50980005234 and 50981805201, then all 3 benchmark runs of 50984198106 after the PAR-12 retry fix (#179)._
-- [ ] Parity matrix shows PAR-01…12 ✅ in all three frameworks (or documented ➖ with a reason).
+- [x] Parity matrix shows PAR-01…12 ✅ in all three frameworks (or documented ➖ with a reason). _Nightly run 50988362229 (Dec 22): Playwright 12/12, Selenium 12/12, WebdriverIO 12/12. The run before it (50985542763) showed Selenium ➖ because parallel Mocha had stopped writing Allure results; fixed in #180._
 - [x] Catalogs updated in lockstep; benchmark doc refreshed.
 
 ---
