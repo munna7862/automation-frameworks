@@ -1,0 +1,87 @@
+# ==============================================================================
+# Sprint 11.3: local observability stack for performance runs.
+#
+#   prometheus     :9090  k6 remote-write receiver + scrapes BuggyBooks via json-exporter
+#   json-exporter  :7979  maps GET /api/metrics (JSON) to Prometheus metrics (fallback path)
+#   influxdb (v2)  :8086  JMeter Backend Listener target
+#   grafana        :3000  dashboards provisioned from files, anonymous viewer (local only)
+#
+# Start the BuggyBooks test environment first, then this stack:
+#   docker compose -f infra/docker-compose.test.yml up -d --wait
+#   npm run obs:up
+#
+# Every port is bound to 127.0.0.1. Credentials are local-only defaults and can be
+# overridden from the environment; nothing secret is committed.
+# ==============================================================================
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    container_name: obs-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-remote-write-receiver
+      - --web.enable-admin-api
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - '127.0.0.1:9090:9090'
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    depends_on:
+      - json-exporter
+
+  json-exporter:
+    image: prometheuscommunity/json-exporter:v0.8.0
+    container_name: obs-json-exporter
+    command: ['--config.file=/config.yml']
+    ports:
+      - '127.0.0.1:7979:7979'
+    volumes:
+      - ./json-exporter/config.yml:/config.yml:ro
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+  influxdb:
+    image: influxdb:2.10.3
+    container_name: obs-influxdb
+    ports:
+      - '127.0.0.1:8086:8086'
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER:-buggybooks}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:-local-only-password}
+      DOCKER_INFLUXDB_INIT_ORG: buggybooks
+      DOCKER_INFLUXDB_INIT_BUCKET: jmeter
+      DOCKER_INFLUXDB_INIT_RETENTION: 7d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:-local-only-token}
+    healthcheck:
+      test: ['CMD', 'influx', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    container_name: obs-grafana
+    ports:
+      - '127.0.0.1:3000:3000'
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-local-only-password}
+      # Read-only anonymous viewer, safe only because the port is bound to 127.0.0.1.
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_NEWS_NEWS_FEED_ENABLED: 'false'
+      INFLUX_TOKEN: ${INFLUX_TOKEN:-local-only-token}
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+      - influxdb
