@@ -1,0 +1,37 @@
+.........Console Logs.........
+
+[32m[2026-12-22 16:04:00] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2026-12-22 16:04:00] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2026-12-22 16:04:01] INFO: Clicking Login link in navbar[39m
+[32m[2026-12-22 16:04:01] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:01] INFO: Set input value to sylvester_w0_mxy9qprn_3e8ebc_1[39m
+[32m[2026-12-22 16:04:01] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:01] INFO: Set input value to Password123![39m
+[32m[2026-12-22 16:04:01] INFO: Clicking Sign In button[39m
+[32m[2026-12-22 16:04:02] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2026-12-22 16:04:02] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:02] INFO: Set input value to Mockingbird[39m
+[32m[2026-12-22 16:04:02] INFO: Clicking Search button[39m
+[32m[2026-12-22 16:04:02] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 16:04:02] INFO: Adding the matching book to the cart[39m
+[32m[2026-12-22 16:04:04] INFO: Clicking Cart navigation link[39m
+[32m[2026-12-22 16:04:04] INFO: Clicking Proceed to Checkout button[39m
+[32m[2026-12-22 16:04:04] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2026-12-22 16:04:05] INFO: Entering shipping details for John Doe[39m
+[32m[2026-12-22 16:04:05] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:05] INFO: Set input value to John[39m
+[32m[2026-12-22 16:04:05] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:05] INFO: Set input value to Doe[39m
+[32m[2026-12-22 16:04:05] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:05] INFO: Set input value to 123 Buggy Lane[39m
+[32m[2026-12-22 16:04:05] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:05] INFO: Set input value to Stack City[39m
+[32m[2026-12-22 16:04:05] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2026-12-22 16:04:06] INFO: Entering payment details[39m
+[32m[2026-12-22 16:04:06] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:06] INFO: Set input value to 1234[39m
+[32m[2026-12-22 16:04:06] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:06] INFO: Set input value to 99/99[39m
+[32m[2026-12-22 16:04:06] INFO: Cleared input value[39m
+[32m[2026-12-22 16:04:06] INFO: Set input value to 12[39m
+[32m[2026-12-22 16:04:06] INFO: Clicking Next Step button in checkout wizard[39m
