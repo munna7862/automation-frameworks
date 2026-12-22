@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:30:56.591Z",
+  "generatedAt": "2026-12-22T05:34:50.026Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "af9ea65",
+    "commit": "de69154",
     "branch": "main",
-    "message": "ci(ci): [Claude Duet] like-for-like framework benchmark on the parity set (#177)",
-    "ciRun": "43"
+    "message": "refactor(wdio): [Claude Duet] replace fixed pauses with condition waits (#178)",
+    "ciRun": "88"
   },
   "kpis": {
     "totalTests": 819,
