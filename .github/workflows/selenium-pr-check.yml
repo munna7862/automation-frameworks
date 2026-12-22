@@ -60,7 +60,16 @@ jobs:
           echo "::error::Selenium Grid did not become ready within 120 s"
           exit 1
       - name: Run the Selenium suite in Chrome
-        run: npm test --workspace=selenium-e2e -- --reporter spec --fail-zero
+        run: npm test --workspace=selenium-e2e -- --reporter-options extraReporters=spec --fail-zero
+      # Guard for the nightly report: in parallel mode every test must still write an Allure result.
+      - name: Check that every test wrote an Allure result
+        run: |
+          count=$(find selenium-e2e/allure-results -name '*-result.json' | wc -l)
+          echo "Allure results: ${count}"
+          if [ "$count" -lt 15 ]; then
+            echo "::error::Expected at least 15 Allure results from the Selenium suite, found ${count}"
+            exit 1
+          fi
         env:
           # Keep the Mocha ts-node loader and workspace-local resolver on Node 24.
           NODE_OPTIONS: --no-experimental-strip-types
