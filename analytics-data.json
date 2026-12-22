@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:19:14.814Z",
+  "generatedAt": "2026-12-22T06:19:51.425Z",
   "windowDays": 30,
   "runCount": 68,
   "frameworks": [
@@ -68,10 +68,10 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 30,
+        "passed": 45,
         "failed": 0,
         "flaky": 0,
-        "total": 30,
+        "total": 45,
         "passRate": 1
       }
     ],
@@ -200,10 +200,10 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 1304,
+        "passed": 1222,
         "failed": 0,
         "flaky": 0,
-        "total": 1304,
+        "total": 1222,
         "passRate": 1
       }
     ]
@@ -252,6 +252,13 @@
       "runs": 4
     },
     {
+      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "framework": "selenium",
+      "avgMs": 26685,
+      "runs": 1
+    },
+    {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "selenium",
@@ -277,13 +284,6 @@
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
       "avgMs": 13596,
-      "runs": 30
-    },
-    {
-      "id": "UI-A11Y-01",
-      "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
-      "framework": "playwright",
-      "avgMs": 11573,
       "runs": 30
     }
   ],
