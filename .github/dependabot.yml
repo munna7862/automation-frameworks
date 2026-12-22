@@ -62,6 +62,18 @@ updates:
       - dependency-name: '@types/node'
         update-types:
           - 'version-update:semver-major'
+      # Appium 4 drivers (uiautomator2 10, xcuitest 13) need appium ^4, but
+      # WebdriverIO 10's @wdio/session still declares appium ^3 as its peer, so
+      # npm refuses the install. Remove once WebdriverIO supports Appium 4.
+      - dependency-name: 'appium'
+        update-types:
+          - 'version-update:semver-major'
+      - dependency-name: 'appium-uiautomator2-driver'
+        update-types:
+          - 'version-update:semver-major'
+      - dependency-name: 'appium-xcuitest-driver'
+        update-types:
+          - 'version-update:semver-major'
     cooldown:
       default-days: 7
 
