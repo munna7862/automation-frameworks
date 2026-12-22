@@ -337,3 +337,15 @@ npx playwright show-report
 npx playwright test --debug --config=src/config/playwright.config.ts
 npx playwright test --ui --config=src/config/playwright.config.ts
 ```
+
+## Optional TestPulse preview
+
+Use Node 24.24.0 for the tested Windows setup. After npm ci, install the supplied archive from the repository root with the following command. Adjust the archive path as needed.
+
+```sh
+npm install --no-save -w playwright-e2e ./testpulse-reporter-0.1.0-preview.0.tgz
+```
+
+Set `TESTPULSE_API_URL` to your TestPulse HTTPS API origin and supply a project ingestion key as `TESTPULSE_API_KEY` through your secret store. Run Playwright as usual without overriding --reporter. Both settings enable the extra reporter. Leave them unset or set `TESTPULSE_DISABLED=1` to use the original reporters without the package.
+
+Only enable reporting for trusted tests. Test titles, paths and error details leave the runner. Pattern-based redaction cannot catch every secret. The archive is local to this pilot and must be reinstalled after npm ci.
