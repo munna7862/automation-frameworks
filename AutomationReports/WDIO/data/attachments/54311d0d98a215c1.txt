@@ -1,0 +1,11 @@
+.........Console Logs.........
+
+[32m[2026-12-22 14:32:19] INFO: Navigating to catalog: http://localhost:5173[39m
+[32m[2026-12-22 14:32:19] INFO: Total books displayed: 8[39m
+[32m[2026-12-22 14:32:19] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2026-12-22 14:32:19] INFO: Cleared input value[39m
+[32m[2026-12-22 14:32:19] INFO: Set input value to Mockingbird[39m
+[32m[2026-12-22 14:32:19] INFO: Clicking Search button[39m
+[32m[2026-12-22 14:32:19] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 14:32:19] INFO: Clicking Clear Search button[39m
+[32m[2026-12-22 14:32:19] INFO: Books count reached expected: 8[39m
