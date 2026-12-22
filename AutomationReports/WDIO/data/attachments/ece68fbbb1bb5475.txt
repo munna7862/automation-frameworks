@@ -1,0 +1,13 @@
+.........Console Logs.........
+
+[32m[2026-12-22 15:52:20] INFO: Navigating to catalog: http://localhost:5173[39m
+[32m[2026-12-22 15:52:20] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2026-12-22 15:52:21] INFO: Cleared input value[39m
+[32m[2026-12-22 15:52:21] INFO: Set input value to Mockingbird[39m
+[32m[2026-12-22 15:52:21] INFO: Clicking Search button[39m
+[32m[2026-12-22 15:52:21] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 15:52:21] INFO: Opening first book detail[39m
+[32m[2026-12-22 15:52:21] INFO: Reading book title[39m
+[32m[2026-12-22 15:52:21] INFO: Reading book author[39m
+[32m[2026-12-22 15:52:21] INFO: Reading book price[39m
+[32m[2026-12-22 15:52:21] INFO: Reading book description[39m

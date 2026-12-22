@@ -1,0 +1,11 @@
+.........Console Logs.........
+
+[32m[2026-12-22 15:52:32] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2026-12-22 15:52:32] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2026-12-22 15:52:32] INFO: Clicking Login link in navbar[39m
+[32m[2026-12-22 15:52:32] INFO: Cleared input value[39m
+[32m[2026-12-22 15:52:32] INFO: Set input value to viola_w0_mxy9byps_4c2679_1[39m
+[32m[2026-12-22 15:52:33] INFO: Cleared input value[39m
+[32m[2026-12-22 15:52:33] INFO: Set input value to Password123![39m
+[32m[2026-12-22 15:52:33] INFO: Clicking Sign In button[39m
+[32m[2026-12-22 15:52:33] INFO: Opening the profile page[39m
