@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:53:15.163Z",
+  "generatedAt": "2026-12-22T06:01:16.137Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,18 +13,18 @@
     "commit": "ff04192",
     "branch": "main",
     "message": "fix(wdio): [Claude Duet] wait for the wizard to settle before a payment retry (#179)",
-    "ciRun": "151"
+    "ciRun": "85"
   },
   "kpis": {
     "totalTests": 820,
-    "totalPassed": 819,
-    "totalFailed": 0,
+    "totalPassed": 818,
+    "totalFailed": 1,
     "totalSkipped": 1,
-    "overallPassRate": "100.0%",
+    "overallPassRate": "99.9%",
     "activeFrameworks": 7,
-    "totalDurationMs": 566028,
+    "totalDurationMs": 576165,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "PASSED"
+    "qualityGateStatus": "ACTION REQUIRED"
   },
   "frameworks": {
     "playwright": {
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "PASSED",
+      "status": "FAILED",
       "metrics": {
         "total": 15,
-        "passed": 15,
-        "failed": 0,
+        "passed": 14,
+        "failed": 1,
         "skipped": 0,
-        "durationMs": 45464,
-        "passRate": "100.0%"
+        "durationMs": 55601,
+        "passRate": "93.3%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
