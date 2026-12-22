@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "history": [
+    {
+      "timestamp": "2026-12-22T05:04:50.046Z",
+      "commit_sha": "df61f52",
+      "workflow_run_id": "50976721678",
+      "test_type": "catalog",
+      "target_env": "DOCKER",
+      "rps": 252.13,
+      "p95_latency": 2.12,
+      "error_rate": 0
+    },
+    {
+      "timestamp": "2026-12-22T05:04:50.104Z",
+      "commit_sha": "df61f52",
+      "workflow_run_id": "50976721678",
+      "test_type": "general",
+      "target_env": "DOCKER",
+      "rps": 29.43,
+      "p95_latency": 5.45,
+      "error_rate": 0
+    }
+  ],
+  "updated_at": "2026-12-22T05:04:50.104Z"
+}
