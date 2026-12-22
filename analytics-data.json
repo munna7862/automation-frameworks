@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:22:05.013Z",
+  "generatedAt": "2026-12-22T06:22:00.887Z",
   "windowDays": 30,
   "runCount": 69,
   "frameworks": [
@@ -68,10 +68,10 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 60,
+        "passed": 45,
         "failed": 0,
         "flaky": 0,
-        "total": 60,
+        "total": 45,
         "passRate": 1
       }
     ],
@@ -134,11 +134,11 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 92,
+        "passed": 107,
         "failed": 1,
         "flaky": 0,
-        "total": 93,
-        "passRate": 0.989
+        "total": 108,
+        "passRate": 0.991
       }
     ],
     "playwright": [
@@ -248,8 +248,15 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 29659,
-      "runs": 4
+      "avgMs": 28905,
+      "runs": 5
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "framework": "selenium",
+      "avgMs": 26685,
+      "runs": 1
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -271,13 +278,6 @@
       "framework": "playwright",
       "avgMs": 21574,
       "runs": 30
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "framework": "selenium",
-      "avgMs": 19759,
-      "runs": 2
     },
     {
       "id": "UI_CART_03",
