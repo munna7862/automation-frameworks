@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T06:03:02.417Z",
+  "generatedAt": "2026-12-22T06:03:25.448Z",
   "windowDays": 30,
   "runCount": 67,
   "frameworks": [
@@ -200,10 +200,10 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 1059,
+        "passed": 1222,
         "failed": 0,
         "flaky": 0,
-        "total": 1059,
+        "total": 1222,
         "passRate": 1
       }
     ]
@@ -227,15 +227,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40530,
-      "runs": 29
+      "avgMs": 40592,
+      "runs": 30
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31238,
-      "runs": 29
+      "avgMs": 31352,
+      "runs": 30
     },
     {
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
@@ -262,29 +262,29 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24345,
-      "runs": 29
+      "avgMs": 24376,
+      "runs": 30
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21641,
-      "runs": 29
+      "avgMs": 21574,
+      "runs": 30
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13631,
-      "runs": 29
+      "avgMs": 13596,
+      "runs": 30
     },
     {
       "id": "UI-A11Y-01",
       "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 11509,
-      "runs": 29
+      "avgMs": 11573,
+      "runs": 30
     }
   ],
   "topErrors": [
@@ -300,7 +300,7 @@
     "tests": []
   },
   "a11y": {
-    "generatedAt": "2026-12-22T05:33:08.248Z",
+    "generatedAt": "2026-12-22T06:01:24.064Z",
     "scans": 16,
     "pages": {
       "login-error": {
