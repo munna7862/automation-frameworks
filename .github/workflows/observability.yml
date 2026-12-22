@@ -24,6 +24,7 @@ on:
     paths:
       - 'infra/observability/**'
       - 'docs/portal/perf-trends.html'
+      - 'jmeter/taurus/with-influx.yml'
       - '.github/workflows/observability.yml'
 
 permissions: {}
@@ -115,6 +116,46 @@ jobs:
         working-directory: k6-performance
         run: node scripts/run-k6.js scenarios/mixed-workload.js --out experimental-prometheus-rw --tag "testid=${TESTID}"
 
+      - name: Set up Java 17 for JMeter
+        if: ${{ !cancelled() }}
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Apache JMeter 5.6.3
+        if: ${{ !cancelled() }}
+        env:
+          JMETER_SHA512: '5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083'
+        run: |
+          set -euo pipefail
+          curl -fsSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz -o "${RUNNER_TEMP}/jmeter.tgz"
+          echo "${JMETER_SHA512}  ${RUNNER_TEMP}/jmeter.tgz" | sha512sum -c -
+          tar -xzf "${RUNNER_TEMP}/jmeter.tgz" -C "${RUNNER_TEMP}"
+
+      - name: Set up Python for Taurus
+        if: ${{ !cancelled() }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: JMeter Catalog Load to InfluxDB (Taurus)
+        id: jmeter
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install "bzt==1.17.4"
+          mkdir -p jmeter/Reports
+          bzt jmeter/taurus/catalog-load.yml jmeter/taurus/with-influx.yml \
+            -o settings.artifacts-dir=jmeter/Reports/taurus-obs \
+            -o modules.jmeter.path="${RUNNER_TEMP}/apache-jmeter-5.6.3/bin/jmeter" \
+            -o modules.jmeter.properties.threads=3 \
+            -o modules.jmeter.properties.rampup=5 \
+            -o modules.jmeter.properties.duration=30 \
+            -o modules.jmeter.properties.influxTestTitle="${TESTID}" \
+            -o modules.jmeter.properties.includecontroller.prefix="${GITHUB_WORKSPACE}/jmeter/Tests/" \
+            -o modules.jmeter.properties.searchCsv="${GITHUB_WORKSPACE}/jmeter/TestData/catalog_search.csv" \
+            -o settings.check-updates=false
+
       - name: k6 Breakpoint Ramp with Remote-Write
         id: breakpoint
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.breakpoint }}
@@ -152,6 +193,11 @@ jobs:
           check "k6 p95 by endpoint" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\"}")"
           check "k6 catalog p95 (correlation panel)" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\",name=\"GET /api/books\"}")"
           check "backend heap (json-exporter)" "$(prom 'buggybooks_memory_heap_used_bytes')"
+          jm_rows="$(curl -fsS -X POST 'http://localhost:8086/api/v2/query?org=buggybooks' \
+            -H 'Authorization: Token local-only-token' -H 'Accept: application/csv' -H 'Content-type: application/vnd.flux' \
+            --data 'from(bucket: "jmeter") |> range(start: -2h) |> filter(fn: (r) => r._measurement == "jmeter" and r._field == "count")' \
+            | grep -c ',jmeter,' || true)"
+          check "JMeter samples in InfluxDB" "${jm_rows:-0}"
           for uid in bb-k6-load bb-server bb-jmeter; do
             if curl -fsS "http://localhost:3000/api/dashboards/uid/${uid}" >/dev/null; then
               echo "✅ Grafana dashboard ${uid} provisioned"

@@ -1,0 +1,28 @@
+# Sprint 11.3: add to any plan's Taurus config to stream JMeter results to InfluxDB v2
+# (infra/observability). It switches on the plan's "InfluxDB Backend Listener", which is
+# disabled in the committed JMX so runs without the stack never try to reach InfluxDB.
+#
+#   bzt jmeter/taurus/catalog-load.yml jmeter/taurus/with-influx.yml \
+#     -o modules.jmeter.properties.includecontroller.prefix="$PWD/jmeter/Tests/"
+#
+# Scenarios not used by the first file are ignored.
+scenarios:
+  catalog:
+    modifications:
+      enable: ['InfluxDB Backend Listener']
+  auth:
+    modifications:
+      enable: ['InfluxDB Backend Listener']
+  journey:
+    modifications:
+      enable: ['InfluxDB Backend Listener']
+  inventory:
+    modifications:
+      enable: ['InfluxDB Backend Listener']
+
+modules:
+  jmeter:
+    properties:
+      influxUrl: http://localhost:8086/api/v2/write?org=buggybooks&bucket=jmeter
+      influxToken: local-only-token
+      influxApplication: buggybooks

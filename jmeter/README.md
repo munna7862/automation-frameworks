@@ -98,6 +98,10 @@ Catalog and inventory limits follow AGENTS.md §4. Criteria name the sampler lab
 
 ---
 
+## Live metrics in InfluxDB and Grafana
+
+Every plan carries an **InfluxDB Backend Listener** that is disabled in the committed file, so runs without the observability stack never call InfluxDB. With the stack up (`npm run obs:up`), add `jmeter/taurus/with-influx.yml` to the Taurus command to switch it on; results appear on Grafana's **JMeter Overview** dashboard. Properties: `influxUrl`, `influxToken`, `influxApplication`, `influxTestTitle`. See [`infra/observability/README.md`](../infra/observability/README.md).
+
 ## JMX validation (`scripts/validate-jmx.ts`)
 
 `npm run test:jmx` checks every plan and fragment (Legacy is skipped): the file parses, every HTTP sampler has a Response or JSON Path assertion, no sampler or HTTP Request Defaults hard-codes a host, and no heavy listener (View Results Tree, Aggregate Report, ...) is enabled.
