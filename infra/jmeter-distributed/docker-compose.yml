@@ -1,0 +1,76 @@
+# ==============================================================================
+# Sprint 11.2 US-AF-1123: distributed JMeter demo (1 controller, 2 workers).
+#
+# A scale-out demonstration, not part of every CI run. Start it together with the
+# BuggyBooks test environment so all containers share one network:
+#
+#   docker compose -f infra/docker-compose.test.yml \
+#     -f infra/jmeter-distributed/docker-compose.yml up --build --abort-on-container-exit jmeter-controller
+#
+# or `npm run perf:jmeter:distributed`.
+#
+# RMI over SSL is disabled (server.rmi.ssl.disable=true). That is safe only because the
+# controller and workers talk on this private compose network and expose no ports.
+# Never publish the RMI ports or reuse these settings on a shared network.
+# ==============================================================================
+
+x-jmeter-node: &jmeter-node
+  build:
+    # Paths resolve from infra/ (the first compose file's directory): the context is the repo root.
+    context: ..
+    dockerfile: infra/jmeter-distributed/Dockerfile
+  image: automationframeworks/jmeter-node:5.6.3
+  depends_on:
+    backend:
+      condition: service_healthy
+
+services:
+  jmeter-worker-1:
+    <<: *jmeter-node
+    container_name: jmeter-worker-1
+    command:
+      [
+        'jmeter-server',
+        '-Dserver.rmi.ssl.disable=true',
+        '-Dserver.rmi.localport=50000',
+        '-Djava.rmi.server.hostname=jmeter-worker-1'
+      ]
+
+  jmeter-worker-2:
+    <<: *jmeter-node
+    container_name: jmeter-worker-2
+    command:
+      [
+        'jmeter-server',
+        '-Dserver.rmi.ssl.disable=true',
+        '-Dserver.rmi.localport=50000',
+        '-Djava.rmi.server.hostname=jmeter-worker-2'
+      ]
+
+  jmeter-controller:
+    <<: *jmeter-node
+    container_name: jmeter-controller
+    depends_on:
+      backend:
+        condition: service_healthy
+      jmeter-worker-1:
+        condition: service_started
+      jmeter-worker-2:
+        condition: service_started
+    entrypoint: ['/bin/sh', '-c']
+    # Give the workers a moment to bind their RMI ports, then run the catalog plan on both.
+    # -G sets properties on the workers; the API is the `backend` service on this network.
+    command:
+      - >-
+        sleep 10 &&
+        jmeter -n -t Tests/BuggyBooks_Catalog_Load.jmx
+        -R jmeter-worker-1,jmeter-worker-2
+        -Dserver.rmi.ssl.disable=true
+        -Ghost=backend -Gport=4000 -Gprotocol=http
+        -Gthreads=${JMETER_THREADS:-5} -Grampup=5 -Gduration=${JMETER_DURATION:-30}
+        -Gincludecontroller.prefix=/plans/Tests/
+        -GsearchCsv=/plans/TestData/catalog_search.csv
+        -Jincludecontroller.prefix=/plans/Tests/
+        -l /tmp/distributed.jtl &&
+        echo "Samples recorded:" && tail -n +2 /tmp/distributed.jtl | wc -l &&
+        if grep -q ',false,' /tmp/distributed.jtl; then echo 'Failed samples found'; exit 1; fi

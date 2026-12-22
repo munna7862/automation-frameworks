@@ -62,6 +62,10 @@ jobs:
         id: k6_unit
         run: npm test --workspace=k6-performance
 
+      - name: JMX Validation
+        id: jmx
+        run: npm run test:jmx
+
       - name: OpenAPI Specification Lint & Drift Gate
         id: openapi
         run: |
@@ -80,6 +84,7 @@ jobs:
           echo "- **Results Analytics**: ${{ steps.analytics.outcome == 'success' && '✅ Normaliser and classifier tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **AI Failure Context**: ${{ steps.ai_context.outcome == 'success' && '✅ Collector and redaction tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **k6 Report Helpers**: ${{ steps.k6_unit.outcome == 'success' && '✅ Summary handler, HTML reporter and history tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **JMX Validation**: ${{ steps.jmx.outcome == 'success' && '✅ Plans parse, every sampler asserts, no literal hosts or heavy listeners' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **OpenAPI 3.1 Spec**: ${{ steps.openapi.outcome == 'success' && '✅ Lint clean (Redocly) and zero drift' || '❌ Drift or lint failure' }}" >> $GITHUB_STEP_SUMMARY
 
   commitlint:

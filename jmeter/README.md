@@ -1,115 +1,115 @@
-# 🚀 JMeter Performance Testing Framework
+# JMeter Performance Testing
 
-This module contains Apache JMeter performance, load, and stress test suites for the **BuggyBooks** platform and general API benchmarks.
+Apache JMeter load and stress plans for the **BuggyBooks** API, built from shared fragments, driven entirely by properties and gated in CI by Taurus pass/fail criteria (Sprint 11.2).
 
 ---
 
-## 📂 Directory Structure
+## Layout
 
 ```
 jmeter/
-├── Tests/
-│   ├── BuggyBooks_Catalog_Load.jmx       # Catalog search, pagination & detail latency benchmarks
-│   ├── BuggyBooks_Auth_Stress.jmx        # User registration, JWT login & authenticated profile stress
-│   ├── BuggyBooks_Ecommerce_Journey.jmx  # Realistic multi-step customer purchasing journey
-│   └── BuggyBooks_Inventory_Stress.jmx   # Delayed inventory report throughput under contention
-├── Legacy/
-│   └── CRUDPerformanceTest.jmx          # Legacy sample CRUD benchmark (0 assertions)
-├── TestData/
-│   ├── catalog_search.csv                # Keywords & book IDs for search load
-│   ├── users.csv                         # Credentials for authentication stress
-│   └── UserId.csv                        # Sample IDs for CRUD test
-└── Results/                              # Generated .jtl log files and artifacts
+├── Tests/                              # Runnable plans (one Thread Group each, plus setUp/tearDown)
+│   ├── BuggyBooks_Catalog_Load.jmx     # Anonymous list, search, detail
+│   ├── BuggyBooks_Auth_Stress.jmx      # Register, sign in, read profile
+│   ├── BuggyBooks_Ecommerce_Journey.jmx# Sign up once, browse, detail, add to cart, view cart, check out
+│   └── BuggyBooks_Inventory_Stress.jmx # Inventory report under contention
+├── Fragments/                          # Test Fragments pulled in by Include Controllers
+│   ├── Fragment_Register.jmx           # POST /api/register (unique synthetic user → ${username})
+│   ├── Fragment_Login.jmx              # POST /api/login → ${authToken}
+│   ├── Fragment_BrowseCatalog.jmx      # GET /api/books, GET /api/books?search → random ${bookId}
+│   ├── Fragment_ViewBook.jmx           # GET /api/books/${bookId}
+│   ├── Fragment_AddToCart.jmx          # POST /api/cart (bearer token)
+│   └── Fragment_PlaceOrder.jmx         # POST /api/checkout/process (bearer token, synthetic card)
+├── taurus/                             # Taurus configs with pass/fail SLAs, one per plan
+├── TestData/                           # catalog_search.csv (search terms)
+└── Legacy/CRUDPerformanceTest.jmx      # Kept for history only; not in any workflow
 ```
+
+The fragments are the only place a request is defined, so a fix to the login or checkout call lands in every plan at once. The bearer header lives inside `Fragment_AddToCart` and `Fragment_PlaceOrder` (and next to the profile and cart reads), not in a separate fragment: an Include Controller applies config elements only to its own children, so a stand-alone header fragment would never reach the samplers.
+
+Only synthetic data is used: every user is registered by the plan itself with a generated name, and checkout uses the test card `1234567812345678`.
 
 ---
 
-## 🛠️ Test Plans Overview
+## Properties
 
-| Test Plan                              | Target Endpoints                                                                                                                        | Key Assertions & SLAs                                   |
-| :------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------ |
-| **`BuggyBooks_Catalog_Load.jmx`**      | `GET /api/books?page=1&limit=8`<br>`GET /api/books?search=${search_term}`<br>`GET /api/books/${book_id}`                                | HTTP 200 OK<br>Response Time $< 3000\text{ ms}$         |
-| **`BuggyBooks_Auth_Stress.jmx`**       | `POST /api/auth/register`<br>`POST /api/auth/login`<br>`GET /api/auth/me`                                                               | HTTP 200/201<br>JSON Extractor `$.token` valid          |
-| **`BuggyBooks_Ecommerce_Journey.jmx`** | Auth $\rightarrow$ Browse Catalog $\rightarrow$ View Detail $\rightarrow$ Add to Cart $\rightarrow$ View Cart $\rightarrow$ Place Order | State continuity across steps<br>Order creation 200/201 |
-| **`BuggyBooks_Inventory_Stress.jmx`**  | `GET /api/inventory/report`                                                                                                             | HTTP 200 OK<br>Response Time $< 5000\text{ ms}$         |
+Every knob is a JMeter property with a default, set with `-J<name>=<value>` (or `-G` for distributed workers):
 
----
+| Property                          | Default                                         | Meaning                                                                                                      |
+| :-------------------------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
+| `host` / `port` / `protocol`      | `localhost` / `4000` / `http`                   | Target API (HTTP Request Defaults). Render: `buggy-books.onrender.com` / `443` / `https`.                    |
+| `basePath`                        | `api`                                           | API prefix.                                                                                                  |
+| `threads` / `rampup` / `duration` | `10` (journey and inventory `5`) / `10` / `120` | Duration-based Thread Group: seconds of load, loops forever until then.                                      |
+| `thinkMs`                         | `500`                                           | Gaussian think time, ±30%.                                                                                   |
+| `searchCsv`                       | `../TestData/catalog_search.csv`                | Search terms for the catalog plan (relative to `Tests/`).                                                    |
+| `testBookId`                      | `1`                                             | Book that setUp stocks and the journey adds to the cart.                                                     |
+| `inventoryDelayMs`                | `0`                                             | Chaos latency that setUp sets on the API; used by the SLA breach drill.                                      |
+| `includecontroller.prefix`        | _(unset)_                                       | Needed only when the plan runs from another folder (Taurus): set it to the absolute path of `jmeter/Tests/`. |
 
-## 💻 Running Tests Locally
-
-### Prerequisites:
-
-- Java 17+ installed and on `PATH`.
-- Apache JMeter 5.6+ installed and `jmeter` binary on `PATH`.
-
-### Plan Properties (`-J<name>=<value>`):
-
-| Property                                    | Default                                      | Notes                                                                                       |
-| :------------------------------------------ | :------------------------------------------- | :------------------------------------------------------------------------------------------ |
-| `host` / `protocol` / `basePath`            | `buggy-books.onrender.com` / `https` / `api` | The plans have no port property, so they cannot target the local Docker API on `:4000` yet. |
-| `THREAD_COUNT` / `RAMP_TIME` / `ITERATIONS` | `5` / `5` / `5` (journey: `2` / `5` / `2`)   | Load shape.                                                                                 |
-| `CSV_FILE`                                  | `TestData/<dataset>.csv`                     | Pass an absolute path (as CI does); relative paths resolve from the `.jmx` directory.       |
-| `RESULTS_FILE`                              | `Results/output.jtl`                         | Per-plan results sink.                                                                      |
-
-> Staging sleeps when idle: warm it up first (`npx wait-on -t 90000 https://buggy-books.onrender.com/api/books`).
-
-### Execution Examples:
-
-#### 1. Catalog Load Benchmark:
-
-```bash
-cd jmeter
-jmeter -n \
-  -t Tests/BuggyBooks_Catalog_Load.jmx \
-  -l Results/catalog-results.jtl \
-  -e -o Reports/catalog-report \
-  -Jhost=buggy-books.onrender.com \
-  -Jprotocol=https \
-  -JTHREAD_COUNT=5 \
-  -JRAMP_TIME=5 \
-  -JITERATIONS=5 \
-  -JCSV_FILE="$PWD/TestData/catalog_search.csv"
-```
-
-#### 2. Authentication Stress Test:
-
-```bash
-cd jmeter
-jmeter -n \
-  -t Tests/BuggyBooks_Auth_Stress.jmx \
-  -l Results/auth-results.jtl \
-  -e -o Reports/auth-report \
-  -Jhost=buggy-books.onrender.com \
-  -Jprotocol=https \
-  -JTHREAD_COUNT=10 \
-  -JRAMP_TIME=10 \
-  -JITERATIONS=5 \
-  -JCSV_FILE="$PWD/TestData/users.csv"
-```
-
-#### 3. E-Commerce Purchasing Journey:
-
-```bash
-cd jmeter
-jmeter -n \
-  -t Tests/BuggyBooks_Ecommerce_Journey.jmx \
-  -l Results/journey-results.jtl \
-  -e -o Reports/journey-report \
-  -Jhost=buggy-books.onrender.com \
-  -Jprotocol=https \
-  -JTHREAD_COUNT=2 \
-  -JRAMP_TIME=5 \
-  -JITERATIONS=2 \
-  -JCSV_FILE="$PWD/TestData/users.csv"
-```
+The setUp group switches chaos off (apart from `inventoryDelayMs`) and stocks the test book; the tearDown group calls `POST /api/test/reset`.
 
 ---
 
-## 🤖 CI/CD Automation
+## Running locally
 
-The GitHub Actions workflow [`.github/workflows/jmeter-performance.yaml`](../.github/workflows/jmeter-performance.yaml) automates running these benchmarks on-demand:
+Start the Docker app first: `docker compose -f infra/docker-compose.test.yml up -d --wait`.
 
-- **Selectable Test Plan**: Dropdown to choose any of the four BuggyBooks test plans (the legacy CRUD sample is not wired into CI).
-- **Configurable Virtual Users & Target**: Parameterize `thread_count`, `ramp_time`, `iterations`, `target_host`, and `target_protocol`.
-- **Pre-Flight Render Wake-Up**: Wakes up sleeping Render free-tier instances prior to load generation.
-- **HTML Dashboard Reporting**: Generates interactive charts and publishes Step Summaries.
+Plain JMeter (Java 17 and JMeter 5.6.3 on `PATH`):
+
+```bash
+jmeter -n -t jmeter/Tests/BuggyBooks_Ecommerce_Journey.jmx \
+  -Jhost=localhost -Jport=4000 -Jprotocol=http -Jthreads=5 -Jduration=60 \
+  -l jmeter/Results/journey.jtl -e -o jmeter/Results/journey-html
+```
+
+Taurus gate (from the repository root):
+
+```bash
+pip install bzt==1.17.4
+bzt jmeter/taurus/catalog-load.yml \
+  -o modules.jmeter.properties.includecontroller.prefix="$PWD/jmeter/Tests/" \
+  -o modules.jmeter.properties.searchCsv="$PWD/jmeter/TestData/catalog_search.csv"
+```
+
+Taurus exits non-zero when a criterion fails and writes `jmeter/Reports/taurus-<plan>-junit.xml` and `-stats.csv`.
+
+---
+
+## SLAs (Taurus pass/fail)
+
+| Plan      | Criteria                                                                      |
+| :-------- | :---------------------------------------------------------------------------- |
+| Catalog   | p95 of list, search and detail < 3000 ms; list average < 800 ms over any 30 s |
+| Auth      | p95 of register, login and profile < 3000 ms                                  |
+| Journey   | p95 of list, add to cart and checkout < 3000 ms                               |
+| Inventory | p95 of the inventory report < 5000 ms                                         |
+| All       | errors ≤ 2% overall; more than 20% for 30 s stops the run                     |
+
+Catalog and inventory limits follow AGENTS.md §4. Criteria name the sampler labels (`GET /api/books`, `POST /api/checkout/process`, ...), so renaming a sampler means updating its Taurus file.
+
+---
+
+## CI (`.github/workflows/jmeter-performance.yaml`)
+
+- **Pull requests** that touch `jmeter/` run all four plans under Taurus on the Docker app (3 threads, 20 s). `npm run test:jmx` also runs in the PR gate's static-quality job.
+- **Manual runs** choose the plan (or `all`), `taurus` or plain `jmeter`, `docker` (default) or `render` (capped at 5 threads), threads and duration. The JMeter HTML dashboard is built either way and, for a single plan, published to the portal under `AutomationReports/JMeter/`.
+- **SLA breach drill**: dispatch `inventory-stress` with `chaos_inventory_delay_ms=6000`. The inventory p95 criterion fails the job; tearDown and the chaos reset step put the API back.
+- **Distributed demo**: dispatch with `distributed=true`.
+
+---
+
+## JMX validation (`scripts/validate-jmx.ts`)
+
+`npm run test:jmx` checks every plan and fragment (Legacy is skipped): the file parses, every HTTP sampler has a Response or JSON Path assertion, no sampler or HTTP Request Defaults hard-codes a host, and no heavy listener (View Results Tree, Aggregate Report, ...) is enabled.
+
+---
+
+## Distributed mode (`infra/jmeter-distributed/`)
+
+One image (Temurin 17 JRE pinned by digest, JMeter 5.6.3 checked against its published SHA-512) runs a controller and two workers on the BuggyBooks compose network:
+
+```bash
+npm run perf:jmeter:distributed
+```
+
+The controller runs the catalog plan on both workers (`-R jmeter-worker-1,jmeter-worker-2`) and fails if any sample failed. RMI over SSL is off because the nodes only talk on the private compose network and publish no ports; don't reuse that setting elsewhere. It's a scale-out demonstration, not part of every CI run.
