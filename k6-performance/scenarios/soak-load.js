@@ -3,6 +3,7 @@ import { check, sleep } from 'k6';
 import { Trend, Rate, Gauge } from 'k6/metrics';
 import { createSummaryHandler } from '../utils/summary-handler.js';
 import { toSeconds, heapGrowthPercent } from '../utils/soak-stats.js';
+import { ENDPOINTS, endpointThresholds, withEndpointTag } from '../config/options.js';
 
 // Custom metric trends for endurance and latency stability tracking
 const catalogDuration = new Trend('catalog_duration', true);
@@ -70,6 +71,13 @@ export const options = {
     soak_req_duration: ['p(95)<300'],
     http_req_failed: ['rate<0.01'],
     api_error_rate: ['rate<0.01'],
+    // Sprint 11.1 review checklist: per-endpoint p95 and a checks pass rate.
+    ...endpointThresholds({
+      [ENDPOINTS.catalog]: 300,
+      [ENDPOINTS.search]: 300,
+      [ENDPOINTS.detail]: 300
+    }),
+    checks: ['rate>0.99'],
     node_event_loop_lag_ms: ['p(95)<50'],
     // Soak verdict: heap growth from the first to the last window stays under the limit.
     soak_heap_growth_percent: [`value<${HEAP_GROWTH_MAX}`]
@@ -126,7 +134,7 @@ export function soakTraffic() {
   };
 
   // 1. Benchmark: Catalog Browsing (GET /api/books)
-  const catalogRes = http.get(`${BASE_URL}/api/books`, params);
+  const catalogRes = http.get(`${BASE_URL}/api/books`, withEndpointTag(params, ENDPOINTS.catalog));
   const catalogOk = check(catalogRes, {
     'catalog status is 200': (r) => r.status === 200,
     'catalog returns items': (r) => {
@@ -145,7 +153,10 @@ export function soakTraffic() {
   sleep(0.15);
 
   // 2. Benchmark: Catalog Search (GET /api/books?q=gatsby)
-  const searchRes = http.get(`${BASE_URL}/api/books?q=gatsby`, params);
+  const searchRes = http.get(
+    `${BASE_URL}/api/books?q=gatsby`,
+    withEndpointTag(params, ENDPOINTS.search)
+  );
   const searchOk = check(searchRes, {
     'search status is 200': (r) => r.status === 200,
     'search returns results': (r) => {
@@ -164,7 +175,7 @@ export function soakTraffic() {
   sleep(0.15);
 
   // 3. Benchmark: Book Detail View (GET /api/books/1)
-  const detailRes = http.get(`${BASE_URL}/api/books/1`, params);
+  const detailRes = http.get(`${BASE_URL}/api/books/1`, withEndpointTag(params, ENDPOINTS.detail));
   const detailOk = check(detailRes, {
     'detail status is 200': (r) => r.status === 200,
     'detail contains id': (r) => {

@@ -12,7 +12,13 @@ const checkoutDuration = new Trend('journey_checkout_duration', true);
 const profileDuration = new Trend('journey_profile_duration', true);
 const errorRate = new Rate('api_error_rate');
 
-import { BASE_URL, getStandardHeaders } from '../config/options.js';
+import {
+  BASE_URL,
+  ENDPOINTS,
+  endpointThresholds,
+  getStandardHeaders,
+  withEndpointTag
+} from '../config/options.js';
 
 // Journey Counters
 const browseCount = new Counter('journey_browsers_total');
@@ -55,7 +61,15 @@ export const options = {
     journey_cart_duration: ['p(95)<1200'],
     journey_checkout_duration: ['p(95)<1800'],
     http_req_failed: ['rate<0.02'],
-    api_error_rate: ['rate<0.02']
+    api_error_rate: ['rate<0.02'],
+    // Sprint 11.1 review checklist: per-endpoint p95 and a checks pass rate.
+    // The checks rate matches this journey's existing 2% error budget.
+    ...endpointThresholds({
+      [ENDPOINTS.catalog]: 1000,
+      [ENDPOINTS.search]: 1000,
+      [ENDPOINTS.detail]: 1000
+    }),
+    checks: ['rate>0.98']
   }
 };
 
@@ -108,7 +122,10 @@ export default function () {
     browseCount.add(1);
 
     // 1. Browse full catalog
-    const browseRes = http.get(`${BASE_URL}/api/books`, { headers: baseHeaders });
+    const browseRes = http.get(
+      `${BASE_URL}/api/books`,
+      withEndpointTag({ headers: baseHeaders }, ENDPOINTS.catalog)
+    );
     const browseOk = check(browseRes, {
       'browse: status is 200': (r) => r.status === 200,
       'browse: books returned': (r) => {
@@ -128,9 +145,10 @@ export default function () {
 
     // 2. Search catalog with keyword query
     const query = SEARCH_QUERIES[Math.floor(Math.random() * SEARCH_QUERIES.length)];
-    const searchRes = http.get(`${BASE_URL}/api/books?q=${encodeURIComponent(query)}`, {
-      headers: baseHeaders
-    });
+    const searchRes = http.get(
+      `${BASE_URL}/api/books?q=${encodeURIComponent(query)}`,
+      withEndpointTag({ headers: baseHeaders }, ENDPOINTS.search)
+    );
     const searchOk = check(searchRes, {
       'search: status is 200': (r) => r.status === 200,
       'search: valid response': (r) => r.body && r.body.length > 0
@@ -144,7 +162,10 @@ export default function () {
     inspectCount.add(1);
 
     const randomBookId = Math.floor(Math.random() * 15) + 1;
-    const detailRes = http.get(`${BASE_URL}/api/books/${randomBookId}`, { headers: baseHeaders });
+    const detailRes = http.get(
+      `${BASE_URL}/api/books/${randomBookId}`,
+      withEndpointTag({ headers: baseHeaders }, ENDPOINTS.detail)
+    );
     const detailOk = check(detailRes, {
       'detail: status is 200': (r) => r.status === 200,
       'detail: contains book id': (r) => {
