@@ -1,4 +1,5 @@
 import type { ChainablePromiseElement } from 'webdriverio';
+import allureReporter from '@wdio/allure-reporter';
 import { CommonFunctions } from '@utils/common.util';
 
 export class BasePage extends CommonFunctions {
@@ -24,10 +25,13 @@ export class BasePage extends CommonFunctions {
   }
 
   public async doClick(locator: ChainablePromiseElement, sLogMessage: string): Promise<void> {
-    await this.logMessage('INFO', sLogMessage);
-    await locator.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
-    await locator.waitForClickable({ timeout: BasePage.DEFAULT_TIMEOUT });
-    await locator.click();
+    // Sprint 10.3: page-object actions are Allure steps, so a failed test shows the step it was on.
+    await allureReporter.step(sLogMessage, async () => {
+      await this.logMessage('INFO', sLogMessage);
+      await locator.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
+      await locator.waitForClickable({ timeout: BasePage.DEFAULT_TIMEOUT });
+      await locator.click();
+    });
   }
 
   public async doEnterText(
@@ -35,9 +39,11 @@ export class BasePage extends CommonFunctions {
     sValue: string,
     sLogMessage: string
   ): Promise<void> {
-    await this.logMessage('INFO', sLogMessage);
-    await locator.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
-    await locator.setValue(sValue);
+    await allureReporter.step(sLogMessage, async () => {
+      await this.logMessage('INFO', sLogMessage);
+      await locator.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
+      await locator.setValue(sValue);
+    });
   }
 
   public async doGetText(locator: ChainablePromiseElement, sLogMessage: string): Promise<string> {
@@ -68,12 +74,14 @@ export class BasePage extends CommonFunctions {
     inputField: ChainablePromiseElement,
     inputValue: string
   ): Promise<void> {
-    await inputField.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
-    await inputField.click();
-    await inputField.clearValue();
-    await this.logMessage('INFO', 'Cleared input value');
-    await inputField.setValue(inputValue);
-    await this.logMessage('INFO', `Set input value to ${inputValue}`);
+    await allureReporter.step(`Set input value to ${inputValue}`, async () => {
+      await inputField.waitForDisplayed({ timeout: BasePage.DEFAULT_TIMEOUT });
+      await inputField.click();
+      await inputField.clearValue();
+      await this.logMessage('INFO', 'Cleared input value');
+      await inputField.setValue(inputValue);
+      await this.logMessage('INFO', `Set input value to ${inputValue}`);
+    });
   }
 
   public async addTextFieldValue(

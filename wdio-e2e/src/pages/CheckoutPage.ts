@@ -194,6 +194,28 @@ export class CheckoutPage extends BasePage {
     await this.clickCompletePayment();
   }
 
+  // Sprint 10.3: inline validation and payment-failure state, as in the Playwright page object
+  public async getFieldErrors(): Promise<string[]> {
+    await browser.waitUntil(async () => (await $$('.field-error-msg').length) > 0, {
+      timeout: 10000,
+      timeoutMsg: 'No inline validation message appeared'
+    });
+    return $$('.field-error-msg').map((element) => element.getText());
+  }
+
+  public async isPaymentErrorVisible(): Promise<boolean> {
+    return $('.error-banner')
+      .isDisplayed()
+      .catch(() => false);
+  }
+
+  public async waitForPaymentError(timeoutMs = 20000): Promise<boolean> {
+    return browser
+      .waitUntil(async () => this.isPaymentErrorVisible(), { timeout: timeoutMs })
+      .then(() => true)
+      .catch(() => false);
+  }
+
   // Shadow DOM Piercing Actions (<order-summary-box>)
   public async isOrderSummaryBoxPresent(): Promise<boolean> {
     return await this.orderSummaryHost.isDisplayed().catch(() => false);

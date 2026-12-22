@@ -69,7 +69,7 @@ describe('BuggyBooks WDIO Cart & Checkout — TC-WDIO-003, TC-WDIO-004, TC-WDIO-
     expect(isPaymentFieldVisible).toBe(true);
   });
 
-  it('TC-WDIO-004 & TC-WDIO-005: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey', async () => {
+  it('TC-WDIO-004 & TC-WDIO-005 PAR-09: Shadow DOM Piercing on <order-summary-box> and Complete Purchasing Journey', async () => {
     // 1. Authenticate
     await loginPage.navigateToLoginPage();
     const { userName, password } = getLoginCredentials();
