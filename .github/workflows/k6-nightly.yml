@@ -129,4 +129,5 @@ jobs:
             k6-performance/report-hybrid.html
             k6-performance/perf-summary-hybrid.json
             k6-performance/reports/k6-dashboard-hybrid-browser-load.html
+            k6-performance/reports/hybrid-ui-failure-*.png
           retention-days: 14

@@ -147,7 +147,20 @@ export async function ui(data) {
     await page.locator("input[name='txt_usr_77']").fill(username);
     await page.locator("input[name='txt_pwd_99']").fill(PASSWORD);
     await page.locator("button[name='btn_submit_login_rnd']").click();
-    await page.locator("//a[text()='Checkout']").waitFor({ state: 'visible', timeout: 15000 });
+    // Signed in when the navbar shows Logout; if the form shows an error instead, report it.
+    const outcome = await Promise.race([
+      page
+        .locator("//button[text()='Logout']")
+        .waitFor({ state: 'visible', timeout: 15000 })
+        .then(() => 'ok')
+        .catch(() => 'no Logout button after 15 s'),
+      page
+        .locator('.error-banner')
+        .waitFor({ state: 'visible', timeout: 15000 })
+        .then(async () => `sign-in error: ${await page.locator('.error-banner').textContent()}`)
+        .catch(() => 'no Logout button after 15 s')
+    ]);
+    if (outcome !== 'ok') throw new Error(`${outcome} (at ${page.url()})`);
     signedIn = true;
 
     // Catalog → detail: the link to the stocked book, as a shopper would click it.
@@ -168,7 +181,11 @@ export async function ui(data) {
   } catch (err) {
     if (!uiFailureNoted) {
       uiFailureNoted = true;
-      console.warn(`hybrid: UI journey for VU ${__VU} stopped: ${String(err).slice(0, 200)}`);
+      console.warn(`hybrid: UI journey for VU ${__VU} stopped: ${String(err).slice(0, 300)}`);
+      // One screenshot per VU, uploaded with the reports, so a red run shows what the page looked like.
+      await page
+        .screenshot({ path: `reports/hybrid-ui-failure-vu${__VU}.png` })
+        .catch(() => undefined);
     }
   } finally {
     check(null, {
