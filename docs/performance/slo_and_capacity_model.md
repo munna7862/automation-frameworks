@@ -49,9 +49,11 @@ The breakpoint ramp (`scenarios/breakpoint-test.js`) steps from 10% to 100% of `
 
 | Date | Peak VUs | Requests/s | p95 | Errors | Aborted? | Run |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| _pending first run_ | | | | | | |
+| 2026-12-22 | 200 (limit not reached) | about 1,250 (137,844 requests in 110 s) | 2.99 ms | 0.00% | No | Actions run 50976721678 |
 
 Headroom is the breakpoint throughput divided by the highest load we gate on (the 50-VU catalog run). Keep it above 2×; below that, a noisy runner can push the gate into the knee of the curve.
+
+Dec 22 reading: the ramp reached its 200-VU ceiling without tripping either abort (event-loop lag p95 21 ms, process CPU about 39% on the runner), so the app's knee is above 200 VUs, more than 4× the 50-VU gate load. To find the actual knee, run it again with a higher `breakpoint_max_vus`.
 
 ---
 
