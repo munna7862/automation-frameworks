@@ -65,13 +65,13 @@ This document serves as the **always-on memory and operational baseline** for al
 
 ### 4. Apache JMeter Performance Architecture
 
-- **Location**: `jmeter/Tests/` and `jmeter/TestData/`
-- **Suites**:
-  - `BuggyBooks_Catalog_Load.jmx` (`TC-PERF-JM-001`): Catalog browsing, search (`GET /api/books?search=`), book detail (< 3000ms SLA).
-  - `BuggyBooks_Auth_Stress.jmx` (`TC-PERF-JM-002`): User registration with `${__UUID}`, login, JSON extractor (`$.token`), `/auth/me`.
-  - `BuggyBooks_Ecommerce_Journey.jmx` (`TC-PERF-JM-003`): Stateful customer purchase workflow (Login $\rightarrow$ Browse $\rightarrow$ Cart $\rightarrow$ Order).
-  - `BuggyBooks_Inventory_Stress.jmx` (`TC-PERF-JM-004`): Contention stress on `/api/inventory/report` (< 5000ms SLA).
-- **CI Workflow**: `.github/workflows/jmeter-performance.yaml` supports on-demand parameterization (`threads`, `ramp_time`, `iterations`) and generates HTML dashboards + Step Summaries.
+- **Location**: `jmeter/Tests/` (plans), `jmeter/Fragments/` (shared Test Fragments pulled in by Include Controllers), `jmeter/taurus/` (pass/fail configs) and `jmeter/TestData/`.
+- **Suites** (all property-driven: `host`, `port`, `protocol`, `threads`, `rampup`, `duration`, `thinkMs`; default target is the Docker API on `localhost:4000`):
+  - `BuggyBooks_Catalog_Load.jmx` (`TC-PERF-JM-001`): catalog list, search (`GET /api/books?search=`), book detail (< 3000ms SLA).
+  - `BuggyBooks_Auth_Stress.jmx` (`TC-PERF-JM-002`): register a generated synthetic user, `POST /api/login` with a `$.token` extractor, `GET /api/profile` with the bearer token.
+  - `BuggyBooks_Ecommerce_Journey.jmx` (`TC-PERF-JM-003`): sign up once per thread, browse, view a book, add to cart, view cart, `POST /api/checkout/process`.
+  - `BuggyBooks_Inventory_Stress.jmx` (`TC-PERF-JM-004`): contention on `/api/inventory/report` (< 5000ms SLA).
+- **CI Workflow**: `.github/workflows/jmeter-performance.yaml` runs the plans under Taurus (pass/fail SLAs, JUnit in the Step Summary) or plain JMeter, on Docker by default (Render capped at 5 threads), and keeps the native HTML dashboard for the portal. PRs touching `jmeter/` run all four plans briefly; `npm run test:jmx` validates every JMX in the PR gate. See [`jmeter/README.md`](jmeter/README.md).
 
 ### 5. Documentation & Dual-Catalog Strict Parity
 

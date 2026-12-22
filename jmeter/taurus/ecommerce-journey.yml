@@ -1,0 +1,40 @@
+# Sprint 11.2 US-AF-1122: Taurus pass/fail gate for BuggyBooks_Ecommerce_Journey.jmx.
+# Run from the repository root: bzt jmeter/taurus/ecommerce-journey.yml
+# Load comes from the plan's own properties (threads, rampup, duration, thinkMs);
+# CI overrides them with -o modules.jmeter.properties.<name>=<value>.
+# SLAs follow AGENTS.md section 4 (catalog < 3000 ms, inventory < 5000 ms) plus a 2% error budget.
+execution:
+  - executor: jmeter
+    scenario: journey
+
+scenarios:
+  journey:
+    script: jmeter/Tests/BuggyBooks_Ecommerce_Journey.jmx
+
+modules:
+  jmeter:
+    version: 5.6.3
+    # Plain JMeter: no plugin downloads, and Taurus keeps the plan's standard thread groups.
+    plugins: []
+    detect-plugins: false
+    force-ctg: false
+    properties:
+      host: localhost
+      port: 4000
+      protocol: http
+
+reporting:
+  - module: passfail
+    criteria:
+      - p95 of GET /api/books>3000ms, continue as failed
+      - p95 of POST /api/cart>3000ms, continue as failed
+      - p95 of POST /api/checkout/process>3000ms, continue as failed
+      - fail>2%, continue as failed
+      - fail>20% for 30s, stop as failed
+  - module: junit-xml
+    filename: jmeter/Reports/taurus-journey-junit.xml
+    data-source: pass-fail
+  - module: final-stats
+    summary: true
+    percentiles: true
+    dump-csv: jmeter/Reports/taurus-journey-stats.csv
