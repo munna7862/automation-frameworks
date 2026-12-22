@@ -154,8 +154,10 @@ export class CheckoutPage extends BasePage {
     });
 
     const nextBtn = $('button#wizard-next-btn');
+    let nextWasClicked = false;
     if (await nextBtn.isDisplayed().catch(() => false)) {
       await this.doClick(nextBtn, 'Clicking Next Step button in checkout wizard');
+      nextWasClicked = true;
       await browser.pause(1000);
     }
 
@@ -166,11 +168,20 @@ export class CheckoutPage extends BasePage {
       await this.logMessage('INFO', 'Order already confirmed by the Next click');
       return;
     }
+    // Same reason: when the gateway fails, the Next click already made the payment request.
+    if (nextWasClicked && (await this.isPaymentErrorVisible())) {
+      await this.logMessage('INFO', 'The Next click placed the payment request; it failed');
+      return;
+    }
 
-    const submitBtn = $(
-      'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]'
+    // After a failed payment the confirm step can show two matching buttons; use the visible one.
+    const submitSelector =
+      'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]';
+    await browser.waitUntil(
+      async () => (await $$(submitSelector).filter((b) => b.isDisplayed())).length > 0,
+      { timeout: 15000, timeoutMsg: 'No visible submit button on the confirm step' }
     );
-    await submitBtn.waitForDisplayed({ timeout: 15000 });
+    const submitBtn = (await $$(submitSelector).filter((b) => b.isDisplayed()))[0];
     await submitBtn.scrollIntoView();
 
     try {
@@ -181,12 +192,9 @@ export class CheckoutPage extends BasePage {
         'INFO',
         'Clicking submit button via JS execute to bypass floating overlay'
       );
-      await browser.execute(
-        (el) => {
-          (el as HTMLElement).click();
-        },
-        await submitBtn
-      );
+      await browser.execute((el) => {
+        (el as HTMLElement).click();
+      }, submitBtn);
     }
   }
 
