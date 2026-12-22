@@ -1,224 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "50973969275",
+  "runId": "50976451292",
   "runAttempt": 1,
   "workflow": "Playwright Automation CI",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "23a5e32",
+  "commit": "a4cec9a",
   "branch": "main",
   "event": "push",
   "framework": "playwright",
-  "startedAt": "2026-12-22T04:41:12.467Z",
-  "durationMs": 59914,
+  "startedAt": "2026-12-22T04:57:58.733Z",
+  "durationMs": 107043,
   "tests": [
     {
-      "id": "VIS_COMP_01",
-      "title": "VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual",
-      "file": "playwright-e2e.VisualRegression.Test_011_ComponentSnapshots.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4690
-    },
-    {
-      "id": "API_WS_02",
-      "title": "API_WS_02: Socket.IO event payload shape validation for bookstore-event @regression",
-      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4873
-    },
-    {
-      "id": "API_AUTHZ_07",
-      "title": "API_AUTHZ_07: POST /api/cart with expired token -> 403 @regression @security",
+      "id": "API_AUTHZ_08",
+      "title": "API_AUTHZ_08: POST /api/cart with wrongSignature token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "UI-EDGE-01",
-      "title": "UI-EDGE-01: Empty Catalog Response Handling @regression @mock",
-      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1089
-    },
-    {
-      "id": "API_AUTHZ_01",
-      "title": "API_AUTHZ_01: GET /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 9
-    },
-    {
-      "id": "UI_REF_02",
-      "title": "UI_REF_02: Session Expiry Redirection @smoke @regression",
-      "file": "playwright-e2e.Refresh.Test_006_JwtRefreshValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2578
-    },
-    {
-      "id": "VIS_REG_03",
-      "title": "VIS_REG_03: Book Card Border Color Assertion @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1719
-    },
-    {
-      "id": "API_COV_07",
-      "title": "API_COV_07: GET /api/metrics returns diagnostics payload matching schema without sensitive data @regression",
-      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 50
-    },
-    {
-      "id": "UI-EDGE-03",
-      "title": "UI-EDGE-03: Slow Response Loading Indicator and Settle @regression @mock",
-      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2385
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 6: Security: Request without Content-Type header should be handled @regression",
-      "title": "Testcase 6: Security: Request without Content-Type header should be handled @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 24
-    },
-    {
-      "id": "SEC-INJ-05",
-      "title": "SEC-INJ-05: Stored XSS payload in user profile does not execute script in DOM @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2183
-    },
-    {
-      "id": "SEC-LEAK-03",
-      "title": "SEC-LEAK-03: Metrics endpoint exposes operational metrics without secrets or credentials @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 52
-    },
-    {
-      "id": "UI-PERF-01",
-      "title": "UI-PERF-01: Catalog and book detail meet Web Vitals budgets @perf-ui @regression",
-      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1881
-    },
-    {
-      "id": "API_AUTHZ_18",
-      "title": "API_AUTHZ_18: POST /api/checkout/process with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "API_VAL_06",
-      "title": "API_VAL_06: POST /api/register rejects duplicate username with 409 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 117
-    },
-    {
-      "id": "API_AUTHZ_09",
-      "title": "API_AUTHZ_09: DELETE /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "API_VAL_13",
-      "title": "API_VAL_13: POST /api/checkout/process rejects missing customer names with 400 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 150
-    },
-    {
-      "id": "SEC-AUTHZ-02",
-      "title": "SEC-AUTHZ-02: User A token cannot access User B profile @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 249
-    },
-    {
-      "id": "API_COV_08",
-      "title": "API_COV_08: GET /api/csrf-token returns valid CSRF token and sets psifi.x-csrf-token cookie @smoke @regression",
-      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 46
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 2: GET /api/books?page=2&limit=8 - should return a paged book list with valid contract for page 2 @smoke @regression",
-      "title": "Testcase 2: GET /api/books?page=2&limit=8 - should return a paged book list with valid contract for page 2 @smoke @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 276
-    },
-    {
-      "id": "UI_AUTH_06",
-      "title": "UI_AUTH_06: Direct unauthenticated navigation to protected routes redirects to Login @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_003_ProtectedRouteGuard.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3149
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 4: Data Integrity: Page 1 last item should not be Page 2 first item @regression",
-      "title": "Testcase 4: Data Integrity: Page 1 last item should not be Page 2 first item @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle SQL injection pattern in username without server error or sensitive leakage @regression",
-      "title": "Testcase 11: Security: POST /api/login should handle SQL injection pattern in username without server error or sensitive leakage @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 83
-    },
-    {
-      "id": "UI_CART_03",
-      "title": "UI_CART_03: User Cart Isolation @regression",
-      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13780
-    },
-    {
-      "id": "API_COV_06",
-      "title": "API_COV_06: Token revocation check after logout @regression @security",
-      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 170
-    },
-    {
-      "id": "SEC-UPL-02",
-      "title": "SEC-UPL-02: SVG containing embedded script is rejected or sanitized @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 121
+      "durationMs": 29
     },
     {
       "id": "API_AUTHZ_03",
@@ -226,31 +26,55 @@
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 18
+      "durationMs": 25
     },
     {
-      "id": "A11Y_01",
-      "title": "A11Y_01: Standard Accessibility Compliance @smoke @regression @a11y",
-      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
+      "id": "VIS_COMP_01",
+      "title": "VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual",
+      "file": "playwright-e2e.VisualRegression.Test_011_ComponentSnapshots.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2974
+      "durationMs": 5565
     },
     {
-      "id": "API_AUTHZ_06",
-      "title": "API_AUTHZ_06: POST /api/cart with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "id": "SEC-AUTH-05",
+      "title": "SEC-AUTH-05: Refresh-token rotation prevents reuse of expired or already consumed refresh token @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 8
+      "durationMs": 182
     },
     {
-      "id": "API_VAL_02",
-      "title": "API_VAL_02: POST /api/register handles whitespace input safely without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "id": "SEC-HDR-03",
+      "title": "SEC-HDR-03: API responses include Referrer-Policy header @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 76
+      "durationMs": 10
+    },
+    {
+      "id": "SEC-HDR-08",
+      "title": "SEC-HDR-08: Untrusted CORS origin is not reflected in Access-Control-Allow-Origin @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "WS_CONN_01",
+      "title": "WS_CONN_01: WebSocket State Indicator @smoke @regression",
+      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1283
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 5: Negative: Zero limit @regression",
+      "title": "Testcase 5: Negative: Zero limit @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 38
     },
     {
       "id": "UI-A11Y-04",
@@ -258,223 +82,23 @@
       "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 7609
+      "durationMs": 8754
     },
     {
-      "id": "API_AUTHZ_17",
-      "title": "API_AUTHZ_17: POST /api/checkout/process with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 1: Login With Existing User @smoke @regression",
-      "title": "Testcase 1: Login With Existing User @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3396
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 5: Negative: Negative page number @regression",
-      "title": "Testcase 5: Negative: Negative page number @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 23
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 1: Register New User @smoke @regression",
-      "title": "Testcase 1: Register New User @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2262
-    },
-    {
-      "id": "SEC-LEAK-02",
-      "title": "SEC-LEAK-02: 500 error responses induced via chaos do not leak internal stack traces @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 74
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Standard page 1 (page=1, limit=5) @regression",
-      "title": "Testcase 3: Pagination: Standard page 1 (page=1, limit=5) @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 82
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 75
-    },
-    {
-      "id": "API_COV_05",
-      "title": "API_COV_05: POST /api/logout clears auth cookies @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 142
-    },
-    {
-      "id": "API_ERR_02",
-      "title": "API_ERR_02: Double-submit checkout concurrency race condition test @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_004_CheckoutConcurrencyApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 272
-    },
-    {
-      "id": "API_VAL_15",
-      "title": "API_VAL_15: GET /api/books?search= handles very long query without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 19
-    },
-    {
-      "id": "SEC-UPL-05",
-      "title": "SEC-UPL-05: Non-image extension (.txt) is rejected by upload endpoint @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 151
-    },
-    {
-      "id": "UI-PERF-02",
-      "title": "UI-PERF-02: Cart and checkout meet Web Vitals budgets @perf-ui @regression",
-      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3544
-    },
-    {
-      "id": "API_CHAOS_02",
-      "title": "API_CHAOS_02: Inject API latency @smoke @regression @chaos",
-      "file": "playwright-e2e.ChaosAndTesting.Test_001_ChaosAndTestingApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3035
-    },
-    {
-      "id": "API_COV_09",
-      "title": "API_COV_09: GET /api/health returns server health and diagnostic status @smoke @regression @staging-contract",
-      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 34
-    },
-    {
-      "id": "API_VAL_07",
-      "title": "API_VAL_07: POST /api/register accepts weak password without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 69
-    },
-    {
-      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
-      "title": "authenticate seed user and cache storage state",
-      "file": "playwright-e2e.auth.setup.ts",
-      "status": "passed",
-      "retries": 1,
-      "durationMs": 1445
-    },
-    {
-      "id": "API_AUTHZ_13",
-      "title": "API_AUTHZ_13: DELETE /api/cart/:bookId with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "API_VAL_01",
-      "title": "API_VAL_01: POST /api/register rejects empty fields with 400 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 48
-    },
-    {
-      "id": "UI_CAT_04",
-      "title": "UI_CAT_04: Search - No Results @regression",
-      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1546
-    },
-    {
-      "id": "API_AUTHZ_08",
-      "title": "API_AUTHZ_08: POST /api/cart with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "SEC-HDR-04",
-      "title": "SEC-HDR-04: X-Powered-By header is stripped from API responses @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "API_AUTHZ_20",
-      "title": "API_AUTHZ_20: POST /api/checkout/process with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 11
-    },
-    {
-      "id": "VIS_REG_09",
-      "title": "VIS_REG_09: Reset Restores Visual Baseline @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1908
-    },
-    {
-      "id": "SEC-AUTH-07",
-      "title": "SEC-AUTH-07: Error message parity prevents username enumeration on login @security @owasp-api2 @owasp-a07",
+      "id": "SEC-AUTH-02",
+      "title": "SEC-AUTH-02: Tampered kid header token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
       "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 277
+      "durationMs": 56
     },
     {
-      "id": "API_AUTHZ_04",
-      "title": "API_AUTHZ_04: GET /api/cart with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "id": "SEC-LEAK-01",
+      "title": "SEC-LEAK-01: Non-existent routes return 404 without internal file paths or stack traces @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 9
-    },
-    {
-      "id": "UI_WIZ_01",
-      "title": "UI_WIZ_01: Stepper Transition Validation @smoke @regression",
-      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 7531
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.2: OS command payload '| whoami' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.2: OS command payload '| whoami' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 50
+      "durationMs": 53
     },
     {
       "id": "UI_UPL_01",
@@ -482,7 +106,31 @@
       "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2895
+      "durationMs": 3238
+    },
+    {
+      "id": "API_VAL_16",
+      "title": "API_VAL_16: GET /api/books?search= handles special punctuation and regex metacharacters @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 29
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.4: Path traversal in book ID '....//....//etc/shadow' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.4: Path traversal in book ID '....//....//etc/shadow' is rejected without file leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 33
+    },
+    {
+      "id": "API_VAL_10",
+      "title": "API_VAL_10: POST /api/cart rejects missing or invalid bookId with 400 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 164
     },
     {
       "id": "SEC-HDR-05",
@@ -493,20 +141,140 @@
       "durationMs": 7
     },
     {
-      "id": "API_AUTHZ_21",
-      "title": "API_AUTHZ_21: GET /api/orders with none token -> 401 @regression @security",
+      "id": "API_LOG_04",
+      "title": "API_LOG_04: User Context Log Association @regression",
+      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 208
+    },
+    {
+      "id": "API_REF_02",
+      "title": "API_REF_02: Refresh Token Issuance @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 201
+    },
+    {
+      "id": "API_VAL_03",
+      "title": "API_VAL_03: POST /api/register handles 1-char input without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 103
+    },
+    {
+      "id": "UI_WIZ_04",
+      "title": "UI_WIZ_04: Dirty Navigation Alert Dialog @regression",
+      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 6241
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 13: Security: GET /api/cart without auth cookies should return 401 Unauthorized @smoke @regression",
+      "title": "Testcase 13: Security: GET /api/cart without auth cookies should return 401 Unauthorized @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 180
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject missing username @regression",
+      "title": "Testcase 2: Negative: POST /api/register should reject missing username @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 28
+    },
+    {
+      "id": "API_WS_04",
+      "title": "API_WS_04: Chaos websocketDropRate 0.5 triggers client reconnection within SLA @regression @chaos",
+      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 175
+    },
+    {
+      "id": "SEC-AUTH-01",
+      "title": "SEC-AUTH-01: alg: none token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 61
+    },
+    {
+      "id": "API_LOG_01",
+      "title": "API_LOG_01: Correlation ID Header Generation @smoke @regression",
+      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
+      "title": "authenticate seed user and cache storage state",
+      "file": "playwright-e2e.auth.setup.ts",
+      "status": "passed",
+      "retries": 1,
+      "durationMs": 1601
+    },
+    {
+      "id": "API_VAL_04",
+      "title": "API_VAL_04: POST /api/register handles 256+ character oversized input without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 72
+    },
+    {
+      "id": "UI_UPL_02",
+      "title": "UI_UPL_02: File Extension Filter Validation @smoke @regression",
+      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2819
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 3: Password Strength Indicator @regression",
+      "title": "Testcase 3: Password Strength Indicator @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2170
+    },
+    {
+      "id": "UI_STYLE_01",
+      "title": "UI_STYLE_01: Retained Automation Selectors @smoke @regression",
+      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 851
+    },
+    {
+      "id": "UI_REF_02",
+      "title": "UI_REF_02: Session Expiry Redirection @smoke @regression",
+      "file": "playwright-e2e.Refresh.Test_006_JwtRefreshValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2588
+    },
+    {
+      "id": "API_AUTHZ_06",
+      "title": "API_AUTHZ_06: POST /api/cart with malformed token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 9
+      "durationMs": 10
     },
     {
-      "id": "API_SAN_01",
-      "title": "API_SAN_01: Concurrent sessions maintain 100% data isolation for cart and user state @smoke @regression @sandboxing",
-      "file": "playwright-e2e.ChaosAndTesting.Test_003_SessionSandboxingApi.spec.ts",
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 5: Negative: Negative page number @regression",
+      "title": "Testcase 5: Negative: Negative page number @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 353
+      "durationMs": 30
     },
     {
       "id": "UI-A11Y-02",
@@ -514,15 +282,95 @@
       "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 4791
+      "durationMs": 5219
     },
     {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 7: Defaults: Verify API works without query parameters @smoke @regression",
+      "title": "Testcase 7: Defaults: Verify API works without query parameters @smoke @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 45
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 2: Login With Registered User and Logout @smoke @regression",
+      "title": "Testcase 2: Login With Registered User and Logout @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4884
+    },
+    {
+      "id": "UI_WIZ_01",
+      "title": "UI_WIZ_01: Stepper Transition Validation @smoke @regression",
+      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7247
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 6: Security: Request without Content-Type header should be handled @regression",
+      "title": "Testcase 6: Security: Request without Content-Type header should be handled @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 34
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 12: Security: POST /api/login should reject unsupported content type @regression",
+      "title": "Testcase 12: Security: POST /api/login should reject unsupported content type @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 133
+    },
+    {
+      "id": "SEC-UPL-02",
+      "title": "SEC-UPL-02: SVG containing embedded script is rejected or sanitized @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 144
+    },
+    {
+      "id": "API_VIS_03",
+      "title": "API_VIS_03: Invalid Type Rejected @regression",
+      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 26
+    },
+    {
+      "id": "VIS_REG_09",
+      "title": "VIS_REG_09: Reset Restores Visual Baseline @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2290
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 43
+      "durationMs": 129
+    },
+    {
+      "id": "API_VAL_14",
+      "title": "API_VAL_14: POST /api/checkout/process rejects invalid card format with 400 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 146
+    },
+    {
+      "id": "UI_WIZ_02",
+      "title": "UI_WIZ_02: Validation Messaging Validation @regression",
+      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5939
     },
     {
       "id": "VIS_REG_01",
@@ -530,63 +378,79 @@
       "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1685
+      "durationMs": 1914
     },
     {
-      "id": "UI_STYLE_04",
-      "title": "UI_STYLE_04: HSL CSS Variable Theme Verification @regression",
-      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Standard page 2 (page=2, limit=5) @regression",
+      "title": "Testcase 3: Pagination: Standard page 2 (page=2, limit=5) @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1588
+      "durationMs": 113
     },
     {
-      "id": "API_AUTHZ_22",
-      "title": "API_AUTHZ_22: GET /api/orders with malformed token -> 403 @regression @security",
+      "id": "API_AUTHZ_31",
+      "title": "API_AUTHZ_31: POST /api/profile/upload with expired token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 18
+      "durationMs": 53
     },
     {
-      "id": "API_AUTHZ_28",
-      "title": "API_AUTHZ_28: GET /api/profile with wrongSignature token -> 403 @regression @security",
+      "id": "SEC-AUTHZ-04",
+      "title": "SEC-AUTHZ-04: Spoofing x-test-session-id to another user session does not leak data @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 208
+    },
+    {
+      "id": "A11Y_03",
+      "title": "A11Y_03: Orphaned Form Label Scan Failure @regression @chaos @a11y",
+      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2594
+    },
+    {
+      "id": "API_LOG_02",
+      "title": "API_LOG_02: Correlation ID Header Preservation @regression",
+      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 15
+    },
+    {
+      "id": "API_AUTHZ_21",
+      "title": "API_AUTHZ_21: GET /api/orders with none token -> 401 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 137
+      "durationMs": 22
     },
     {
-      "id": "SEC-AUTH-04",
-      "title": "SEC-AUTH-04: Token reuse after logout rejected or flagged as stateless finding @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "id": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts::Verify Books Count in pagination @smoke @regression @staging-contract",
+      "title": "Verify Books Count in pagination @smoke @regression @staging-contract",
+      "file": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 176
+      "durationMs": 1730
     },
     {
-      "id": "UI-PERF-04",
-      "title": "UI-PERF-04: Catalog under Slow 4G is reported @perf-ui @regression",
-      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
+      "id": "SEC-AUTHZ-05",
+      "title": "SEC-AUTHZ-05: Mass assignment of administrative role during registration is rejected or ignored @security @owasp-api3",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2043
+      "durationMs": 120
     },
     {
-      "id": "API_ERR_01",
-      "title": "API_ERR_01: Error envelope schema consistency and internal stack leakage prevention @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_004_CheckoutConcurrencyApi.spec.ts",
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 50
-    },
-    {
-      "id": "API_AUTHZ_10",
-      "title": "API_AUTHZ_10: DELETE /api/cart with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
+      "durationMs": 32
     },
     {
       "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.2: Path traversal in book ID '..\\..\\..\\windows\\win.ini' is rejected without file leakage @security @owasp-a03",
@@ -597,188 +461,12 @@
       "durationMs": 64
     },
     {
-      "id": "WS_EVENT_01",
-      "title": "WS_EVENT_01: Broadcasted Event Reception @smoke @regression",
-      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1631
-    },
-    {
-      "id": "A11Y_03",
-      "title": "A11Y_03: Orphaned Form Label Scan Failure @regression @chaos @a11y",
-      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2501
-    },
-    {
-      "id": "SEC-AUTH-02",
-      "title": "SEC-AUTH-02: Tampered kid header token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 67
-    },
-    {
-      "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
-      "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
-      "file": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 40274
-    },
-    {
-      "id": "API_COV_02",
-      "title": "API_COV_02: Clear entire cart and verify cart is empty @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 187
-    },
-    {
-      "id": "UI-KBD-01",
-      "title": "UI-KBD-01: Login, add to cart and checkout with the keyboard only @regression @a11y",
-      "file": "playwright-e2e.A11y.Test_012_KeyboardNavigation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 8857
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 10: Negative: GET /api/login should not be allowed for login @regression",
-      "title": "Testcase 10: Negative: GET /api/login should not be allowed for login @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 109
-    },
-    {
-      "id": "SEC-AUTHZ-03",
-      "title": "SEC-AUTHZ-03: User A token cannot access or clear User B cart items @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 263
-    },
-    {
-      "id": "API_LOG_02",
-      "title": "API_LOG_02: Correlation ID Header Preservation @regression",
+      "id": "API_LOG_03",
+      "title": "API_LOG_03: Error Body Correlation ID Mapping @regression",
       "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "SEC-AUTH-05",
-      "title": "SEC-AUTH-05: Refresh-token rotation prevents reuse of expired or already consumed refresh token @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 157
-    },
-    {
-      "id": "SEC-HDR-08",
-      "title": "SEC-HDR-08: Untrusted CORS origin is not reflected in Access-Control-Allow-Origin @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 18
-    },
-    {
-      "id": "TC-ASSERT-002",
-      "title": "TC-ASSERT-002: Locator verification helpers with polling and structured logging @regression",
-      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1527
-    },
-    {
-      "id": "UI-PERF-03",
-      "title": "UI-PERF-03: Late-inserted content pushes CLS over budget @perf-ui @regression",
-      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 946
-    },
-    {
-      "id": "API_AUTHZ_24",
-      "title": "API_AUTHZ_24: GET /api/orders with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 11
-    },
-    {
-      "id": "WS_RESIL_01",
-      "title": "WS_RESIL_01: Automatic Connection Recovery @regression @chaos",
-      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1387
-    },
-    {
-      "id": "API_UPL_01",
-      "title": "API_UPL_01: Unauthorized Session Check @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 60
-    },
-    {
-      "id": "UI-A11Y-01",
-      "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
-      "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 9594
-    },
-    {
-      "id": "API_WS_03",
-      "title": "API_WS_03: Chaos websocketDropRate 1.0 triggers immediate disconnection @regression @chaos",
-      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 131
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.1: OS command payload '; cat /etc/passwd |' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.1: OS command payload '; cat /etc/passwd |' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 75
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
-      "title": "Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 283
-    },
-    {
-      "id": "SEC-AUTHZ-05",
-      "title": "SEC-AUTHZ-05: Mass assignment of administrative role during registration is rejected or ignored @security @owasp-api3",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 141
-    },
-    {
-      "id": "API_VAL_12",
-      "title": "API_VAL_12: POST /api/checkout/process rejects empty cart with 400 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 138
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.4: Path traversal in book ID '....//....//etc/shadow' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.4: Path traversal in book ID '....//....//etc/shadow' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 71
+      "durationMs": 38
     },
     {
       "id": "API_VAL_17",
@@ -786,71 +474,191 @@
       "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 26
+      "durationMs": 28
     },
     {
-      "id": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts::Verify Books Count in pagination @smoke @regression @staging-contract",
-      "title": "Verify Books Count in pagination @smoke @regression @staging-contract",
-      "file": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts",
+      "id": "SEC-INJ-05",
+      "title": "SEC-INJ-05: Stored XSS payload in user profile does not execute script in DOM @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1557
+      "durationMs": 2603
     },
     {
-      "id": "SEC-AUTHZ-04",
-      "title": "SEC-AUTHZ-04: Spoofing x-test-session-id to another user session does not leak data @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "id": "A11Y_02",
+      "title": "A11Y_02: Image Alternative Text Scan Failure @regression @chaos @a11y",
+      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 196
+      "durationMs": 3688
     },
     {
-      "id": "API_AUTHZ_02",
-      "title": "API_AUTHZ_02: GET /api/cart with malformed token -> 403 @regression @security",
+      "id": "API_AUTHZ_16",
+      "title": "API_AUTHZ_16: DELETE /api/cart/:bookId with wrongSignature token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 8
+      "durationMs": 15
     },
     {
-      "id": "API_WS_01",
-      "title": "API_WS_01: Socket.IO client connects, receives handshake, and disconnects cleanly @regression",
-      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
+      "id": "API_REF_01",
+      "title": "API_REF_01: Dynamic Access Token Expiry @smoke @regression @chaos",
+      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 123
+      "durationMs": 1576
     },
     {
-      "id": "UI_UPL_03",
-      "title": "UI_UPL_03: File Size Limit Validation @smoke @regression",
-      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 2: GET /api/books?page=2&limit=8 - should return a paged book list with valid contract for page 2 @smoke @regression",
+      "title": "Testcase 2: GET /api/books?page=2&limit=8 - should return a paged book list with valid contract for page 2 @smoke @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2827
+      "durationMs": 300
     },
     {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle script tag in username without server error or sensitive leakage @regression",
-      "title": "Testcase 11: Security: POST /api/login should handle script tag in username without server error or sensitive leakage @regression",
+      "id": "API_COV_01",
+      "title": "API_COV_01: Remove single item from cart and verify stock and total updates @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 245
+    },
+    {
+      "id": "API_COV_09",
+      "title": "API_COV_09: GET /api/health returns server health and diagnostic status @smoke @regression @staging-contract",
+      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 26
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
+      "title": "Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 109
+      "durationMs": 169
     },
     {
-      "id": "API_TEST_01",
-      "title": "API_TEST_01: Global reset clears all non-default users and carts @smoke @regression",
+      "id": "API_ERR_02",
+      "title": "API_ERR_02: Double-submit checkout concurrency race condition test @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_004_CheckoutConcurrencyApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 327
+    },
+    {
+      "id": "API_VAL_07",
+      "title": "API_VAL_07: POST /api/register accepts weak password without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 77
+    },
+    {
+      "id": "SEC-AUTHZ-03",
+      "title": "SEC-AUTHZ-03: User A token cannot access or clear User B cart items @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 264
+    },
+    {
+      "id": "SEC-AUTH-06",
+      "title": "SEC-AUTH-06: Plaintext password is never echoed in auth and profile responses @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 244
+    },
+    {
+      "id": "SEC-CSRF-02",
+      "title": "SEC-CSRF-02: State-changing POST accepted when valid CSRF token is provided @security @owasp-a01",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 155
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 1: Login With Existing User @smoke @regression",
+      "title": "Testcase 1: Login With Existing User @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3288
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 4: Data Integrity: Page 1 last item should not be Page 2 first item @regression",
+      "title": "Testcase 4: Data Integrity: Page 1 last item should not be Page 2 first item @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 96
+    },
+    {
+      "id": "UI-RESP-02",
+      "title": "UI-RESP-02: Catalog layout at tablet 1024x768 @responsive @regression",
+      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1082
+    },
+    {
+      "id": "UI_STYLE_04",
+      "title": "UI_STYLE_04: HSL CSS Variable Theme Verification @regression",
+      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2101
+    },
+    {
+      "id": "UI-PERF-01",
+      "title": "UI-PERF-01: Catalog and book detail meet Web Vitals budgets @perf-ui @regression",
+      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2194
+    },
+    {
+      "id": "API_VIS_02",
+      "title": "API_VIS_02: Default visualChaos is False @smoke @regression",
+      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 22
+    },
+    {
+      "id": "API_VAL_05",
+      "title": "API_VAL_05: POST /api/register handles unicode and emoji strings without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 74
+    },
+    {
+      "id": "UI-PERF-04",
+      "title": "UI-PERF-04: Catalog under Slow 4G is reported @perf-ui @regression",
+      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2110
+    },
+    {
+      "id": "API_VAL_02",
+      "title": "API_VAL_02: POST /api/register handles whitespace input safely without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 81
+    },
+    {
+      "id": "API_CHAOS_02",
+      "title": "API_CHAOS_02: Inject API latency @smoke @regression @chaos",
       "file": "playwright-e2e.ChaosAndTesting.Test_001_ChaosAndTestingApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 258
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle oversized username without server error or sensitive leakage @regression",
-      "title": "Testcase 11: Security: POST /api/login should handle oversized username without server error or sensitive leakage @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 83
+      "durationMs": 3053
     },
     {
       "id": "API_AUTHZ_23",
@@ -861,180 +669,84 @@
       "durationMs": 12
     },
     {
-      "id": "API_VIS_03",
-      "title": "API_VIS_03: Invalid Type Rejected @regression",
-      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
+      "id": "API_TEST_01",
+      "title": "API_TEST_01: Global reset clears all non-default users and carts @smoke @regression",
+      "file": "playwright-e2e.ChaosAndTesting.Test_001_ChaosAndTestingApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 16
+      "durationMs": 328
     },
     {
-      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 3: Login Validation Errors @regression",
-      "title": "Testcase 3: Login Validation Errors @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
+      "id": "SEC-CSRF-03",
+      "title": "SEC-CSRF-03: Finding — x-bypass-rate-limit skips CSRF verification without enforce header @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2547
+      "durationMs": 145
     },
     {
-      "id": "VIS_REG_06",
-      "title": "VIS_REG_06: Price Tag Rotation Assertion @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
+      "title": "Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1607
+      "durationMs": 308
     },
     {
-      "id": "API_AUTHZ_19",
-      "title": "API_AUTHZ_19: POST /api/checkout/process with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 12
-    },
-    {
-      "id": "UI-KBD-02",
-      "title": "UI-KBD-02: Catalog has no keyboard traps @regression @a11y",
-      "file": "playwright-e2e.A11y.Test_012_KeyboardNavigation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4029
-    },
-    {
-      "id": "API_AUTHZ_30",
-      "title": "API_AUTHZ_30: POST /api/profile/upload with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
       "durationMs": 61
     },
     {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject empty username @regression",
-      "title": "Testcase 2: Negative: POST /api/register should reject empty username @regression",
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 4: Negative: GET /api/register should not be allowed for user registration @regression",
+      "title": "Testcase 4: Negative: GET /api/register should not be allowed for user registration @regression",
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 116
+      "durationMs": 27
     },
     {
-      "id": "UI_WIZ_02",
-      "title": "UI_WIZ_02: Validation Messaging Validation @regression",
-      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5900
-    },
-    {
-      "id": "API_COV_10",
-      "title": "API_COV_10: POST /api/test/books/:id/stock updates book inventory in test mode @regression",
-      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 33
-    },
-    {
-      "id": "API_VAL_08",
-      "title": "API_VAL_08: POST /api/cart with quantity boundary handles safely @regression",
+      "id": "API_VAL_09",
+      "title": "API_VAL_09: POST /api/cart rejects non-existent bookId with 404 @regression",
       "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 133
+      "durationMs": 155
     },
     {
-      "id": "UI_CART_02",
-      "title": "UI_CART_02: Remove Item from Cart @regression",
-      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
+      "id": "API_ORD_01",
+      "title": "API_ORD_01: Authenticate user, complete checkout via API, and verify GET /api/orders history response @smoke @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_002_OrdersApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 7840
+      "durationMs": 270
     },
     {
-      "id": "VIS_REG_08",
-      "title": "VIS_REG_08: Book Card Text Line Height Chaos @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1720
-    },
-    {
-      "id": "UI-A11Y-03",
-      "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
-      "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 28543
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 42
+      "durationMs": 80
     },
     {
-      "id": "API_VIS_02",
-      "title": "API_VIS_02: Default visualChaos is False @smoke @regression",
-      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 23
-    },
-    {
-      "id": "VIS_REG_07",
-      "title": "VIS_REG_07: Checkout Button Margin Shift @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3356
-    },
-    {
-      "id": "UI_CAT_03",
-      "title": "UI_CAT_03: Search Filtering @regression",
-      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1581
-    },
-    {
-      "id": "UI-RESP-01",
-      "title": "UI-RESP-01: Catalog layout at desktop 1440x900 @responsive @regression",
-      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1093
-    },
-    {
-      "id": "TC-ASSERT-003",
-      "title": "TC-ASSERT-003: compareTwoValues records a soft failure on mismatch @regression",
+      "id": "TC-ASSERT-001",
+      "title": "TC-ASSERT-001: verifyValue and verifyCondition exact diff diagnostic assertions @smoke @regression",
       "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 141
+      "durationMs": 624
     },
     {
-      "id": "API_VAL_04",
-      "title": "API_VAL_04: POST /api/register handles 256+ character oversized input without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 10: Negative: GET /api/login should not be allowed for login @regression",
+      "title": "Testcase 10: Negative: GET /api/login should not be allowed for login @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 63
-    },
-    {
-      "id": "SEC-AUTHZ-01",
-      "title": "SEC-AUTHZ-01: User A token cannot read User B orders @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 340
-    },
-    {
-      "id": "API_AUTHZ_27",
-      "title": "API_AUTHZ_27: GET /api/profile with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 93
+      "durationMs": 97
     },
     {
       "id": "API_VIS_04",
@@ -1045,908 +757,20 @@
       "durationMs": 28
     },
     {
-      "id": "SEC-AUTH-03",
-      "title": "SEC-AUTH-03: Tampered payload with retained valid signature rejected @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 171
-    },
-    {
-      "id": "SEC-HDR-09",
-      "title": "SEC-HDR-09: Trusted frontend origin receives valid CORS headers @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 21
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle script tag in fullName without server error or sensitive leakage @regression",
-      "title": "Testcase 5: Security: POST /api/register should handle script tag in fullName without server error or sensitive leakage @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 136
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 8: Negative: POST /api/login should reject incorrect password @regression",
-      "title": "Testcase 8: Negative: POST /api/login should reject incorrect password @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 207
-    },
-    {
-      "id": "API_AUTHZ_31",
-      "title": "API_AUTHZ_31: POST /api/profile/upload with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 68
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 2: Login Using Saved Session Storage @smoke @regression",
-      "title": "Testcase 2: Login Using Saved Session Storage @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1816
-    },
-    {
-      "id": "UI_STYLE_02",
-      "title": "UI_STYLE_02: Catalog Grid Layout Responsiveness @regression",
-      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 947
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject empty username @regression",
-      "title": "Testcase 9: Negative: POST /api/login should reject empty username @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 146
-    },
-    {
-      "id": "UI_STYLE_01",
-      "title": "UI_STYLE_01: Retained Automation Selectors @smoke @regression",
-      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 821
-    },
-    {
-      "id": "UI_WIZ_03",
-      "title": "UI_WIZ_03: Wizard Back Step History preservation @regression",
-      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 6696
-    },
-    {
-      "id": "API_WS_04",
-      "title": "API_WS_04: Chaos websocketDropRate 0.5 triggers client reconnection within SLA @regression @chaos",
-      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 131
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 12: Security: POST /api/login should reject unsupported content type @regression",
-      "title": "Testcase 12: Security: POST /api/login should reject unsupported content type @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 107
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 13: Security: GET /api/cart without auth cookies should return 401 Unauthorized @smoke @regression",
-      "title": "Testcase 13: Security: GET /api/cart without auth cookies should return 401 Unauthorized @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 147
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Minimum limit (page=1, limit=1) @regression",
-      "title": "Testcase 3: Pagination: Minimum limit (page=1, limit=1) @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 54
-    },
-    {
-      "id": "SEC-UPL-03",
-      "title": "SEC-UPL-03: Oversize file exceeding 2MB limit is rejected with 400 or 413 @security @owasp-api4",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 183
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle SQL injection pattern in username without server error or sensitive leakage @regression",
-      "title": "Testcase 5: Security: POST /api/register should handle SQL injection pattern in username without server error or sensitive leakage @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 120
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject empty password @regression",
-      "title": "Testcase 9: Negative: POST /api/login should reject empty password @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 141
-    },
-    {
-      "id": "UI-RESP-03",
-      "title": "UI-RESP-03: Catalog layout at mobile 390x844 @responsive @regression",
-      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 797
-    },
-    {
-      "id": "SEC-AUTH-06",
-      "title": "SEC-AUTH-06: Plaintext password is never echoed in auth and profile responses @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 233
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 47
-    },
-    {
-      "id": "UI_PROF_01",
-      "title": "UI_PROF_01: Verify user account profile summary and avatar preview render correctly @smoke @regression",
-      "file": "playwright-e2e.Profile.Test_006_ProfileSummaryAndOrderHistory.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 8529
-    },
-    {
-      "id": "WS_CONN_01",
-      "title": "WS_CONN_01: WebSocket State Indicator @smoke @regression",
-      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1490
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject empty password @regression",
-      "title": "Testcase 2: Negative: POST /api/register should reject empty password @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 126
-    },
-    {
-      "id": "API_CHAOS_01",
-      "title": "API_CHAOS_01: Inject checkout failures @smoke @regression @chaos",
-      "file": "playwright-e2e.ChaosAndTesting.Test_001_ChaosAndTestingApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 201
-    },
-    {
-      "id": "API_VAL_14",
-      "title": "API_VAL_14: POST /api/checkout/process rejects invalid card format with 400 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 117
-    },
-    {
-      "id": "SEC-CSRF-01",
-      "title": "SEC-CSRF-01: State-changing POST rejected with 403 when x-enforce-csrf is active and token is missing @security @owasp-a01",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 120
-    },
-    {
-      "id": "API_VIS_01",
-      "title": "API_VIS_01: Toggle visualChaos Config via API @smoke @regression @chaos",
-      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 26
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 6: Security: POST /api/register should reject unsupported content type @regression",
-      "title": "Testcase 6: Security: POST /api/register should reject unsupported content type @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 51
-    },
-    {
-      "id": "API_AUTHZ_12",
-      "title": "API_AUTHZ_12: DELETE /api/cart with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 15
-    },
-    {
-      "id": "UI-EDGE-04",
-      "title": "UI-EDGE-04: Client Offline Resilience and Network Recovery @regression @mock",
-      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1173
-    },
-    {
-      "id": "API_AUTHZ_11",
-      "title": "API_AUTHZ_11: DELETE /api/cart with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
       "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 5: Negative: String instead of number @regression",
       "title": "Testcase 5: Negative: String instead of number @regression",
       "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 28
+      "durationMs": 24
     },
     {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 2: Login With Registered User and Logout @smoke @regression",
-      "title": "Testcase 2: Login With Registered User and Logout @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4274
-    },
-    {
-      "id": "TC-ASSERT-001",
-      "title": "TC-ASSERT-001: verifyValue and verifyCondition exact diff diagnostic assertions @smoke @regression",
-      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 353
-    },
-    {
-      "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
-      "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
-      "file": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 24224
-    },
-    {
-      "id": "WS_EVENT_02",
-      "title": "WS_EVENT_02: Hot-Toast Alert Trigger @regression",
-      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4166
-    },
-    {
-      "id": "API_COV_03",
-      "title": "API_COV_03: Remove non-existent item from cart returns 404 @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 163
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject missing username @regression",
-      "title": "Testcase 9: Negative: POST /api/login should reject missing username @regression",
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle script tag in username without server error or sensitive leakage @regression",
+      "title": "Testcase 11: Security: POST /api/login should handle script tag in username without server error or sensitive leakage @regression",
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 102
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 4: Negative: GET /api/register should not be allowed for user registration @regression",
-      "title": "Testcase 4: Negative: GET /api/register should not be allowed for user registration @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 22
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject missing password @regression",
-      "title": "Testcase 2: Negative: POST /api/register should reject missing password @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 152
-    },
-    {
-      "id": "API_VAL_03",
-      "title": "API_VAL_03: POST /api/register handles 1-char input without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 73
-    },
-    {
-      "id": "SEC-HDR-07",
-      "title": "SEC-HDR-07: Authentication session cookies have HttpOnly and SameSite flags @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 192
-    },
-    {
-      "id": "SEC-UPL-04",
-      "title": "SEC-UPL-04: Path traversal in uploaded filename is sanitized @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 126
-    },
-    {
-      "id": "API_LOG_04",
-      "title": "API_LOG_04: User Context Log Association @regression",
-      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 193
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 3: Negative: POST /api/register should reject duplicate usernames @smoke @regression",
-      "title": "Testcase 3: Negative: POST /api/register should reject duplicate usernames @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 113
-    },
-    {
-      "id": "SEC-CSRF-02",
-      "title": "SEC-CSRF-02: State-changing POST accepted when valid CSRF token is provided @security @owasp-a01",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 130
-    },
-    {
-      "id": "API_AUTHZ_16",
-      "title": "API_AUTHZ_16: DELETE /api/cart/:bookId with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "VIS_REG_02",
-      "title": "VIS_REG_02: Chaos-Enabled Catalog Pixel Diff @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3460
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject missing password @regression",
-      "title": "Testcase 9: Negative: POST /api/login should reject missing password @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 121
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject unregistered user @regression",
-      "title": "Testcase 9: Negative: POST /api/login should reject unregistered user @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 191
-    },
-    {
-      "id": "API_INV_01",
-      "title": "API_INV_01: Trigger inventory report @smoke @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_001_CartAndInventoryApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 14
-    },
-    {
-      "id": "API_REF_03",
-      "title": "API_REF_03: Silent Token Refresh @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 172
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.4: OS command payload '`id`' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.4: OS command payload '`id`' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 41
-    },
-    {
-      "id": "API_REF_01",
-      "title": "API_REF_01: Dynamic Access Token Expiry @smoke @regression @chaos",
-      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1550
-    },
-    {
-      "id": "API_VAL_05",
-      "title": "API_VAL_05: POST /api/register handles unicode and emoji strings without 500 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 65
-    },
-    {
-      "id": "TC-ASSERT-003",
-      "title": "TC-ASSERT-003: Backward compatibility for deprecated compareTwoValues wrapper @regression",
-      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 166
-    },
-    {
-      "id": "SEC-UPL-01",
-      "title": "SEC-UPL-01: Executable script disguised with .png extension is rejected or flagged @security @owasp-api4 @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 148
-    },
-    {
-      "id": "API_COV_04",
-      "title": "API_COV_04: Remove item from another session cart preserves isolation @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 363
-    },
-    {
-      "id": "SEC-HDR-02",
-      "title": "SEC-HDR-02: API responses include X-Frame-Options or frame-ancestors @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 61
-    },
-    {
-      "id": "API_LOG_03",
-      "title": "API_LOG_03: Error Body Correlation ID Mapping @regression",
-      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 22
-    },
-    {
-      "id": "UI_CAT_05",
-      "title": "UI_CAT_05: Book Detail View @smoke @regression",
-      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2012
-    },
-    {
-      "id": "API_COV_01",
-      "title": "API_COV_01: Remove single item from cart and verify stock and total updates @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 187
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 96
-    },
-    {
-      "id": "API_LOG_01",
-      "title": "API_LOG_01: Correlation ID Header Generation @smoke @regression",
-      "file": "playwright-e2e.Logging.Test_001_LoggingAndCorrelationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "UI_CHECK_01",
-      "title": "UI_CHECK_01: Checkout Form Validation @regression",
-      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5356
-    },
-    {
-      "id": "A11Y_02",
-      "title": "A11Y_02: Image Alternative Text Scan Failure @regression @chaos @a11y",
-      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3267
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 5: Negative: Zero limit @regression",
-      "title": "Testcase 5: Negative: Zero limit @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "VIS_REG_05",
-      "title": "VIS_REG_05: Search Bar Displacement Assertion @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1445
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Exceeding total pages (page=9999, limit=10) @regression",
-      "title": "Testcase 3: Pagination: Exceeding total pages (page=9999, limit=10) @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 44
-    },
-    {
-      "id": "API_AUTHZ_05",
-      "title": "API_AUTHZ_05: POST /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 7
-    },
-    {
-      "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
-      "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
-      "file": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 20253
-    },
-    {
-      "id": "UI-RESP-02",
-      "title": "UI-RESP-02: Catalog layout at tablet 1024x768 @responsive @regression",
-      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1115
-    },
-    {
-      "id": "API_AUTHZ_26",
-      "title": "API_AUTHZ_26: GET /api/profile with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 142
-    },
-    {
-      "id": "API_CART_01",
-      "title": "API_CART_01: Cart persistence after server crash @smoke @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_001_CartAndInventoryApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 202
-    },
-    {
-      "id": "API_AUTHZ_15",
-      "title": "API_AUTHZ_15: DELETE /api/cart/:bookId with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "API_AUTHZ_25",
-      "title": "API_AUTHZ_25: GET /api/profile with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 94
-    },
-    {
-      "id": "UI_STYLE_03",
-      "title": "UI_STYLE_03: Hover Animation CSS Verification @regression",
-      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1345
-    },
-    {
-      "id": "UI_WIZ_04",
-      "title": "UI_WIZ_04: Dirty Navigation Alert Dialog @regression",
-      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4407
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
-      "title": "Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 197
-    },
-    {
-      "id": "SEC-RL-01",
-      "title": "SEC-RL-01: Exceeding request threshold without bypass header triggers 429 Too Many Requests @security @owasp-api4 @slow",
-      "file": "playwright-e2e.Security.Test_008_BruteForceRateLimit.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 212
-    },
-    {
-      "id": "API_VAL_10",
-      "title": "API_VAL_10: POST /api/cart rejects missing or invalid bookId with 400 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 124
-    },
-    {
-      "id": "UI_UPL_02",
-      "title": "UI_UPL_02: File Extension Filter Validation @smoke @regression",
-      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2838
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 7: Defaults: Verify API works without query parameters @smoke @regression",
-      "title": "Testcase 7: Defaults: Verify API works without query parameters @smoke @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 38
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle oversized username without server error or sensitive leakage @regression",
-      "title": "Testcase 5: Security: POST /api/register should handle oversized username without server error or sensitive leakage @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 95
-    },
-    {
-      "id": "API_VAL_11",
-      "title": "API_VAL_11: POST /api/cart handles SQL injection payload safely @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 119
-    },
-    {
-      "id": "UI-EDGE-05",
-      "title": "UI-EDGE-05: Recorded HAR Replay for Catalog Happy Path @regression @mock",
-      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1052
-    },
-    {
-      "id": "UI_CART_04",
-      "title": "UI_CART_04: Cart item addition and removal dynamically recalculates item count and order total @regression",
-      "file": "playwright-e2e.Checkout.Test_006_CartQuantityAdjustment.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 7591
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 37
-    },
-    {
-      "id": "API_AUTHZ_32",
-      "title": "API_AUTHZ_32: POST /api/profile/upload with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 37
-    },
-    {
-      "id": "SEC-HDR-01",
-      "title": "SEC-HDR-01: API responses include X-Content-Type-Options: nosniff @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 17
-    },
-    {
-      "id": "UI-EDGE-02",
-      "title": "UI-EDGE-02: Checkout 500 Failure Resilience and Retry @regression @mock",
-      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 9380
-    },
-    {
-      "id": "A11Y_04",
-      "title": "A11Y_04: Text Color Contrast Scan Failure @regression @chaos @a11y",
-      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3040
-    },
-    {
-      "id": "API_VAL_16",
-      "title": "API_VAL_16: GET /api/books?search= handles special punctuation and regex metacharacters @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 11
-    },
-    {
-      "id": "API_REF_02",
-      "title": "API_REF_02: Refresh Token Issuance @smoke @regression",
-      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 202
-    },
-    {
-      "id": "UI_REF_01",
-      "title": "UI_REF_01: Transparent Client Request Retry @regression",
-      "file": "playwright-e2e.Refresh.Test_006_JwtRefreshValidation.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10528
-    },
-    {
-      "id": "TC-CONC-001",
-      "title": "TC-CONC-001: Concurrent buyers competing for final stock unit (stock = 1) results in exactly one 200 OK and one 409 Conflict @smoke @regression @chaos",
-      "file": "playwright-e2e.Checkout.Test_007_ConcurrentStockRaceCondition.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 3724
-    },
-    {
-      "id": "API_AUTHZ_14",
-      "title": "API_AUTHZ_14: DELETE /api/cart/:bookId with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 19
-    },
-    {
-      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Standard page 2 (page=2, limit=5) @regression",
-      "title": "Testcase 3: Pagination: Standard page 2 (page=2, limit=5) @regression",
-      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 105
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 48
-    },
-    {
-      "id": "SEC-INJ-06",
-      "title": "SEC-INJ-06: Reflected XSS payload in search query parameter is not executed by browser @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 656
-    },
-    {
-      "id": "API_ORD_01",
-      "title": "API_ORD_01: Authenticate user, complete checkout via API, and verify GET /api/orders history response @smoke @regression",
-      "file": "playwright-e2e.CartAndInventory.Test_002_OrdersApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 222
-    },
-    {
-      "id": "API_AUTHZ_29",
-      "title": "API_AUTHZ_29: POST /api/profile/upload with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 52
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 3: Password Strength Indicator @regression",
-      "title": "Testcase 3: Password Strength Indicator @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1717
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
-      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 179
-    },
-    {
-      "id": "SEC-CSRF-03",
-      "title": "SEC-CSRF-03: Finding — x-bypass-rate-limit skips CSRF verification without enforce header @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 136
-    },
-    {
-      "id": "UI_UPL_04",
-      "title": "UI_UPL_04: Upload Chaos Failure Recovery @regression @chaos",
-      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2971
-    },
-    {
-      "id": "VIS_REG_04",
-      "title": "VIS_REG_04: Book Cover Blur Filter Assertion @regression @chaos",
-      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1300
-    },
-    {
-      "id": "SEC-HDR-06",
-      "title": "SEC-HDR-06: Frontend SPA enforces Content-Security-Policy @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 17
-    },
-    {
-      "id": "SEC-AUTH-01",
-      "title": "SEC-AUTH-01: alg: none token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 67
-    },
-    {
-      "id": "UI-RESP-04",
-      "title": "UI-RESP-04: Mobile menu opens and shows every nav link @responsive @regression",
-      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 833
-    },
-    {
-      "id": "SEC-LEAK-01",
-      "title": "SEC-LEAK-01: Non-existent routes return 404 without internal file paths or stack traces @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 46
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject missing username @regression",
-      "title": "Testcase 2: Negative: POST /api/register should reject missing username @regression",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 45
+      "durationMs": 181
     },
     {
       "id": "SEC-INJ-02",
@@ -1954,23 +778,1199 @@
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 90
+      "durationMs": 42
     },
     {
-      "id": "API_VAL_09",
-      "title": "API_VAL_09: POST /api/cart rejects non-existent bookId with 404 @regression",
-      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 3: Login Validation Errors @regression",
+      "title": "Testcase 3: Login Validation Errors @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2659
+    },
+    {
+      "id": "API_COV_03",
+      "title": "API_COV_03: Remove non-existent item from cart returns 404 @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 194
+    },
+    {
+      "id": "VIS_REG_02",
+      "title": "VIS_REG_02: Chaos-Enabled Catalog Pixel Diff @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2441
+    },
+    {
+      "id": "WS_EVENT_01",
+      "title": "WS_EVENT_01: Broadcasted Event Reception @smoke @regression",
+      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1731
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 54
+    },
+    {
+      "id": "UI_STYLE_02",
+      "title": "UI_STYLE_02: Catalog Grid Layout Responsiveness @regression",
+      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1613
+    },
+    {
+      "id": "API_AUTHZ_12",
+      "title": "API_AUTHZ_12: DELETE /api/cart with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "API_AUTHZ_25",
+      "title": "API_AUTHZ_25: GET /api/profile with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
       "durationMs": 128
     },
     {
-      "id": "SEC-HDR-03",
-      "title": "SEC-HDR-03: API responses include Referrer-Policy header @security @owasp-api8",
+      "id": "API_AUTHZ_29",
+      "title": "API_AUTHZ_29: POST /api/profile/upload with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 47
+    },
+    {
+      "id": "VIS_REG_03",
+      "title": "VIS_REG_03: Book Card Border Color Assertion @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1497
+    },
+    {
+      "id": "VIS_REG_06",
+      "title": "VIS_REG_06: Price Tag Rotation Assertion @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1472
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.2: OS command payload '| whoami' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.2: OS command payload '| whoami' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 72
+    },
+    {
+      "id": "API_COV_07",
+      "title": "API_COV_07: GET /api/metrics returns diagnostics payload matching schema without sensitive data @regression",
+      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 36
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject empty username @regression",
+      "title": "Testcase 2: Negative: POST /api/register should reject empty username @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 112
+    },
+    {
+      "id": "UI_REF_01",
+      "title": "UI_REF_01: Transparent Client Request Retry @regression",
+      "file": "playwright-e2e.Refresh.Test_006_JwtRefreshValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 10823
+    },
+    {
+      "id": "API_REF_03",
+      "title": "API_REF_03: Silent Token Refresh @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 210
+    },
+    {
+      "id": "API_COV_10",
+      "title": "API_COV_10: POST /api/test/books/:id/stock updates book inventory in test mode @regression",
+      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 34
+    },
+    {
+      "id": "UI-EDGE-03",
+      "title": "UI-EDGE-03: Slow Response Loading Indicator and Settle @regression @mock",
+      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2324
+    },
+    {
+      "id": "API_INV_01",
+      "title": "API_INV_01: Trigger inventory report @smoke @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_001_CartAndInventoryApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 37
+    },
+    {
+      "id": "API_CHAOS_01",
+      "title": "API_CHAOS_01: Inject checkout failures @smoke @regression @chaos",
+      "file": "playwright-e2e.ChaosAndTesting.Test_001_ChaosAndTestingApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 266
+    },
+    {
+      "id": "API_COV_06",
+      "title": "API_COV_06: Token revocation check after logout @regression @security",
+      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 301
+    },
+    {
+      "id": "SEC-UPL-01",
+      "title": "SEC-UPL-01: Executable script disguised with .png extension is rejected or flagged @security @owasp-api4 @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 144
+    },
+    {
+      "id": "API_AUTHZ_05",
+      "title": "API_AUTHZ_05: POST /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "UI_WIZ_03",
+      "title": "UI_WIZ_03: Wizard Back Step History preservation @regression",
+      "file": "playwright-e2e.Checkout.Test_004_CheckoutWizardValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5456
+    },
+    {
+      "id": "VIS_REG_04",
+      "title": "VIS_REG_04: Book Cover Blur Filter Assertion @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1575
+    },
+    {
+      "id": "API_AUTHZ_22",
+      "title": "API_AUTHZ_22: GET /api/orders with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13
+    },
+    {
+      "id": "API_COV_02",
+      "title": "API_COV_02: Clear entire cart and verify cart is empty @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 200
+    },
+    {
+      "id": "API_AUTHZ_28",
+      "title": "API_AUTHZ_28: GET /api/profile with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 95
+    },
+    {
+      "id": "API_AUTHZ_04",
+      "title": "API_AUTHZ_04: GET /api/cart with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13
+    },
+    {
+      "id": "SEC-HDR-09",
+      "title": "SEC-HDR-09: Trusted frontend origin receives valid CORS headers @security @owasp-api8",
       "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
       "status": "passed",
       "retries": 0,
+      "durationMs": 10
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Exceeding total pages (page=9999, limit=10) @regression",
+      "title": "Testcase 3: Pagination: Exceeding total pages (page=9999, limit=10) @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 45
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 8: Negative: POST /api/login should reject incorrect password @regression",
+      "title": "Testcase 8: Negative: POST /api/login should reject incorrect password @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 211
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.1: OS command payload '; cat /etc/passwd |' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.1: OS command payload '; cat /etc/passwd |' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 42
+    },
+    {
+      "id": "SEC-AUTH-04",
+      "title": "SEC-AUTH-04: Token reuse after logout rejected or flagged as stateless finding @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 168
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.4: OS command payload '`id`' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.4: OS command payload '`id`' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 64
+    },
+    {
+      "id": "API_SAN_01",
+      "title": "API_SAN_01: Concurrent sessions maintain 100% data isolation for cart and user state @smoke @regression @sandboxing",
+      "file": "playwright-e2e.ChaosAndTesting.Test_003_SessionSandboxingApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 327
+    },
+    {
+      "id": "API_UPL_01",
+      "title": "API_UPL_01: Unauthorized Session Check @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_TokenRefreshAndProfileApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 91
+    },
+    {
+      "id": "UI_STYLE_03",
+      "title": "UI_STYLE_03: Hover Animation CSS Verification @regression",
+      "file": "playwright-e2e.Styling.Test_009_UIStyleAndLayoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1709
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject missing password @regression",
+      "title": "Testcase 2: Negative: POST /api/register should reject missing password @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 110
+    },
+    {
+      "id": "UI_CHECK_01",
+      "title": "UI_CHECK_01: Checkout Form Validation @regression",
+      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5552
+    },
+    {
+      "id": "API_AUTHZ_09",
+      "title": "API_AUTHZ_09: DELETE /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 9
+    },
+    {
+      "id": "API_WS_02",
+      "title": "API_WS_02: Socket.IO event payload shape validation for bookstore-event @regression",
+      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3869
+    },
+    {
+      "id": "SEC-HDR-07",
+      "title": "SEC-HDR-07: Authentication session cookies have HttpOnly and SameSite flags @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 223
+    },
+    {
+      "id": "UI-RESP-01",
+      "title": "UI-RESP-01: Catalog layout at desktop 1440x900 @responsive @regression",
+      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1182
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts::Testcase 1: Register New User @smoke @regression",
+      "title": "Testcase 1: Register New User @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2648
+    },
+    {
+      "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
+      "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
+      "file": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 20632
+    },
+    {
+      "id": "VIS_REG_07",
+      "title": "VIS_REG_07: Checkout Button Margin Shift @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3139
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle SQL injection pattern in username without server error or sensitive leakage @regression",
+      "title": "Testcase 11: Security: POST /api/login should handle SQL injection pattern in username without server error or sensitive leakage @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 122
+    },
+    {
+      "id": "VIS_REG_08",
+      "title": "VIS_REG_08: Book Card Text Line Height Chaos @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1562
+    },
+    {
+      "id": "SEC-UPL-05",
+      "title": "SEC-UPL-05: Non-image extension (.txt) is rejected by upload endpoint @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 138
+    },
+    {
+      "id": "SEC-HDR-06",
+      "title": "SEC-HDR-06: Frontend SPA enforces Content-Security-Policy @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "API_AUTHZ_15",
+      "title": "API_AUTHZ_15: DELETE /api/cart/:bookId with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "SEC-LEAK-02",
+      "title": "SEC-LEAK-02: 500 error responses induced via chaos do not leak internal stack traces @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 36
+    },
+    {
+      "id": "UI_AUTH_06",
+      "title": "UI_AUTH_06: Direct unauthenticated navigation to protected routes redirects to Login @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_003_ProtectedRouteGuard.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3412
+    },
+    {
+      "id": "API_VAL_15",
+      "title": "API_VAL_15: GET /api/books?search= handles very long query without 500 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 31
+    },
+    {
+      "id": "API_VIS_01",
+      "title": "API_VIS_01: Toggle visualChaos Config via API @smoke @regression @chaos",
+      "file": "playwright-e2e.ChaosAndTesting.Test_002_VisualChaosApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 23
+    },
+    {
+      "id": "API_AUTHZ_17",
+      "title": "API_AUTHZ_17: POST /api/checkout/process with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13
+    },
+    {
+      "id": "API_AUTHZ_07",
+      "title": "API_AUTHZ_07: POST /api/cart with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 36
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject missing password @regression",
+      "title": "Testcase 9: Negative: POST /api/login should reject missing password @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 131
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 3: Negative: POST /api/register should reject duplicate usernames @smoke @regression",
+      "title": "Testcase 3: Negative: POST /api/register should reject duplicate usernames @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 96
+    },
+    {
+      "id": "API_AUTHZ_01",
+      "title": "API_AUTHZ_01: GET /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 11
+    },
+    {
+      "id": "UI_CART_03",
+      "title": "UI_CART_03: User Cart Isolation @regression",
+      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14309
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle SQL injection pattern in username without server error or sensitive leakage @regression",
+      "title": "Testcase 5: Security: POST /api/register should handle SQL injection pattern in username without server error or sensitive leakage @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 95
+    },
+    {
+      "id": "SEC-AUTH-03",
+      "title": "SEC-AUTH-03: Tampered payload with retained valid signature rejected @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 162
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Minimum limit (page=1, limit=1) @regression",
+      "title": "Testcase 3: Pagination: Minimum limit (page=1, limit=1) @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 51
+    },
+    {
+      "id": "API_AUTHZ_14",
+      "title": "API_AUTHZ_14: DELETE /api/cart/:bookId with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 12
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 198
+    },
+    {
+      "id": "SEC-INJ-06",
+      "title": "SEC-INJ-06: Reflected XSS payload in search query parameter is not executed by browser @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 811
+    },
+    {
+      "id": "API_AUTHZ_30",
+      "title": "API_AUTHZ_30: POST /api/profile/upload with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 42
+    },
+    {
+      "id": "SEC-UPL-04",
+      "title": "SEC-UPL-04: Path traversal in uploaded filename is sanitized @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 129
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 51
+    },
+    {
+      "id": "UI-PERF-02",
+      "title": "UI-PERF-02: Cart and checkout meet Web Vitals budgets @perf-ui @regression",
+      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3532
+    },
+    {
+      "id": "API_ERR_01",
+      "title": "API_ERR_01: Error envelope schema consistency and internal stack leakage prevention @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_004_CheckoutConcurrencyApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 51
+    },
+    {
+      "id": "SEC-HDR-04",
+      "title": "SEC-HDR-04: X-Powered-By header is stripped from API responses @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "SEC-CSRF-01",
+      "title": "SEC-CSRF-01: State-changing POST rejected with 403 when x-enforce-csrf is active and token is missing @security @owasp-a01",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 121
+    },
+    {
+      "id": "API_AUTHZ_19",
+      "title": "API_AUTHZ_19: POST /api/checkout/process with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "UI-PERF-03",
+      "title": "UI-PERF-03: Late-inserted content pushes CLS over budget @perf-ui @regression",
+      "file": "playwright-e2e.Performance.Test_001_CoreWebVitalsBudgets.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1033
+    },
+    {
+      "id": "WS_EVENT_02",
+      "title": "WS_EVENT_02: Hot-Toast Alert Trigger @regression",
+      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4533
+    },
+    {
+      "id": "API_COV_05",
+      "title": "API_COV_05: POST /api/logout clears auth cookies @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 193
+    },
+    {
+      "id": "UI_UPL_04",
+      "title": "UI_UPL_04: Upload Chaos Failure Recovery @regression @chaos",
+      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3181
+    },
+    {
+      "id": "SEC-HDR-01",
+      "title": "SEC-HDR-01: API responses include X-Content-Type-Options: nosniff @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 19
+    },
+    {
+      "id": "WS_RESIL_01",
+      "title": "WS_RESIL_01: Automatic Connection Recovery @regression @chaos",
+      "file": "playwright-e2e.WebSockets.Test_008_WebSocketResilienceValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1469
+    },
+    {
+      "id": "SEC-RL-01",
+      "title": "SEC-RL-01: Exceeding request threshold without bypass header triggers 429 Too Many Requests @security @owasp-api4 @slow",
+      "file": "playwright-e2e.Security.Test_008_BruteForceRateLimit.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 186
+    },
+    {
+      "id": "A11Y_04",
+      "title": "A11Y_04: Text Color Contrast Scan Failure @regression @chaos @a11y",
+      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4423
+    },
+    {
+      "id": "API_AUTHZ_18",
+      "title": "API_AUTHZ_18: POST /api/checkout/process with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "API_VAL_11",
+      "title": "API_VAL_11: POST /api/cart handles SQL injection payload safely @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 181
+    },
+    {
+      "id": "UI_CAT_05",
+      "title": "UI_CAT_05: Book Detail View @smoke @regression",
+      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2085
+    },
+    {
+      "id": "SEC-AUTHZ-01",
+      "title": "SEC-AUTHZ-01: User A token cannot read User B orders @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 310
+    },
+    {
+      "id": "UI_CAT_04",
+      "title": "UI_CAT_04: Search - No Results @regression",
+      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1688
+    },
+    {
+      "id": "API_VAL_08",
+      "title": "API_VAL_08: POST /api/cart with quantity boundary handles safely @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 160
+    },
+    {
+      "id": "UI-EDGE-02",
+      "title": "UI-EDGE-02: Checkout 500 Failure Resilience and Retry @regression @mock",
+      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 8933
+    },
+    {
+      "id": "API_VAL_06",
+      "title": "API_VAL_06: POST /api/register rejects duplicate username with 409 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 143
+    },
+    {
+      "id": "SEC-AUTH-07",
+      "title": "SEC-AUTH-07: Error message parity prevents username enumeration on login @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 224
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 11: Security: POST /api/login should handle oversized username without server error or sensitive leakage @regression",
+      "title": "Testcase 11: Security: POST /api/login should handle oversized username without server error or sensitive leakage @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 165
+    },
+    {
+      "id": "UI-A11Y-03",
+      "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
+      "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 30459
+    },
+    {
+      "id": "SEC-UPL-03",
+      "title": "SEC-UPL-03: Oversize file exceeding 2MB limit is rejected with 400 or 413 @security @owasp-api4",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 207
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject empty password @regression",
+      "title": "Testcase 9: Negative: POST /api/login should reject empty password @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 146
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 149
+    },
+    {
+      "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
+      "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
+      "file": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 24930
+    },
+    {
+      "id": "API_AUTHZ_10",
+      "title": "API_AUTHZ_10: DELETE /api/cart with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "TC-CONC-001",
+      "title": "TC-CONC-001: Concurrent buyers competing for final stock unit (stock = 1) results in exactly one 200 OK and one 409 Conflict @smoke @regression @chaos",
+      "file": "playwright-e2e.Checkout.Test_007_ConcurrentStockRaceCondition.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3436
+    },
+    {
+      "id": "API_COV_04",
+      "title": "API_COV_04: Remove item from another session cart preserves isolation @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_003_CartRemovalApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 457
+    },
+    {
+      "id": "API_AUTHZ_24",
+      "title": "API_AUTHZ_24: GET /api/orders with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 22
+    },
+    {
+      "id": "SEC-LEAK-03",
+      "title": "SEC-LEAK-03: Metrics endpoint exposes operational metrics without secrets or credentials @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 45
+    },
+    {
+      "id": "UI-KBD-02",
+      "title": "UI-KBD-02: Catalog has no keyboard traps @regression @a11y",
+      "file": "playwright-e2e.A11y.Test_012_KeyboardNavigation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3907
+    },
+    {
+      "id": "TC-ASSERT-003",
+      "title": "TC-ASSERT-003: Backward compatibility for deprecated compareTwoValues wrapper @regression",
+      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 403
+    },
+    {
+      "id": "UI_PROF_01",
+      "title": "UI_PROF_01: Verify user account profile summary and avatar preview render correctly @smoke @regression",
+      "file": "playwright-e2e.Profile.Test_006_ProfileSummaryAndOrderHistory.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7812
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject missing username @regression",
+      "title": "Testcase 9: Negative: POST /api/login should reject missing username @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 147
+    },
+    {
+      "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
+      "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
+      "file": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 40523
+    },
+    {
+      "id": "API_WS_01",
+      "title": "API_WS_01: Socket.IO client connects, receives handshake, and disconnects cleanly @regression",
+      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 121
+    },
+    {
+      "id": "UI-RESP-04",
+      "title": "UI-RESP-04: Mobile menu opens and shows every nav link @responsive @regression",
+      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 877
+    },
+    {
+      "id": "VIS_REG_05",
+      "title": "VIS_REG_05: Search Bar Displacement Assertion @regression @chaos",
+      "file": "playwright-e2e.VisualRegression.Test_010_VisualRegressionChaos.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1597
+    },
+    {
+      "id": "UI_CART_04",
+      "title": "UI_CART_04: Cart item addition and removal dynamically recalculates item count and order total @regression",
+      "file": "playwright-e2e.Checkout.Test_006_CartQuantityAdjustment.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7111
+    },
+    {
+      "id": "SEC-AUTHZ-02",
+      "title": "SEC-AUTHZ-02: User A token cannot access User B profile @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 220
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject empty username @regression",
+      "title": "Testcase 9: Negative: POST /api/login should reject empty username @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 136
+    },
+    {
+      "id": "API_CART_01",
+      "title": "API_CART_01: Cart persistence after server crash @smoke @regression",
+      "file": "playwright-e2e.CartAndInventory.Test_001_CartAndInventoryApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 209
+    },
+    {
+      "id": "UI_UPL_03",
+      "title": "UI_UPL_03: File Size Limit Validation @smoke @regression",
+      "file": "playwright-e2e.Profile.Test_005_ProfilePictureUpload.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2974
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 42
+    },
+    {
+      "id": "API_VAL_12",
+      "title": "API_VAL_12: POST /api/checkout/process rejects empty cart with 400 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 188
+    },
+    {
+      "id": "API_AUTHZ_11",
+      "title": "API_AUTHZ_11: DELETE /api/cart with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "TC-ASSERT-003",
+      "title": "TC-ASSERT-003: compareTwoValues records a soft failure on mismatch @regression",
+      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 391
+    },
+    {
+      "id": "UI-EDGE-05",
+      "title": "UI-EDGE-05: Recorded HAR Replay for Catalog Happy Path @regression @mock",
+      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 953
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts::Testcase 2: Login Using Saved Session Storage @smoke @regression",
+      "title": "Testcase 2: Login Using Saved Session Storage @smoke @regression",
+      "file": "playwright-e2e.UserManagement.Test_002_LoginWithExistingUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2031
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle script tag in fullName without server error or sensitive leakage @regression",
+      "title": "Testcase 5: Security: POST /api/register should handle script tag in fullName without server error or sensitive leakage @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 80
+    },
+    {
+      "id": "UI_CART_02",
+      "title": "UI_CART_02: Remove Item from Cart @regression",
+      "file": "playwright-e2e.Checkout.Test_003_CartAndCheckoutValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 8507
+    },
+    {
+      "id": "API_WS_03",
+      "title": "API_WS_03: Chaos websocketDropRate 1.0 triggers immediate disconnection @regression @chaos",
+      "file": "playwright-e2e.Realtime.Test_001_SocketIoApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 125
+    },
+    {
+      "id": "UI-KBD-01",
+      "title": "UI-KBD-01: Login, add to cart and checkout with the keyboard only @regression @a11y",
+      "file": "playwright-e2e.A11y.Test_012_KeyboardNavigation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 9490
+    },
+    {
+      "id": "UI-EDGE-04",
+      "title": "UI-EDGE-04: Client Offline Resilience and Network Recovery @regression @mock",
+      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 976
+    },
+    {
+      "id": "API_AUTHZ_02",
+      "title": "API_AUTHZ_02: GET /api/cart with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 9
+    },
+    {
+      "id": "SEC-HDR-02",
+      "title": "SEC-HDR-02: API responses include X-Frame-Options or frame-ancestors @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "API_COV_08",
+      "title": "API_COV_08: GET /api/csrf-token returns valid CSRF token and sets psifi.x-csrf-token cookie @smoke @regression",
+      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 31
+    },
+    {
+      "id": "UI-RESP-03",
+      "title": "UI-RESP-03: Catalog layout at mobile 390x844 @responsive @regression",
+      "file": "playwright-e2e.Responsive.Test_001_ResponsiveLayouts.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 665
+    },
+    {
+      "id": "API_AUTHZ_26",
+      "title": "API_AUTHZ_26: GET /api/profile with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 153
+    },
+    {
+      "id": "API_VAL_13",
+      "title": "API_VAL_13: POST /api/checkout/process rejects missing customer names with 400 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 174
+    },
+    {
+      "id": "A11Y_01",
+      "title": "A11Y_01: Standard Accessibility Compliance @smoke @regression @a11y",
+      "file": "playwright-e2e.A11y.Test_007_A11yScanValidation.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3741
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 2: Negative: POST /api/register should reject empty password @regression",
+      "title": "Testcase 2: Negative: POST /api/register should reject empty password @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 79
+    },
+    {
+      "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 3: Pagination: Standard page 1 (page=1, limit=5) @regression",
+      "title": "Testcase 3: Pagination: Standard page 1 (page=1, limit=5) @regression",
+      "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 110
+    },
+    {
+      "id": "UI-EDGE-01",
+      "title": "UI-EDGE-01: Empty Catalog Response Handling @regression @mock",
+      "file": "playwright-e2e.EdgeStates.Test_001_MockedEdgeStates.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1083
+    },
+    {
+      "id": "UI-A11Y-01",
+      "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
+      "file": "playwright-e2e.A11y.Test_013_A11yPageCoverage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 10459
+    },
+    {
+      "id": "API_AUTHZ_20",
+      "title": "API_AUTHZ_20: POST /api/checkout/process with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 14
+    },
+    {
+      "id": "API_AUTHZ_27",
+      "title": "API_AUTHZ_27: GET /api/profile with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 96
+    },
+    {
+      "id": "API_AUTHZ_13",
+      "title": "API_AUTHZ_13: DELETE /api/cart/:bookId with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
       "durationMs": 15
+    },
+    {
+      "id": "TC-ASSERT-002",
+      "title": "TC-ASSERT-002: Locator verification helpers with polling and structured logging @regression",
+      "file": "playwright-e2e.Diagnostic.Test_011_DiagnosticAssertionEngine.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1792
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 6: Security: POST /api/register should reject unsupported content type @regression",
+      "title": "Testcase 6: Security: POST /api/register should reject unsupported content type @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 31
+    },
+    {
+      "id": "API_AUTHZ_32",
+      "title": "API_AUTHZ_32: POST /api/profile/upload with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 55
+    },
+    {
+      "id": "UI_CAT_03",
+      "title": "UI_CAT_03: Search Filtering @regression",
+      "file": "playwright-e2e.BookCatalog.Test_002_SearchAndDetailCatalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2000
+    },
+    {
+      "id": "API_VAL_01",
+      "title": "API_VAL_01: POST /api/register rejects empty fields with 400 @regression",
+      "file": "playwright-e2e.Validation.Test_001_InputValidationApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 18
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 5: Security: POST /api/register should handle oversized username without server error or sensitive leakage @regression",
+      "title": "Testcase 5: Security: POST /api/register should handle oversized username without server error or sensitive leakage @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 110
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 9: Negative: POST /api/login should reject unregistered user @regression",
+      "title": "Testcase 9: Negative: POST /api/login should reject unregistered user @regression",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 162
     }
   ]
 }
