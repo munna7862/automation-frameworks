@@ -1,448 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "50985542763",
+  "runId": "50988362229",
   "runAttempt": 1,
   "workflow": "Nightly Regression Suite",
   "project": "all",
   "targetEnv": "DOCKER",
-  "commit": "ff04192",
+  "commit": "f16bcce",
   "branch": "main",
   "event": "workflow_dispatch",
   "framework": "playwright",
-  "startedAt": "2026-12-22T05:58:10.688Z",
-  "durationMs": 5108,
+  "startedAt": "2026-12-22T06:16:07.878Z",
+  "durationMs": 5172,
   "tests": [
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 53
-    },
     {
       "id": "API_AUTHZ_21",
       "title": "API_AUTHZ_21: GET /api/orders with none token -> 401 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 18
-    },
-    {
-      "id": "API_AUTHZ_02",
-      "title": "API_AUTHZ_02: GET /api/cart with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 108
-    },
-    {
-      "id": "SEC-AUTH-03",
-      "title": "SEC-AUTH-03: Tampered payload with retained valid signature rejected @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 93
-    },
-    {
-      "id": "API_AUTHZ_20",
-      "title": "API_AUTHZ_20: POST /api/checkout/process with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 21
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 34
-    },
-    {
-      "id": "API_AUTHZ_32",
-      "title": "API_AUTHZ_32: POST /api/profile/upload with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 48
-    },
-    {
-      "id": "API_AUTHZ_26",
-      "title": "API_AUTHZ_26: GET /api/profile with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 22
-    },
-    {
-      "id": "API_AUTHZ_23",
-      "title": "API_AUTHZ_23: GET /api/orders with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "SEC-HDR-09",
-      "title": "SEC-HDR-09: Trusted frontend origin receives valid CORS headers @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 16
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 30
-    },
-    {
-      "id": "API_AUTHZ_05",
-      "title": "API_AUTHZ_05: POST /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 32
-    },
-    {
-      "id": "SEC-LEAK-01",
-      "title": "SEC-LEAK-01: Non-existent routes return 404 without internal file paths or stack traces @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 51
-    },
-    {
-      "id": "API_AUTHZ_14",
-      "title": "API_AUTHZ_14: DELETE /api/cart/:bookId with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "API_AUTHZ_24",
-      "title": "API_AUTHZ_24: GET /api/orders with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 21
-    },
-    {
-      "id": "SEC-AUTH-01",
-      "title": "SEC-AUTH-01: alg: none token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 32
-    },
-    {
-      "id": "SEC-AUTHZ-01",
-      "title": "SEC-AUTHZ-01: User A token cannot read User B orders @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 198
-    },
-    {
-      "id": "API_AUTHZ_01",
-      "title": "API_AUTHZ_01: GET /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 105
-    },
-    {
-      "id": "API_AUTHZ_25",
-      "title": "API_AUTHZ_25: GET /api/profile with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 37
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 49
-    },
-    {
-      "id": "SEC-AUTH-05",
-      "title": "SEC-AUTH-05: Refresh-token rotation prevents reuse of expired or already consumed refresh token @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 100
-    },
-    {
-      "id": "SEC-HDR-03",
-      "title": "SEC-HDR-03: API responses include Referrer-Policy header @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 55
-    },
-    {
-      "id": "SEC-AUTH-04",
-      "title": "SEC-AUTH-04: Token reuse after logout rejected or flagged as stateless finding @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 99
-    },
-    {
-      "id": "API_AUTHZ_06",
-      "title": "API_AUTHZ_06: POST /api/cart with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 28
-    },
-    {
-      "id": "API_AUTHZ_29",
-      "title": "API_AUTHZ_29: POST /api/profile/upload with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 33
-    },
-    {
-      "id": "API_AUTHZ_18",
-      "title": "API_AUTHZ_18: POST /api/checkout/process with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 40
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.2: Path traversal in book ID '..\\..\\..\\windows\\win.ini' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.2: Path traversal in book ID '..\\..\\..\\windows\\win.ini' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 63
-    },
-    {
-      "id": "SEC-AUTH-06",
-      "title": "SEC-AUTH-06: Plaintext password is never echoed in auth and profile responses @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 131
-    },
-    {
-      "id": "SEC-INJ-06",
-      "title": "SEC-INJ-06: Reflected XSS payload in search query parameter is not executed by browser @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1058
-    },
-    {
-      "id": "API_AUTHZ_04",
-      "title": "API_AUTHZ_04: GET /api/cart with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 37
-    },
-    {
-      "id": "SEC-INJ-05",
-      "title": "SEC-INJ-05: Stored XSS payload in user profile does not execute script in DOM @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2218
-    },
-    {
-      "id": "SEC-UPL-01",
-      "title": "SEC-UPL-01: Executable script disguised with .png extension is rejected or flagged @security @owasp-api4 @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 135
-    },
-    {
-      "id": "SEC-RL-01",
-      "title": "SEC-RL-01: Exceeding request threshold without bypass header triggers 429 Too Many Requests @security @owasp-api4 @slow",
-      "file": "playwright-e2e.Security.Test_008_BruteForceRateLimit.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 121
-    },
-    {
-      "id": "API_AUTHZ_11",
-      "title": "API_AUTHZ_11: DELETE /api/cart with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 28
-    },
-    {
-      "id": "API_COV_06",
-      "title": "API_COV_06: Token revocation check after logout @regression @security",
-      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 169
-    },
-    {
-      "id": "SEC-HDR-08",
-      "title": "SEC-HDR-08: Untrusted CORS origin is not reflected in Access-Control-Allow-Origin @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 10
-    },
-    {
-      "id": "SEC-AUTHZ-05",
-      "title": "SEC-AUTHZ-05: Mass assignment of administrative role during registration is rejected or ignored @security @owasp-api3",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 77
-    },
-    {
-      "id": "SEC-INJ-02",
-      "title": "SEC-INJ-02: NoSQL operator injection in authentication payload is rejected @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 32
-    },
-    {
-      "id": "SEC-AUTH-02",
-      "title": "SEC-AUTH-02: Tampered kid header token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 26
-    },
-    {
-      "id": "SEC-CSRF-02",
-      "title": "SEC-CSRF-02: State-changing POST accepted when valid CSRF token is provided @security @owasp-a01",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 178
-    },
-    {
-      "id": "SEC-UPL-04",
-      "title": "SEC-UPL-04: Path traversal in uploaded filename is sanitized @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 167
-    },
-    {
-      "id": "SEC-UPL-02",
-      "title": "SEC-UPL-02: SVG containing embedded script is rejected or sanitized @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 145
-    },
-    {
-      "id": "SEC-CSRF-03",
-      "title": "SEC-CSRF-03: Finding — x-bypass-rate-limit skips CSRF verification without enforce header @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 131
-    },
-    {
-      "id": "SEC-HDR-05",
-      "title": "SEC-HDR-05: Strict-Transport-Security enforced on HTTPS staging @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "skipped",
-      "retries": 0,
-      "durationMs": 13
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 31
-    },
-    {
-      "id": "SEC-HDR-02",
-      "title": "SEC-HDR-02: API responses include X-Frame-Options or frame-ancestors @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 40
-    },
-    {
-      "id": "SEC-AUTHZ-03",
-      "title": "SEC-AUTHZ-03: User A token cannot access or clear User B cart items @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 141
-    },
-    {
-      "id": "API_AUTHZ_07",
-      "title": "API_AUTHZ_07: POST /api/cart with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 25
-    },
-    {
-      "id": "API_AUTHZ_16",
-      "title": "API_AUTHZ_16: DELETE /api/cart/:bookId with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 49
-    },
-    {
-      "id": "API_AUTHZ_03",
-      "title": "API_AUTHZ_03: GET /api/cart with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 127
-    },
-    {
-      "id": "API_AUTHZ_09",
-      "title": "API_AUTHZ_09: DELETE /api/cart with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 32
-    },
-    {
-      "id": "SEC-HDR-04",
-      "title": "SEC-HDR-04: X-Powered-By header is stripped from API responses @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 19
-    },
-    {
-      "id": "API_AUTHZ_28",
-      "title": "API_AUTHZ_28: GET /api/profile with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 19
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
-      "title": "SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 43
+      "durationMs": 17
     },
     {
       "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.1: OS command payload '; cat /etc/passwd |' returns safe response without shell leakage @security @owasp-a03",
@@ -450,7 +26,63 @@
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 38
+      "durationMs": 56
+    },
+    {
+      "id": "SEC-LEAK-01",
+      "title": "SEC-LEAK-01: Non-existent routes return 404 without internal file paths or stack traces @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 23
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.1: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 32
+    },
+    {
+      "id": "API_AUTHZ_11",
+      "title": "API_AUTHZ_11: DELETE /api/cart with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 36
+    },
+    {
+      "id": "API_AUTHZ_02",
+      "title": "API_AUTHZ_02: GET /api/cart with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 64
+    },
+    {
+      "id": "API_AUTHZ_12",
+      "title": "API_AUTHZ_12: DELETE /api/cart with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 24
+    },
+    {
+      "id": "SEC-CSRF-02",
+      "title": "SEC-CSRF-02: State-changing POST accepted when valid CSRF token is provided @security @owasp-a01",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 122
+    },
+    {
+      "id": "API_AUTHZ_29",
+      "title": "API_AUTHZ_29: POST /api/profile/upload with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 57
     },
     {
       "id": "SEC-UPL-03",
@@ -458,15 +90,23 @@
       "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 186
+      "durationMs": 104
     },
     {
-      "id": "SEC-CSRF-01",
-      "title": "SEC-CSRF-01: State-changing POST rejected with 403 when x-enforce-csrf is active and token is missing @security @owasp-a01",
-      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "id": "SEC-AUTHZ-01",
+      "title": "SEC-AUTHZ-01: User A token cannot read User B orders @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 120
+      "durationMs": 298
+    },
+    {
+      "id": "SEC-HDR-04",
+      "title": "SEC-HDR-04: X-Powered-By header is stripped from API responses @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 9
     },
     {
       "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.2: OS command payload '| whoami' returns safe response without shell leakage @security @owasp-a03",
@@ -474,7 +114,151 @@
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 31
+      "durationMs": 57
+    },
+    {
+      "id": "SEC-RL-01",
+      "title": "SEC-RL-01: Exceeding request threshold without bypass header triggers 429 Too Many Requests @security @owasp-api4 @slow",
+      "file": "playwright-e2e.Security.Test_008_BruteForceRateLimit.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 104
+    },
+    {
+      "id": "API_AUTHZ_23",
+      "title": "API_AUTHZ_23: GET /api/orders with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 61
+    },
+    {
+      "id": "SEC-HDR-02",
+      "title": "SEC-HDR-02: API responses include X-Frame-Options or frame-ancestors @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13
+    },
+    {
+      "id": "API_AUTHZ_06",
+      "title": "API_AUTHZ_06: POST /api/cart with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 30
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.1: Path traversal in book ID '../../../../etc/passwd' is rejected without file leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 30
+    },
+    {
+      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
+      "title": "authenticate seed user and cache storage state",
+      "file": "playwright-e2e.auth.setup.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1006
+    },
+    {
+      "id": "API_AUTHZ_08",
+      "title": "API_AUTHZ_08: POST /api/cart with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 44
+    },
+    {
+      "id": "SEC-AUTH-07",
+      "title": "SEC-AUTH-07: Error message parity prevents username enumeration on login @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 196
+    },
+    {
+      "id": "API_AUTHZ_22",
+      "title": "API_AUTHZ_22: GET /api/orders with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 51
+    },
+    {
+      "id": "API_AUTHZ_26",
+      "title": "API_AUTHZ_26: GET /api/profile with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 16
+    },
+    {
+      "id": "API_AUTHZ_13",
+      "title": "API_AUTHZ_13: DELETE /api/cart/:bookId with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 32
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.3: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 63
+    },
+    {
+      "id": "API_AUTHZ_09",
+      "title": "API_AUTHZ_09: DELETE /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 22
+    },
+    {
+      "id": "SEC-HDR-07",
+      "title": "SEC-HDR-07: Authentication session cookies have HttpOnly and SameSite flags @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 182
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.2: Path traversal in book ID '..\\..\\..\\windows\\win.ini' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.2: Path traversal in book ID '..\\..\\..\\windows\\win.ini' is rejected without file leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 24
+    },
+    {
+      "id": "SEC-AUTH-02",
+      "title": "SEC-AUTH-02: Tampered kid header token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 94
+    },
+    {
+      "id": "API_AUTHZ_10",
+      "title": "API_AUTHZ_10: DELETE /api/cart with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 22
+    },
+    {
+      "id": "SEC-AUTH-06",
+      "title": "SEC-AUTH-06: Plaintext password is never echoed in auth and profile responses @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 223
     },
     {
       "id": "SEC-AUTHZ-02",
@@ -482,23 +266,7 @@
       "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 125
-    },
-    {
-      "id": "API_AUTHZ_27",
-      "title": "API_AUTHZ_27: GET /api/profile with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 31
-    },
-    {
-      "id": "API_AUTHZ_17",
-      "title": "API_AUTHZ_17: POST /api/checkout/process with none token -> 401 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 43
+      "durationMs": 227
     },
     {
       "id": "API_AUTHZ_19",
@@ -509,36 +277,28 @@
       "durationMs": 22
     },
     {
-      "id": "API_AUTHZ_08",
-      "title": "API_AUTHZ_08: POST /api/cart with wrongSignature token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
-      "title": "SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "id": "SEC-INJ-02",
+      "title": "SEC-INJ-02: NoSQL operator injection in authentication payload is rejected @security @owasp-a03",
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 52
+      "durationMs": 34
     },
     {
-      "id": "API_AUTHZ_10",
-      "title": "API_AUTHZ_10: DELETE /api/cart with malformed token -> 403 @regression @security",
+      "id": "SEC-CSRF-03",
+      "title": "SEC-CSRF-03: Finding — x-bypass-rate-limit skips CSRF verification without enforce header @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 88
+    },
+    {
+      "id": "API_AUTHZ_18",
+      "title": "API_AUTHZ_18: POST /api/checkout/process with malformed token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 36
-    },
-    {
-      "id": "API_AUTHZ_30",
-      "title": "API_AUTHZ_30: POST /api/profile/upload with malformed token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 24
+      "durationMs": 50
     },
     {
       "id": "SEC-LEAK-03",
@@ -546,15 +306,31 @@
       "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 57
+      "durationMs": 32
     },
     {
-      "id": "SEC-HDR-07",
-      "title": "SEC-HDR-07: Authentication session cookies have HttpOnly and SameSite flags @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.2: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 185
+      "durationMs": 51
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.3: OS command payload '& dir' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 55
+    },
+    {
+      "id": "SEC-AUTHZ-05",
+      "title": "SEC-AUTHZ-05: Mass assignment of administrative role during registration is rejected or ignored @security @owasp-api3",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 86
     },
     {
       "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.4: OS command payload '`id`' returns safe response without shell leakage @security @owasp-a03",
@@ -562,63 +338,47 @@
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 33
+      "durationMs": 23
     },
     {
-      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
-      "title": "SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
-      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 39
-    },
-    {
-      "id": "SEC-LEAK-02",
-      "title": "SEC-LEAK-02: 500 error responses induced via chaos do not leak internal stack traces @security @owasp-api8",
-      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 65
-    },
-    {
-      "id": "API_AUTHZ_31",
-      "title": "API_AUTHZ_31: POST /api/profile/upload with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 39
-    },
-    {
-      "id": "API_AUTHZ_15",
-      "title": "API_AUTHZ_15: DELETE /api/cart/:bookId with expired token -> 403 @regression @security",
-      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 27
-    },
-    {
-      "id": "API_AUTHZ_13",
-      "title": "API_AUTHZ_13: DELETE /api/cart/:bookId with none token -> 401 @regression @security",
+      "id": "API_AUTHZ_24",
+      "title": "API_AUTHZ_24: GET /api/orders with wrongSignature token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
       "durationMs": 30
     },
     {
-      "id": "SEC-AUTHZ-04",
-      "title": "SEC-AUTHZ-04: Spoofing x-test-session-id to another user session does not leak data @security @owasp-api1",
-      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 114
-    },
-    {
-      "id": "API_AUTHZ_22",
-      "title": "API_AUTHZ_22: GET /api/orders with malformed token -> 403 @regression @security",
+      "id": "API_AUTHZ_04",
+      "title": "API_AUTHZ_04: GET /api/cart with wrongSignature token -> 403 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 30
+      "durationMs": 34
+    },
+    {
+      "id": "API_AUTHZ_16",
+      "title": "API_AUTHZ_16: DELETE /api/cart/:bookId with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 76
+    },
+    {
+      "id": "SEC-UPL-01",
+      "title": "SEC-UPL-01: Executable script disguised with .png extension is rejected or flagged @security @owasp-api4 @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 112
+    },
+    {
+      "id": "SEC-AUTH-01",
+      "title": "SEC-AUTH-01: alg: none token rejected on protected endpoints @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 69
     },
     {
       "id": "SEC-HDR-06",
@@ -626,15 +386,87 @@
       "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 20
+      "durationMs": 10
     },
     {
-      "id": "SEC-AUTH-07",
-      "title": "SEC-AUTH-07: Error message parity prevents username enumeration on login @security @owasp-api2 @owasp-a07",
-      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "id": "SEC-AUTHZ-04",
+      "title": "SEC-AUTHZ-04: Spoofing x-test-session-id to another user session does not leak data @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 131
+      "durationMs": 134
+    },
+    {
+      "id": "API_AUTHZ_05",
+      "title": "API_AUTHZ_05: POST /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 43
+    },
+    {
+      "id": "SEC-HDR-03",
+      "title": "SEC-HDR-03: API responses include Referrer-Policy header @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 10
+    },
+    {
+      "id": "SEC-UPL-02",
+      "title": "SEC-UPL-02: SVG containing embedded script is rejected or sanitized @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 98
+    },
+    {
+      "id": "API_AUTHZ_32",
+      "title": "API_AUTHZ_32: POST /api/profile/upload with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 70
+    },
+    {
+      "id": "API_AUTHZ_27",
+      "title": "API_AUTHZ_27: GET /api/profile with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 60
+    },
+    {
+      "id": "SEC-INJ-05",
+      "title": "SEC-INJ-05: Stored XSS payload in user profile does not execute script in DOM @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2272
+    },
+    {
+      "id": "API_COV_06",
+      "title": "API_COV_06: Token revocation check after logout @regression @security",
+      "file": "playwright-e2e.UserManagement.Test_003_LogoutApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 126
+    },
+    {
+      "id": "API_AUTHZ_20",
+      "title": "API_AUTHZ_20: POST /api/checkout/process with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 37
+    },
+    {
+      "id": "SEC-INJ-06",
+      "title": "SEC-INJ-06: Reflected XSS payload in search query parameter is not executed by browser @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_001_StoredXss.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 957
     },
     {
       "id": "SEC-UPL-05",
@@ -642,23 +474,119 @@
       "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 95
+      "durationMs": 89
     },
     {
-      "id": "API_AUTHZ_12",
-      "title": "API_AUTHZ_12: DELETE /api/cart with wrongSignature token -> 403 @regression @security",
+      "id": "API_AUTHZ_03",
+      "title": "API_AUTHZ_03: GET /api/cart with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 115
+    },
+    {
+      "id": "SEC-UPL-04",
+      "title": "SEC-UPL-04: Path traversal in uploaded filename is sanitized @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_005_AvatarUploadSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 90
+    },
+    {
+      "id": "API_AUTHZ_17",
+      "title": "API_AUTHZ_17: POST /api/checkout/process with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 50
+    },
+    {
+      "id": "API_AUTHZ_31",
+      "title": "API_AUTHZ_31: POST /api/profile/upload with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 42
+    },
+    {
+      "id": "API_AUTHZ_15",
+      "title": "API_AUTHZ_15: DELETE /api/cart/:bookId with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 50
+    },
+    {
+      "id": "API_AUTHZ_28",
+      "title": "API_AUTHZ_28: GET /api/profile with wrongSignature token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 22
+    },
+    {
+      "id": "SEC-HDR-09",
+      "title": "SEC-HDR-09: Trusted frontend origin receives valid CORS headers @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 17
+    },
+    {
+      "id": "API_AUTHZ_07",
+      "title": "API_AUTHZ_07: POST /api/cart with expired token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 48
+    },
+    {
+      "id": "API_AUTHZ_25",
+      "title": "API_AUTHZ_25: GET /api/profile with none token -> 401 @regression @security",
       "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
       "durationMs": 23
     },
     {
-      "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
-      "title": "authenticate seed user and cache storage state",
-      "file": "playwright-e2e.auth.setup.ts",
+      "id": "API_AUTHZ_14",
+      "title": "API_AUTHZ_14: DELETE /api/cart/:bookId with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 925
+      "durationMs": 31
+    },
+    {
+      "id": "SEC-AUTHZ-03",
+      "title": "SEC-AUTHZ-03: User A token cannot access or clear User B cart items @security @owasp-api1",
+      "file": "playwright-e2e.Security.Test_003_ObjectLevelAuthorization.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 215
+    },
+    {
+      "id": "SEC-CSRF-01",
+      "title": "SEC-CSRF-01: State-changing POST rejected with 403 when x-enforce-csrf is active and token is missing @security @owasp-a01",
+      "file": "playwright-e2e.Security.Test_007_CsrfEnforcement.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 134
+    },
+    {
+      "id": "API_AUTHZ_01",
+      "title": "API_AUTHZ_01: GET /api/cart with none token -> 401 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 84
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
+      "title": "SEC-INJ-03.5: OS command payload '$(uname -a)' returns safe response without shell leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 18
     },
     {
       "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.4: Path traversal in book ID '....//....//etc/shadow' is rejected without file leakage @security @owasp-a03",
@@ -666,7 +594,39 @@
       "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 49
+      "durationMs": 22
+    },
+    {
+      "id": "SEC-AUTH-05",
+      "title": "SEC-AUTH-05: Refresh-token rotation prevents reuse of expired or already consumed refresh token @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 138
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
+      "title": "SEC-INJ-04.3: Path traversal in book ID '%2e%2e%2f%2e%2e%2fetc%2fpasswd' is rejected without file leakage @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 20
+    },
+    {
+      "id": "SEC-AUTH-03",
+      "title": "SEC-AUTH-03: Tampered payload with retained valid signature rejected @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 146
+    },
+    {
+      "id": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts::SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "title": "SEC-INJ-01.4: SQL injection payload in catalog search returns 2xx/4xx without syntax error or 5xx @security @owasp-a03",
+      "file": "playwright-e2e.Security.Test_004_InjectionPayloads.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 31
     },
     {
       "id": "SEC-HDR-01",
@@ -674,7 +634,47 @@
       "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 8
+      "durationMs": 10
+    },
+    {
+      "id": "API_AUTHZ_30",
+      "title": "API_AUTHZ_30: POST /api/profile/upload with malformed token -> 403 @regression @security",
+      "file": "playwright-e2e.Security.Test_001_AuthorizationMatrix.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 37
+    },
+    {
+      "id": "SEC-AUTH-04",
+      "title": "SEC-AUTH-04: Token reuse after logout rejected or flagged as stateless finding @security @owasp-api2 @owasp-a07",
+      "file": "playwright-e2e.Security.Test_002_JwtAndSessionSecurity.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 138
+    },
+    {
+      "id": "SEC-HDR-08",
+      "title": "SEC-HDR-08: Untrusted CORS origin is not reflected in Access-Control-Allow-Origin @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 9
+    },
+    {
+      "id": "SEC-HDR-05",
+      "title": "SEC-HDR-05: Strict-Transport-Security enforced on HTTPS staging @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_006_SecurityHeadersAndCors.spec.ts",
+      "status": "skipped",
+      "retries": 0,
+      "durationMs": 5
+    },
+    {
+      "id": "SEC-LEAK-02",
+      "title": "SEC-LEAK-02: 500 error responses induced via chaos do not leak internal stack traces @security @owasp-api8",
+      "file": "playwright-e2e.Security.Test_009_InformationLeakage.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 37
     }
   ]
 }
