@@ -1,0 +1,25 @@
+.........Console Logs.........
+
+[32m[2026-12-22 16:19:51] INFO: Entering full name[39m
+[32m[2026-12-22 16:19:51] INFO: Entering username[39m
+[32m[2026-12-22 16:19:51] INFO: Entering test password[39m
+[32m[2026-12-22 16:19:51] INFO: Confirming test password[39m
+[32m[2026-12-22 16:19:52] INFO: Creating test account[39m
+[32m[2026-12-22 16:19:52] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2026-12-22 16:19:52] INFO: Cleared input value[39m
+[32m[2026-12-22 16:19:52] INFO: Set input value to Mockingbird[39m
+[32m[2026-12-22 16:19:52] INFO: Clicking Search button[39m
+[32m[2026-12-22 16:19:52] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 16:19:52] INFO: Adding the matching book to the cart[39m
+[32m[2026-12-22 16:19:54] INFO: Clicking Cart navigation link[39m
+[32m[2026-12-22 16:19:54] INFO: Getting cart total text[39m
+[32m[2026-12-22 16:19:54] INFO: Navigating to catalog: http://localhost:5173[39m
+[32m[2026-12-22 16:19:55] INFO: Searching catalog for: "Gatsby"[39m
+[32m[2026-12-22 16:19:55] INFO: Cleared input value[39m
+[32m[2026-12-22 16:19:55] INFO: Set input value to Gatsby[39m
+[32m[2026-12-22 16:19:55] INFO: Clicking Search button[39m
+[32m[2026-12-22 16:19:55] INFO: Books count reached expected: 1[39m
+[32m[2026-12-22 16:19:55] INFO: Adding the matching book to the cart[39m
+[32m[2026-12-22 16:19:57] INFO: Clicking Cart navigation link[39m
+[32m[2026-12-22 16:19:58] INFO: Getting cart total text[39m
+[32m[2026-12-22 16:19:58] INFO: Getting cart total text[39m
