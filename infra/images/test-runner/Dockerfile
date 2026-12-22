@@ -8,7 +8,7 @@
 #
 #   docker build -t af-test-runner:local -f infra/images/test-runner/Dockerfile .
 # ==============================================================================
-FROM mcr.microsoft.com/playwright:v1.58.0-jammy
+FROM mcr.microsoft.com/playwright:v1.66.0-jammy
 
 WORKDIR /app
 ENV CI=true \

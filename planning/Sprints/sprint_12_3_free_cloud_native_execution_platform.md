@@ -88,7 +88,7 @@ kind delete cluster --name buggybooks
 ## 5. Code Review Checklist
 
 - [x] Helm chart passes `helm lint` and `kubeconform -strict`; resources and probes set.
-- [ ] Test-runner image uses **Google Chrome** and the pinned Playwright version (1.58.0) matching `package.json`. *(Google Chrome: yes. Version: the base image is `v1.58.0-jammy` like the DOCKER CI image, but `playwright-e2e/package.json` now asks for `^1.65.2`, so the image runs 1.65 on 1.58 system libraries. It works; aligning both on 1.65 is a follow-up for the whole CI, not just this image.)*
+- [x] Test-runner image uses **Google Chrome** and the pinned Playwright version matching `package.json`. *(Dec 22: the image, the reusable workflow's Docker shards and the docs all use `mcr.microsoft.com/playwright:v1.66.0-jammy`, matching `@playwright/test` 1.66.0. `npm run check:playwright-image` in the PR gate fails when they drift apart again, for example after a Dependabot bump.)*
 - [x] Shard math correct (`JOB_COMPLETION_INDEX` is 0-based → `+1`).
 - [x] No secrets baked into images; the Secret is created at install time.
 - [x] The workflow always collects diagnostics (events, logs) on failure and deletes the cluster at the end.

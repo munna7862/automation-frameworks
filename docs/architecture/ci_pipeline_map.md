@@ -70,7 +70,7 @@ The reusable workflow is triggered via `workflow_call` with zero copy-pasting ac
 | `project` | string | `''` | Playwright project filter (`chrome`, `api`, or blank for all). |
 | `grep` | string | `''` | Regex or tag filter pattern (e.g. `@smoke`, `@regression`). |
 | `shards` | number | `1` | Shard count. Playwright builds dynamic matrix `[1..N]`; Selenium/WDIO default to 1. |
-| `use-docker-image` | boolean | `false` | Run inside container `mcr.microsoft.com/playwright:v1.58.0-jammy`. |
+| `use-docker-image` | boolean | `false` | Run inside container `mcr.microsoft.com/playwright:v1.66.0-jammy`. |
 | `publish-allure` | boolean | `true` | Generate Allure dashboard and deploy to GitHub Pages. |
 | `allure-namespace` | string | `Playwright` | Subdirectory destination under `AutomationReports/<namespace>/`. |
 | `target-env` | string | `STAGING` | Environment configuration profile (`STAGING` or `DOCKER`; `DOCKER` starts the stack via `buggybooks-up`). Nightly regression passes `DOCKER` for every job except the `@staging-contract` check. |

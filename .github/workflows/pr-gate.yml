@@ -50,6 +50,10 @@ jobs:
         id: catalog
         run: npm run test:verify-catalog
 
+      - name: Playwright Docker Image Matches Package
+        id: pw_image
+        run: npm run check:playwright-image
+
       - name: Results Analytics Unit Tests
         id: analytics
         run: npm run test:analytics
@@ -81,6 +85,7 @@ jobs:
           echo "- **TypeScript**: ${{ steps.typecheck.outcome == 'success' && '✅ Passed (tsc --noEmit) with 0 errors' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Prettier**: ${{ steps.prettier.outcome == 'success' && '✅ Passed with consistent code style' || '❌ Formatting issues detected' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Dual-Catalog Parity**: ${{ steps.catalog.outcome == 'success' && '✅ 100% byte-for-byte verified (docs vs playwright-e2e)' || '❌ Out of sync' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Playwright Image**: ${{ steps.pw_image.outcome == 'success' && '✅ Docker image tag matches @playwright/test' || '❌ Image and package versions differ' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Results Analytics**: ${{ steps.analytics.outcome == 'success' && '✅ Normaliser and classifier tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **AI Failure Context**: ${{ steps.ai_context.outcome == 'success' && '✅ Collector and redaction tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
           echo "- **k6 Report Helpers**: ${{ steps.k6_unit.outcome == 'success' && '✅ Summary handler, HTML reporter and history tests passed' || '❌ Failed' }}" >> $GITHUB_STEP_SUMMARY
