@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/munna7862/automation-frameworks/compare/playwright-utils-v1.1.0...playwright-utils-v1.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** [Claude Duet] align @types/node with the Node 24 runtime ([#104](https://github.com/munna7862/automation-frameworks/issues/104)) ([6fbd8ff](https://github.com/munna7862/automation-frameworks/commit/6fbd8ffeff682dd479563d9c397d4ad78c2e4ab4))
+
 ## [1.1.0](https://github.com/munna7862/automation-frameworks/compare/playwright-utils-v1.0.0...playwright-utils-v1.1.0) (2026-10-31)
 
 
