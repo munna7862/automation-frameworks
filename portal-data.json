@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T04:24:53.692Z",
+  "generatedAt": "2026-12-22T04:45:57.907Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "caf217f",
+    "commit": "a931766",
     "branch": "main",
-    "message": "docs(planning): [Claude Duet] mark sprint 6.4 done with verification evidence (#164)",
-    "ciRun": "83"
+    "message": "feat(infra): [Claude Duet] nightly k6 hybrid of API load and Chrome shoppers (#165)",
+    "ciRun": "84"
   },
   "kpis": {
-    "totalTests": 422,
-    "totalPassed": 421,
+    "totalTests": 825,
+    "totalPassed": 824,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 299698,
+    "totalDurationMs": 331158,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 244,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 67204,
+        "durationMs": 97764,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -62,15 +62,15 @@
       "reportPath": "./AutomationReports/JMeter/",
       "status": "PASSED",
       "metrics": {
-        "total": 150,
-        "passed": 150,
+        "total": 553,
+        "passed": 553,
         "failed": 0,
         "skipped": 0,
         "durationMs": 120000,
         "passRate": "100.0%",
-        "p95LatencyMs": 1450,
-        "throughputPerSec": 28.4,
-        "errorRate": "0.0%"
+        "p95LatencyMs": 2,
+        "throughputPerSec": 9.3,
+        "errorRate": "0.00%"
       },
       "highlights": [
         "TC-PERF-JM-001 Catalog browsing P95 < 1500ms",
@@ -93,7 +93,7 @@
         "passed": 10,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 19257,
+        "durationMs": 20157,
         "passRate": "100.0%"
       },
       "highlights": [
