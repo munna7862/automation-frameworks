@@ -29,7 +29,7 @@ reporting:
       - avg-rt of GET /api/books>800ms for 30s, stop as failed
       - p95 of GET /api/books>3000ms, continue as failed
       - p95 of GET /api/books?search>3000ms, continue as failed
-      - p95 of GET /api/books/:id>3000ms, continue as failed
+      - p95 of GET /api/books/{id}>3000ms, continue as failed
       - fail>2%, continue as failed
       - fail>20% for 30s, stop as failed
   - module: junit-xml
