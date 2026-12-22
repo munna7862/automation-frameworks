@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:01:26.329Z",
+  "generatedAt": "2026-12-22T05:02:06.799Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "df61f52",
     "branch": "main",
     "message": "feat(infra): [Claude Duet] local observability stack and nightly perf snapshot (#169)",
-    "ciRun": "134"
+    "ciRun": "41"
   },
   "kpis": {
     "totalTests": 825,
