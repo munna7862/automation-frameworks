@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.2-JMETER-ENGINEERING-TAURUS`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: Done (Dec 22, #166 and #171)
 **Branch**: `feat/sprint-11.2-jmeter-taurus`
 **Depends On**: Sprint 7.1 (DOCKER), Sprint 7.2 (perf datasets)
 **Sprint Goal**: Modularise the JMeter plans, drive them entirely by properties, gate CI on SLAs with Taurus, demonstrate distributed load, and add JMX validation to the PR gate.
@@ -34,18 +34,18 @@
 ## 3. Sprint Backlog & User Stories
 
 ### US-AF-1121: Modular JMX with fragments (1.5 SP)
-- [ ] `jmeter/Fragments/`:
+- [x] `jmeter/Fragments/`:
   - `Fragment_Login.jmx` — POST `/api/login`, JSON Extractor `$.token` → `${authToken}`, assertion.
   - `Fragment_BrowseCatalog.jmx` — GET `/api/books` (+ optional `?search=${term}`), extract a random book id.
   - `Fragment_AddToCart.jmx`, `Fragment_PlaceOrder.jmx`.
   - `Fragment_AuthHeader.jmx` — Header Manager `Authorization: Bearer ${authToken}`.
-- [ ] Refactor the 4 BuggyBooks plans to use **Include Controllers** (cross-file) / Module Controllers (in-file) instead of duplicated samplers.
-- [ ] Every knob comes from properties with defaults: `${__P(host,localhost)}`, `${__P(port,4000)}`, `${__P(protocol,http)}`, `${__P(threads,10)}`, `${__P(rampup,10)}`, `${__P(duration,120)}`, `${__P(thinkMs,500)}`, `${__P(usersCsv,../TestData/users.csv)}`.
-- [ ] Think time: Gaussian Random Timer (`${thinkMs}` ± 30%). Thread groups use a **duration-based** schedule (scheduler) instead of loop counts for load profiles.
-- [ ] Move `CRUDPerformanceTest.jmx` (moved to `jmeter/Legacy/` in 6.4) out of the workflow entirely; keep it for history or delete it (PO choice, recorded in the PR).
+- [x] Refactor the 4 BuggyBooks plans to use **Include Controllers** (cross-file) / Module Controllers (in-file) instead of duplicated samplers.
+- [x] Every knob comes from properties with defaults: `${__P(host,localhost)}`, `${__P(port,4000)}`, `${__P(protocol,http)}`, `${__P(threads,10)}`, `${__P(rampup,10)}`, `${__P(duration,120)}`, `${__P(thinkMs,500)}`, `${__P(usersCsv,../TestData/users.csv)}`. Done in #166 with one change: the plans register their own shoppers in setUp (synthetic users per run), so there is no `usersCsv`; the search terms come from `${__P(searchCsv,…)}` instead. Other knobs: `testBookId`, `inventoryDelayMs`, `sessionId`.
+- [x] Think time: Gaussian Random Timer (`${thinkMs}` ± 30%). Thread groups use a **duration-based** schedule (scheduler) instead of loop counts for load profiles.
+- [x] Move `CRUDPerformanceTest.jmx` (moved to `jmeter/Legacy/` in 6.4) out of the workflow entirely; keep it for history or delete it (PO choice, recorded in the PR). Kept in `jmeter/Legacy/` for history and referenced by no workflow (the sensible default, recorded in #166; delete it any time).
 
 ### US-AF-1122: Taurus pass/fail gating (1.5 SP)
-- [ ] `jmeter/taurus/` YAML per plan, e.g. `catalog-load.yml`:
+- [x] `jmeter/taurus/` YAML per plan, e.g. `catalog-load.yml`:
   ```yaml
   execution:
     - executor: jmeter
@@ -72,22 +72,22 @@
       dump-csv: reports/taurus-catalog-stats.csv
   ```
   SLAs mirror AGENTS.md §4 (catalog < 3000 ms, inventory < 5000 ms) plus error-rate budgets.
-- [ ] `jmeter-performance.yaml`: add a `runner: taurus|jmeter` input (default `taurus`); install with `pip install bzt` (cache `~/.bzt`), run `bzt jmeter/taurus/<plan>.yml -o settings.artifacts-dir=reports/taurus`; JUnit → Step Summary; **non-zero exit fails the job**.
-- [ ] Keep the native JMeter HTML dashboard generation (`-e -o`) for the portal.
-- [ ] Default target becomes DOCKER (`buggybooks-up`); Render only by explicit input with threads capped at 5.
+- [x] `jmeter-performance.yaml`: add a `runner: taurus|jmeter` input (default `taurus`); install with `pip install bzt` (cache `~/.bzt`), run `bzt jmeter/taurus/<plan>.yml -o settings.artifacts-dir=reports/taurus`; JUnit → Step Summary; **non-zero exit fails the job**.
+- [x] Keep the native JMeter HTML dashboard generation (`-e -o`) for the portal.
+- [x] Default target becomes DOCKER (`buggybooks-up`); Render only by explicit input with threads capped at 5.
 
 ### US-AF-1123: Distributed JMeter (1 SP)
-- [ ] `infra/jmeter-distributed/docker-compose.yml`: `jmeter-controller` + 2× `jmeter-worker` (an image built from `eclipse-temurin:17-jre` + JMeter 5.6.3, or the `justb4/jmeter` image pinned by digest), shared network with BuggyBooks, `server.rmi.ssl.disable=true` (local network only, documented).
-- [ ] `npm run perf:jmeter:distributed` → `jmeter -n -t … -R jmeter-worker-1,jmeter-worker-2`.
-- [ ] Documented as a demonstration of scale-out (not run on every CI build; dispatch input `distributed: true`).
+- [x] `infra/jmeter-distributed/docker-compose.yml`: `jmeter-controller` + 2× `jmeter-worker` (an image built from `eclipse-temurin:17-jre` + JMeter 5.6.3, or the `justb4/jmeter` image pinned by digest), shared network with BuggyBooks, `server.rmi.ssl.disable=true` (local network only, documented).
+- [x] `npm run perf:jmeter:distributed` → `jmeter -n -t … -R jmeter-worker-1,jmeter-worker-2`.
+- [x] Documented as a demonstration of scale-out (not run on every CI build; dispatch input `distributed: true`).
 
 ### US-AF-1124: JMX validation in PR gate (1 SP)
-- [ ] `scripts/validate-jmx.ts`:
+- [x] `scripts/validate-jmx.ts`:
   - Every `.jmx` parses as XML.
   - Every `HTTPSamplerProxy` has a sibling or child `ResponseAssertion` or `JSONPathAssertion`.
   - No hard-coded hosts (`onrender.com`, IPs) inside sampler `domain` fields — they must use `${__P(host)}`.
   - No `View Results Tree` / `Aggregate Report` listeners **enabled** (they hurt non-GUI performance) — must be `enabled="false"`.
-- [ ] Add it to the `static-quality` job in `pr-gate.yml`.
+- [x] Add it to the `static-quality` job in `pr-gate.yml`.
 
 ---
 
@@ -105,21 +105,21 @@ docker compose -f infra/jmeter-distributed/docker-compose.yml up --abort-on-cont
 
 ## 5. Code Review Checklist
 
-- [ ] No duplicated login/cart samplers remain across plans.
-- [ ] All hosts, ports and protocols are property-driven.
-- [ ] Heavy listeners are disabled in committed JMX files.
-- [ ] Taurus criteria reference real sampler labels (label typos silently disable criteria — verify with a forced failure run).
-- [ ] RMI SSL disabled only in the isolated compose network, with a comment.
-- [ ] Catalog entries `TC-PERF-JM-00x` updated with Taurus SLAs in both catalogs.
+- [x] No duplicated login/cart samplers remain across plans.
+- [x] All hosts, ports and protocols are property-driven.
+- [x] Heavy listeners are disabled in committed JMX files.
+- [x] Taurus criteria reference real sampler labels (label typos silently disable criteria — verify with a forced failure run).
+- [x] RMI SSL disabled only in the isolated compose network, with a comment.
+- [x] Catalog entries `TC-PERF-JM-00x` updated with Taurus SLAs in both catalogs.
 
 ---
 
 ## 6. Definition of Done
 
-- [ ] 4 plans refactored; each runs green under Taurus on DOCKER.
-- [ ] A forced SLA breach (e.g. `inventoryDelayMs: 6000` chaos) makes the Taurus job fail — evidence in the PR. Chaos reset afterwards.
-- [ ] JMX validation in the PR gate.
-- [ ] `jmeter/README.md` rewritten (fragments, properties, Taurus, distributed mode).
+- [x] 4 plans refactored; each runs green under Taurus on DOCKER. Dispatch on `main` Dec 22 (Actions run 50973991459): all 4 plans green under Taurus, plus the distributed demo.
+- [x] A forced SLA breach (e.g. `inventoryDelayMs: 6000` chaos) makes the Taurus job fail — evidence in the PR. Chaos reset afterwards. Drill on #171 (Actions run 50974509355): inventory-stress with 6000 ms failed with `p95>5000ms`, exit 3. The chaos setting lives in the plan's own test session, and the tearDown thread group resets it. The first drill (run 50973980844) wrongly passed because each thread had its own session; #171 made the threads share one.
+- [x] JMX validation in the PR gate.
+- [x] `jmeter/README.md` rewritten (fragments, properties, Taurus, distributed mode).
 
 ---
 

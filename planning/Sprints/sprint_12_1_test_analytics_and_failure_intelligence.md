@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-12.1-TEST-ANALYTICS-FAILURE-INTELLIGENCE`
 **Phase Mapping**: [Phase 12](../Phases/phase_12_intelligent_qualityops_and_free_cloud_native_platform.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: In Progress (all stories built; the Definition of Done waits on 7 days of nightly history)
+**Sprint Status**: Done (Dec 22)
 **Branch**: `feat/sprint-12.1-test-analytics`
 **Depends On**: Sprint 6.1 (honest results), Sprint 6.2 (reusable workflow)
 **Sprint Goal**: Turn every CI run into data: a normalised cross-framework results history, flakiness and stability KPIs on the portal, automatic failure classification, and a sticky PR results comment.
@@ -104,9 +104,9 @@ node scripts/test-portal.js
 
 ## 6. Definition of Done
 
-- [ ] 7 days of nightly history collected; the analytics page renders real KPIs.
+- [x] 7 days of nightly history collected; the analytics page renders real KPIs. Checked Dec 22: `analytics-data.json` on GitHub Pages holds 8 days (Dec 15 to Dec 22) for Playwright, Selenium and WebdriverIO.
 - [x] PR comment visible on the sprint PR. *(Seen on #125 and #127.)*
-- [ ] Classification visible in Allure "Categories" for all web frameworks.
+- [x] Classification visible in Allure "Categories" for all web frameworks. Checked Dec 22: the reusable E2E workflow copies `allure-categories.json` into every framework's results (`generate-allure-environment.js`), and an Allure 2.46.2 report built from four synthetic failures put one in each category (intentional bug, environment, test defect, product defect). The nightly reports show an empty Categories tab only because the last 7 nightlies had no failures.
 
 ---
 

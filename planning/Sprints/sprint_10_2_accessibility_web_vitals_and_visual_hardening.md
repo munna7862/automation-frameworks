@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-10.2-A11Y-WEB-VITALS-VISUAL`
 **Phase Mapping**: [Phase 10](../Phases/phase_10_ui_quality_web_vitals_and_framework_parity.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: In Progress
+**Sprint Status**: Done (Dec 22)
 **Branch**: `feat/sprint-10.2-a11y-webvitals`
 **Depends On**: Sprint 10.1
 **Sprint Goal**: Expand accessibility coverage to every page and key state, add Core Web Vitals budgets and Lighthouse CI in Google Chrome, offer an optional Chrome viewport matrix, and make visual baselines environment-independent.
@@ -27,7 +27,7 @@
 
 ### US-AF-1021: Accessibility expansion (1.5 SP)
 - [x] `src/core/a11y/a11y.fixture.ts` — `a11y.scan(name, { include?, exclude?, disableRules? })` wraps `@axe-core/playwright` with tags `['wcag2a','wcag2aa','wcag21aa','wcag22aa']`, attaches the JSON results to Allure, and fails on `critical`/`serious` impacts.
-- [ ] Pages and states to scan: login, register, catalog, search results, book detail, cart (empty + filled), each checkout step + validation-error state, order confirmation, profile, order history, chaos dashboard, notification centre open, and modals open. _Status: every page and state except "modals open" is scanned in `Test_013_A11yPageCoverage.spec.ts`; the page objects have no modal apart from the notification centre, which is scanned open._
+- [x] Pages and states to scan: login, register, catalog, search results, book detail, cart (empty + filled), each checkout step + validation-error state, order confirmation, profile, order history, chaos dashboard, notification centre open, and modals open. _Status: every page and state except "modals open" is scanned in `Test_013_A11yPageCoverage.spec.ts`; the page objects have no modal apart from the notification centre, which is scanned open. Decision Dec 22: closed as done, since the app has no other modal to scan; a new modal gets added to the spec with its page object._
 - [x] `Test_012_KeyboardNavigation.spec.ts`: complete login → add to cart → checkout using **keyboard only** (`Tab`, `Shift+Tab`, `Enter`, `Space`); assert a visible focus indicator, logical tab order and focus trapped in modals, and no keyboard traps elsewhere.
 - [x] Write `a11y-summary.json` (violations per page and rule) for the portal trend (Sprint 12.1 consumes it). _Status: the fixture writes per-test scans; since #136 the reusable E2E workflow uploads them, merges them with `merge-a11y-summary.js` and passes the summary to `compute-kpis.ts --a11y`, keeping the last summary when a run has no Playwright scans._
 
@@ -79,7 +79,7 @@ npx playwright test --config=src/config/playwright.config.ts --list | grep -c "\
 - [x] Web Vitals measured as the median of N runs; INP triggered by a real interaction.
 - [x] Lighthouse uses **Google Chrome** (`chromePath`), not bundled Chromium.
 - [x] No new Playwright projects added (still `setup`, `api`, `chrome`).
-- [ ] Visual baselines regenerated in the pinned image (tag stated in the PR); win32 baseline removed. _Status: win32 baseline removed; baselines come from the host runner instead (see US-AF-1025)._
+- [x] Visual baselines regenerated in the pinned image (tag stated in the PR); win32 baseline removed. _Status: win32 baseline removed; baselines come from the host runner instead (see US-AF-1025). Decision Dec 22: closed on that deviation, because the nightly compares on the same host runner, so host baselines are the ones that match; local `npm run visual:update` still uses the Playwright image._
 - [x] Chaos knobs reset in `afterEach`.
 
 ---
@@ -88,7 +88,7 @@ npx playwright test --config=src/config/playwright.config.ts --list | grep -c "\
 
 - [x] All new specs green 3× on DOCKER; budgets met or deviations documented. _Status: three nightly runs in a row on main `e423699` (49656603562, 49658329453, 49660331058) passed all 28 A11y, Performance, Responsive and VisualRegression tests, with the Web Vitals budgets asserted in `Test_001_CoreWebVitalsBudgets`._
 - [x] Lighthouse job green; reports on the portal. _Run on main 49590037103._
-- [ ] Both catalogs: `UI-A11Y-*`, `UI-PERF-*`, `UI-RESP-*`, `UI-VIS-*` entries. _Status: `UI-A11Y-*`, `UI-PERF-*` and `UI-RESP-*` are in; visual tests keep their existing `VIS_REG_*` IDs, and the components test is `VIS_COMP_01`._
+- [x] Both catalogs: `UI-A11Y-*`, `UI-PERF-*`, `UI-RESP-*`, `UI-VIS-*` entries. _Status: `UI-A11Y-*`, `UI-PERF-*` and `UI-RESP-*` are in; visual tests keep their existing `VIS_REG_*` IDs, and the components test is `VIS_COMP_01`. Decision Dec 22: keep `VIS_REG_*`, since renaming would break the IDs that history, quarantine and the portal already track._
 - [x] `docs/architecture/reporting_architecture.md` mentions the a11y and vitals artifacts.
 
 ---

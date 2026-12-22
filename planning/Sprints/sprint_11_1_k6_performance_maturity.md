@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.1-K6-PERFORMANCE-MATURITY`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: In Progress
+**Sprint Status**: Done (Dec 22)
 **Branch**: `feat/sprint-11.1-k6-maturity`
 **Depends On**: Sprint 7.1 (DOCKER), Sprint 7.2 (perf datasets)
 **Sprint Goal**: Move k6 load to the disposable env with stable baselines, add open-model and real endurance scenarios, per-endpoint thresholds, and a Google Chrome browser + protocol hybrid scenario.
@@ -57,9 +57,9 @@
 - [x] `.github/workflows/k6-soak-weekly.yml` — `schedule: '0 4 * * 0'` (Sunday 04:00 UTC), DOCKER, `timeout-minutes: 100`.
 
 ### US-AF-1114: Browser + protocol hybrid with Google Chrome (0.5 SP)
-- [ ] `scenarios/hybrid-browser-load.js`: scenario A = protocol `ramping-vus` to 30 VUs on the API; scenario B = `k6/browser` with 2 VUs navigating catalog → detail → add to cart, measuring `browser_web_vital_lcp`/`cls` thresholds under load.
-- [ ] `options.scenarios.ui.options.browser.type = 'chromium'` **plus** env `K6_BROWSER_EXECUTABLE_PATH=/usr/bin/google-chrome` (CI installs Chrome via the `setup-monorepo` action; the dev container has it).
-- [ ] Add a `perf:hybrid` npm script; run it in the nightly perf job (not the PR).
+- [x] `scenarios/hybrid-browser-load.js`: scenario A = protocol `ramping-vus` to 30 VUs on the API; scenario B = `k6/browser` with 2 VUs navigating catalog → detail → add to cart, measuring `browser_web_vital_lcp`/`cls` thresholds under load. Done in #165: LCP p75 < 2.5 s and CLS p75 < 0.1, plus a checks threshold per scenario; the browser VUs log in through the navbar and save a screenshot on failure.
+- [x] `options.scenarios.ui.options.browser.type = 'chromium'` **plus** env `K6_BROWSER_EXECUTABLE_PATH=/usr/bin/google-chrome` (CI installs Chrome via the `setup-monorepo` action; the dev container has it).
+- [x] Add a `perf:hybrid` npm script; Done in #165: `k6-nightly.yml` runs it at 02:30 UTC; a PR that touches the scenario or that workflow runs a short rehearsal (10 VUs, 40 s) so a broken scenario is caught before the night. run it in the nightly perf job (not the PR).
 
 ### US-AF-1115: Housekeeping (0.5 SP)
 - [x] Enable the k6 web dashboard export (`K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=reports/k6-dashboard-<scenario>.html`) in `scripts/run-k6.js`; publish to the portal under `AutomationReports/k6/`. Done: the weekly soak publishes its dashboard to `AutomationReports/k6/soak/`; PR runs keep theirs in the k6 artifact.
@@ -85,20 +85,20 @@ npm run perf:drift-check
 ## 5. Code Review Checklist
 
 - [x] No load scenario defaults to the Render URL (`grep -rn onrender k6-performance/scenarios` is empty; Render only via an explicit env var). Checked Dec 16: the grep is empty; `config/options.js` defaults to DOCKER and uses Render only with `TARGET_ENV=STAGING`/`INTEROP`.
-- [ ] Thresholds are tagged per endpoint; `checks` threshold present.
+- [x] Thresholds are tagged per endpoint; `checks` threshold present. Checked Dec 22: smoke, catalog, mixed, hybrid, journey and soak have per-endpoint p95 thresholds and a `checks` rate (journey and soak added in #172). Stress and breakpoint scenarios keep crash and error-rate tripwires instead, since they push the app past its limits on purpose.
 - [x] Open-model scenarios set `preAllocatedVUs`/`maxVUs` sensibly and assert `dropped_iterations`. Checked Dec 16: `mixed-workload.js` and the `throughput`/`rampingRps` topologies all do (#148).
 - [x] Soak metric sampling doesn't add meaningful load (1 VU, 60s cadence).
-- [ ] The browser scenario uses the Google Chrome executable path.
-- [ ] Baselines record runner metadata; the recalibration method is documented.
+- [x] The browser scenario uses the Google Chrome executable path. `K6_BROWSER_EXECUTABLE_PATH=/usr/bin/google-chrome` in `k6-nightly.yml`.
+- [x] Baselines record runner metadata; the recalibration method is documented. Both baselines carry `runner` and `calibration` blocks; the method is in `docs/performance/drift_noise_study.md` (how to recalibrate).
 
 ---
 
 ## 6. Definition of Done
 
-- [ ] PR drift gate on DOCKER, 5 consecutive green runs on unchanged `main`.
+- [x] PR drift gate on DOCKER, 5 consecutive green runs on unchanged `main`. Dec 22: 5 dispatches on unchanged `main` (Actions runs 50968923003, 50968931170, 50968939467, 50968947660, 50968955901), all green.
 - [x] Weekly soak workflow merged and one 60-min run completed with a report. Workflow merged in #149; full run on `main` Dec 16 (Actions run 49683718198): 75 min, 160,138 iterations, all thresholds green, steady-phase heap growth about -15% to +6% (limit 30%), `report-soak.html` uploaded.
-- [ ] Hybrid scenario runs in nightly perf.
-- [ ] Catalog entries `TC-PERF-K6-*` updated in both catalogs.
+- [x] Hybrid scenario runs in nightly perf. Dispatch on `main` passed Dec 22 (Actions run 50974668878); the first scheduled run is Dec 23 at 02:30 UTC.
+- [x] Catalog entries `TC-PERF-K6-*` updated in both catalogs. `TC-PERF-K6-004` (hybrid) added to both catalogs in #172.
 
 ---
 
