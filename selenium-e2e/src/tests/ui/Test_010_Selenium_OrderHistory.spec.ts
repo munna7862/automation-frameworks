@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import { WebDriver } from 'selenium-webdriver';
 import { DriverFactory } from '@core/driver.factory';
+import { envConfig } from '@config/env.config';
 import { LoginPage } from '@pages/LoginPage';
 import { CatalogPage } from '@pages/CatalogPage';
 import { ProfilePage } from '@pages/ProfilePage';
@@ -38,6 +39,21 @@ describe('BuggyBooks Selenium order history parity @selenium', function () {
     await profilePage.open();
 
     const text = await profilePage.waitForText(orderId);
-    expect(text, `Profile text: ${text.slice(0, 600)}`).to.contain(orderId);
+    if (!text.includes(orderId)) {
+      // Diagnostic while the parity spec is new: where does BuggyBooks list a user's orders?
+      const links = await driver.executeScript<string[]>(
+        'return Array.from(document.querySelectorAll("a, button")).map((e) => (e.textContent || "").trim() + " -> " + (e.getAttribute("href") || "")).filter((t) => t.length > 4);'
+      );
+      const seen: string[] = [];
+      for (const route of ['/orders', '/order-history', '/profile/orders', '/account']) {
+        await driver.get(`${envConfig.baseUrl}${route}`);
+        const body = await driver.executeScript<string>('return document.body.innerText;');
+        seen.push(`${route}: ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
+      }
+      throw new Error(
+        `Order ${orderId} not on the profile. Profile: ${text.slice(0, 300)} | Links: ${links.join(' ; ')} | ${seen.join(' | ')}`
+      );
+    }
+    expect(text).to.contain(orderId);
   });
 });

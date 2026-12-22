@@ -1,4 +1,4 @@
-import { By, WebElement } from 'selenium-webdriver';
+import { By } from 'selenium-webdriver';
 import { BasePage } from '@core/base/base.page';
 
 /**
@@ -139,8 +139,7 @@ export class CheckoutPage extends BasePage {
     }
     if (await this.isOrderConfirmed()) return;
     if (await this.doesElementExist(this.submitButton)) {
-      const button = await this.waitForVisible(this.submitButton, 15000);
-      await this.clickWithFallback(button);
+      await this.clickSubmit();
     }
   }
 
@@ -169,13 +168,27 @@ export class CheckoutPage extends BasePage {
     return this.getMainText();
   }
 
-  private async clickWithFallback(button: WebElement): Promise<void> {
-    try {
-      await this.driver.executeScript('arguments[0].scrollIntoView({block: "center"});', button);
-      await button.click();
-    } catch {
-      await this.logMessage('INFO', 'Clicking submit through JavaScript past a floating overlay');
-      await this.driver.executeScript('arguments[0].click();', button);
+  /**
+   * React re-renders the submit button while the wizard settles, so a handle found a moment ago can
+   * go stale. Find it fresh on every try, click it, and fall back to a script click past overlays.
+   */
+  private async clickSubmit(): Promise<void> {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const button = await this.waitForVisible(this.submitButton, 15000);
+        await this.driver.executeScript('arguments[0].scrollIntoView({block: "center"});', button);
+        try {
+          await button.click();
+        } catch (error) {
+          if ((error as Error).name === 'StaleElementReferenceError') throw error;
+          await this.logMessage('INFO', 'Clicking submit through JavaScript past an overlay');
+          await this.driver.executeScript('arguments[0].click();', button);
+        }
+        return;
+      } catch (error) {
+        if ((error as Error).name !== 'StaleElementReferenceError' || attempt === 3) throw error;
+        await this.logMessage('INFO', `Submit button re-rendered; finding it again (${attempt})`);
+      }
     }
   }
 }
