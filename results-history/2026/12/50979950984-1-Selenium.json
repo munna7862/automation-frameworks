@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runId": "50979950984",
+  "runAttempt": 1,
+  "workflow": "Selenium Automation CI",
+  "project": "all",
+  "targetEnv": "DOCKER",
+  "commit": "bba71cb",
+  "branch": "main",
+  "event": "push",
+  "framework": "selenium",
+  "startedAt": "2026-12-22T05:22:59.875Z",
+  "durationMs": 0,
+  "tests": []
+}
