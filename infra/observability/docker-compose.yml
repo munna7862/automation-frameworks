@@ -20,6 +20,7 @@ services:
     container_name: obs-prometheus
     command:
       - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
       - --web.enable-remote-write-receiver
       - --web.enable-admin-api
       - --storage.tsdb.retention.time=7d
