@@ -191,8 +191,7 @@ export class CatalogPage extends BasePage {
         }
       )
       .catch(() => undefined);
-    // Pause briefly to ensure cart state update settles in backend
-    await browser.pause(1000);
+    // The toast shows once POST /api/cart has answered, so no extra wait is needed (Sprint 10.3).
   }
 
   public async addBookToCartById(bookId: number | string): Promise<void> {
@@ -213,7 +212,6 @@ export class CatalogPage extends BasePage {
         }
       )
       .catch(() => undefined);
-    await browser.pause(1000);
   }
 
   public async navigateToCart(): Promise<void> {
