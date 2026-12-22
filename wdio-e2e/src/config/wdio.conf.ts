@@ -2,6 +2,7 @@ import 'tsconfig-paths/register';
 import * as fs from 'fs';
 import * as path from 'path';
 import { envConfig } from './env.config';
+import { NetworkInterceptor } from '../core/network/network.interceptor';
 
 function loadTestSuite() {
   const suiteName = envConfig.SUITENAME;
@@ -36,7 +37,8 @@ export const config = {
   rootDir: path.resolve(__dirname, '../..'),
   specs: loadTestSuite(),
   exclude: [],
-  maxInstances: process.env.CI ? 2 : 1,
+  // Sprint 10.3 US-AF-1032: 4 spec files at once in CI (each gets its own Chrome).
+  maxInstances: process.env.CI ? 4 : 1,
   logLevel: 'warn',
   bail: 0,
   baseUrl: envConfig.baseUrl,
@@ -104,9 +106,17 @@ export const config = {
       }
     }
   ],
+  // Sprint 10.3 US-AF-1032: start every test with an empty Chrome performance log, so a failed
+  // test's Allure entry gets only its own API calls (headers redacted by the interceptor).
+  beforeTest: async function () {
+    await new NetworkInterceptor('api-only').start();
+  },
   afterTest: async function (_test: unknown, _context: unknown, result: { passed: boolean }) {
     if (!result.passed) {
       await browser.takeScreenshot();
+      const interceptor = new NetworkInterceptor('api-only');
+      await interceptor.stop();
+      interceptor.attachToReport('network-log (redacted)');
     }
   }
 };
