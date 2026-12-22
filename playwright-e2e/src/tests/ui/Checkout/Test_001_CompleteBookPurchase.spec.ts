@@ -30,65 +30,65 @@ const testDataPath = path.join(
 const TestData = require(testDataPath) as CompleteBookPurchaseTestData;
 
 test.describe('Complete Book Purchase', () => {
-  test('Testcase 1: Complete book purchase successfully @smoke @regression', async ({
-    catalogPage,
-    commonFunctions,
-    page
-  }) => {
-    test.setTimeout(60000);
-    const cartPage = new CartPage(page);
-    const checkoutPage = new CheckoutPage(page);
+  test(
+    'Testcase 1: Complete book purchase successfully @smoke @regression',
+    { tag: ['@PAR-06', '@PAR-09'] },
+    async ({ catalogPage, commonFunctions, page }) => {
+      test.setTimeout(60000);
+      const cartPage = new CartPage(page);
+      const checkoutPage = new CheckoutPage(page);
 
-    await test.step('Navigate to Book Catalog', async () => {
-      await catalogPage.navigateToCatalog(envConfig.baseUrl);
-    });
+      await test.step('Navigate to Book Catalog', async () => {
+        await catalogPage.navigateToCatalog(envConfig.baseUrl);
+      });
 
-    await test.step('Verify Pre-Authenticated Session', async () => {
-      await commonFunctions.verifyValue(
-        await catalogPage.isLogoutVisible(),
-        true,
-        'Verifying user is pre-authenticated via storageState'
-      );
-    });
+      await test.step('Verify Pre-Authenticated Session', async () => {
+        await commonFunctions.verifyValue(
+          await catalogPage.isLogoutVisible(),
+          true,
+          'Verifying user is pre-authenticated via storageState'
+        );
+      });
 
-    await test.step('Prepare Empty Cart', async () => {
-      await cartPage.openCart();
-      await cartPage.clearAllItemsIfPresent();
-      await catalogPage.clickNavigateLink('Catalog');
-    });
+      await test.step('Prepare Empty Cart', async () => {
+        await cartPage.openCart();
+        await cartPage.clearAllItemsIfPresent();
+        await catalogPage.clickNavigateLink('Catalog');
+      });
 
-    await test.step('Add First Book to Cart', async () => {
-      await catalogPage.addBookToCart(TestData.book.id);
-      await catalogPage.waitForCartStatusMessage(TestData.expected.addToCartMessage);
-    });
+      await test.step('Add First Book to Cart', async () => {
+        await catalogPage.addBookToCart(TestData.book.id);
+        await catalogPage.waitForCartStatusMessage(TestData.expected.addToCartMessage);
+      });
 
-    await test.step('Review Cart', async () => {
-      await cartPage.openCart();
-      expect(await cartPage.getCartItemText()).toContain(TestData.expected.bookPrice);
-      expect(await cartPage.getCartTotalText()).toContain(TestData.expected.cartTotal);
-    });
+      await test.step('Review Cart', async () => {
+        await cartPage.openCart();
+        expect(await cartPage.getCartItemText()).toContain(TestData.expected.bookPrice);
+        expect(await cartPage.getCartTotalText()).toContain(TestData.expected.cartTotal);
+      });
 
-    await test.step('Proceed to Checkout', async () => {
-      await cartPage.proceedToCheckout();
-      await checkoutPage.waitForOrderTotalAmount(TestData.expected.checkoutTotal);
-    });
+      await test.step('Proceed to Checkout', async () => {
+        await cartPage.proceedToCheckout();
+        await checkoutPage.waitForOrderTotalAmount(TestData.expected.checkoutTotal);
+      });
 
-    await test.step('Complete Payment', async () => {
-      await checkoutPage.completePaymentSuccessfully(
-        TestData.payment.firstName,
-        TestData.payment.lastName,
-        TestData.payment.cardNumber,
-        TestData.expected.paymentSuccessMessage
-      );
-    });
+      await test.step('Complete Payment', async () => {
+        await checkoutPage.completePaymentSuccessfully(
+          TestData.payment.firstName,
+          TestData.payment.lastName,
+          TestData.payment.cardNumber,
+          TestData.expected.paymentSuccessMessage
+        );
+      });
 
-    await test.step('Logout', async () => {
-      await catalogPage.clickLogout();
-      await commonFunctions.verifyValue(
-        await catalogPage.isLoginVisible(),
-        true,
-        'Verifying if user logged out successfully'
-      );
-    });
-  });
+      await test.step('Logout', async () => {
+        await catalogPage.clickLogout();
+        await commonFunctions.verifyValue(
+          await catalogPage.isLoginVisible(),
+          true,
+          'Verifying if user logged out successfully'
+        );
+      });
+    }
+  );
 });

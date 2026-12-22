@@ -31,6 +31,8 @@
     "test:portal": "node scripts/test-portal.js",
     "test:verify-catalog": "tsx scripts/verify-catalog-sync.ts",
     "test:jmx": "tsx --test scripts/validate-jmx.test.ts && tsx scripts/validate-jmx.ts",
+    "test:parity": "tsx --test scripts/parity-report.test.ts",
+    "report:parity": "tsx scripts/parity-report.ts",
     "check:playwright-image": "node scripts/check-playwright-image.js",
     "test:analytics": "tsc -p scripts/analytics && tsx --test scripts/analytics/analytics.test.ts scripts/analytics/kpis.test.ts scripts/analytics/pr-comment.test.ts scripts/analytics/retention.test.ts && tsx scripts/analytics/write-allure-categories.ts --check",
     "test:ai": "tsc -p scripts/ai && tsx --test scripts/ai/collect-failure-context.test.ts scripts/ai/triage.test.ts scripts/ai/heal.test.ts",
