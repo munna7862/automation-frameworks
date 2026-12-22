@@ -1,0 +1,28 @@
+[2026-12-22 18:15:00] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w3-2-1797925500559-98c87c75
+[2026-12-22 18:15:00] INFO: Network interception enabled with mode: api-only
+[2026-12-22 18:15:01] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:02] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:02] INFO: Entering username: deven_w3_mxyef73g_79d1a4_1
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:02] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:02] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:03] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:03] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:03] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:03] INFO: Clicking on Profile navbar link
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:04] INFO: Getting profile info section text
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:04] INFO: Getting profile avatar preview image src
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:09] INFO: Verifying profile page renders registered full name, username, and avatar preview - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:15:09] INFO: Captured 12 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Profile-Test_006_ProfileSu-b3f10--correctly-smoke-regression-chrome/network-log.json
+[2026-12-22 18:15:09] INFO: Cleaned up ephemeral test session: pw-w3-2-1797925500559-98c87c75

@@ -1,0 +1,5 @@
+[2026-12-22 18:14:20] INFO:  Registration setup status Success !! Actual and Expected Values are:: 201
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:14:20] INFO:  Security status for SQL injection pattern in username Success !! Actual and Expected Values are:: true
+no test runtime is found. Please check test framework configuration
+[2026-12-22 18:14:20] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1797925460861-7732fc83
