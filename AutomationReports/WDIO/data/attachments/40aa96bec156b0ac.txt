@@ -1,0 +1,17 @@
+.........Console Logs.........
+
+[32m[2026-12-22 14:50:18] INFO: Checking login title - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking username field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking password field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking login title - Element is not visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking username field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking password field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking login title - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking username field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking password field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking login title - Element is not visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking username field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking password field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking login title - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking username field - Element is visible[39m
+[32m[2026-12-22 14:50:18] INFO: Checking password field - Element is visible[39m
