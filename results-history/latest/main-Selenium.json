@@ -1,40 +1,24 @@
 {
   "schemaVersion": 1,
-  "runId": "50988349805",
+  "runId": "50988362229",
   "runAttempt": 1,
-  "workflow": "Selenium Automation CI",
+  "workflow": "Nightly Regression Suite",
   "project": "all",
   "targetEnv": "DOCKER",
   "commit": "f16bcce",
   "branch": "main",
-  "event": "push",
+  "event": "workflow_dispatch",
   "framework": "selenium",
-  "startedAt": "2026-12-22T06:16:34.540Z",
-  "durationMs": 37401,
+  "startedAt": "2026-12-22T06:16:52.893Z",
+  "durationMs": 42569,
   "tests": [
     {
-      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "file": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts",
+      "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "file": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 26685
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
-      "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
-      "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 4977
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts::TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "title": "TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
-      "file": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 5117
+      "durationMs": 13558
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.1 PAR-04: Initial catalog shows titled books",
@@ -42,15 +26,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 3829
+      "durationMs": 1842
     },
     {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
-      "title": "TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "file": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5769
+      "durationMs": 12832
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.3: Verify Empty Catalog State on Non-Existent Search",
@@ -58,31 +42,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1529
+      "durationMs": 13559
     },
     {
-      "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "file": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts",
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
+      "title": "TC-SEL-001.1 PAR-11: Logout remains signed out after reload",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 3926
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_010_Selenium_OrderHistory.spec.ts::TC-SEL-013 PAR-10: A seeded order appears in the user order history @regression @profile",
-      "title": "TC-SEL-013 PAR-10: A seeded order appears in the user order history @regression @profile",
-      "file": "selenium-e2e.src.tests.ui.Test_010_Selenium_OrderHistory.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2150
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
-      "title": "TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1561
+      "durationMs": 6298
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_007_Selenium_Login.spec.ts::TC-SEL-010 PAR-02: Login with an existing user @smoke @auth",
@@ -90,15 +58,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_007_Selenium_Login.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2106
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
-      "title": "TC-SEL-001.2: Login Validation Error with Invalid Password",
-      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2565
+      "durationMs": 10955
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_008_Selenium_CheckoutValidation.spec.ts::TC-SEL-011 PAR-08: Checkout wizard shows inline validation errors @regression @checkout",
@@ -106,7 +66,47 @@
       "file": "selenium-e2e.src.tests.ui.Test_008_Selenium_CheckoutValidation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5752
+      "durationMs": 10018
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_010_Selenium_OrderHistory.spec.ts::TC-SEL-013 PAR-10: A seeded order appears in the user order history @regression @profile",
+      "title": "TC-SEL-013 PAR-10: A seeded order appears in the user order history @regression @profile",
+      "file": "selenium-e2e.src.tests.ui.Test_010_Selenium_OrderHistory.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13040
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts::TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "title": "TC-SEL-008 PAR-06: Add a catalog book to the cart @smoke @cart",
+      "file": "selenium-e2e.src.tests.ui.Test_005_Selenium_AddToCart.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 8099
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts::TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "title": "TC-SEL-001.2: Login Validation Error with Invalid Password",
+      "file": "selenium-e2e.src.tests.ui.Test_001_Selenium_Auth.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13282
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts::TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "title": "TC-SEL-006 PAR-01: Register a new user @smoke @auth",
+      "file": "selenium-e2e.src.tests.ui.Test_003_Selenium_Register.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 3417
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
+      "title": "TC-SEL-002.2: Verify Keyword Search Filtering and Clear Search",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 6164
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts::TC-SEL-007 PAR-03: Anonymous routes redirect to Login @smoke @auth",
@@ -114,15 +114,7 @@
       "file": "selenium-e2e.src.tests.ui.Test_004_Selenium_AnonymousNavigation.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 5223
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
-      "title": "TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
-      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 1508
+      "durationMs": 4414
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_006_Selenium_CartTotals.spec.ts::TC-SEL-009 PAR-07: Cart changes update count and total @smoke @cart",
@@ -130,7 +122,15 @@
       "file": "selenium-e2e.src.tests.ui.Test_006_Selenium_CartTotals.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 8143
+      "durationMs": 13459
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts::TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
+      "title": "TC-SEL-005 PAR-05: Search and open book detail @smoke @catalog",
+      "file": "selenium-e2e.src.tests.ui.Test_002_Selenium_Catalog.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 13165
     }
   ]
 }
