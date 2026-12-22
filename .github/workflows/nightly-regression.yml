@@ -93,6 +93,7 @@ jobs:
       framework: selenium
       target-env: DOCKER
       shards: 1
+      selenium-grid: true
       publish-allure: true
       allure-namespace: Selenium
       headless: ${{ inputs.headless || 'true' }}

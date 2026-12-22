@@ -17,10 +17,17 @@ concurrency:
 
 jobs:
   selenium:
+    name: Selenium (${{ matrix.driver }})
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
+    # Sprint 10.3: the full parity suite, once through the local ChromeDriver and once through a
+    # Selenium Grid, so both driver paths in DriverFactory are proven on every Selenium PR.
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [chromedriver, grid]
     env:
       ENV: DOCKER
       HEADLESS: 'true'
@@ -37,8 +44,23 @@ jobs:
           install-chrome: 'true'
       - name: Start ephemeral BuggyBooks
         uses: ./.github/actions/buggybooks-up
-      - name: Run Selenium smoke tests in Chrome
-        run: npm test --workspace=selenium-e2e -- --grep @smoke --reporter spec --fail-zero
+      - name: Start Selenium Grid (standalone-chrome)
+        if: matrix.driver == 'grid'
+        run: |
+          docker run -d --name selenium-grid --network host --shm-size 2g \
+            selenium/standalone-chrome:159.0-20261212@sha256:731dfc24042f13b330340edcff3040f31794f0fba3b67a38a33a0bd80ac6dc86
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:4444/status | grep -q '"ready": *true'; then
+              echo "SELENIUM_REMOTE_URL=http://localhost:4444" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs selenium-grid | tail -40
+          echo "::error::Selenium Grid did not become ready within 120 s"
+          exit 1
+      - name: Run the Selenium suite in Chrome
+        run: npm test --workspace=selenium-e2e -- --reporter spec --fail-zero
         env:
           # Keep the Mocha ts-node loader and workspace-local resolver on Node 24.
           NODE_OPTIONS: --no-experimental-strip-types
