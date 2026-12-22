@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T05:24:50.843Z",
+  "generatedAt": "2026-12-22T05:26:19.350Z",
   "windowDays": 30,
-  "runCount": 60,
+  "runCount": 61,
   "frameworks": [
     "playwright",
     "selenium",
@@ -134,10 +134,10 @@
       },
       {
         "date": "2026-12-22",
-        "passed": 33,
+        "passed": 48,
         "failed": 0,
         "flaky": 0,
-        "total": 33,
+        "total": 48,
         "passRate": 1
       }
     ],
@@ -245,6 +245,13 @@
       "runs": 1
     },
     {
+      "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "framework": "wdio",
+      "avgMs": 27853,
+      "runs": 1
+    },
+    {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "selenium",
@@ -277,13 +284,6 @@
       "title": "UI-A11Y-01: Public pages pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
       "avgMs": 11597,
-      "runs": 28
-    },
-    {
-      "id": "UI_REF_01",
-      "title": "UI_REF_01: Transparent Client Request Retry @regression",
-      "framework": "playwright",
-      "avgMs": 10918,
       "runs": 28
     }
   ],

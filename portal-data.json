@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-22T05:24:50.938Z",
+  "generatedAt": "2026-12-22T05:26:19.454Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,19 +10,19 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "03dadba",
+    "commit": "973fe80",
     "branch": "main",
-    "message": "feat(wdio): [Claude Duet] Sprint 10.3 WDIO parity, Allure steps and 4 instances (#174)",
-    "ciRun": "42"
+    "message": "feat(governance): [Claude Duet] parity matrix PAR-01 to PAR-12 across the three web frameworks (#176)",
+    "ciRun": "145"
   },
   "kpis": {
-    "totalTests": 825,
-    "totalPassed": 824,
+    "totalTests": 815,
+    "totalPassed": 814,
     "totalFailed": 0,
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 337988,
+    "totalDurationMs": 319112,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -89,11 +89,11 @@
       "reportPath": "./AutomationReports/Selenium/",
       "status": "PASSED",
       "metrics": {
-        "total": 10,
-        "passed": 10,
+        "total": 0,
+        "passed": 0,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 18876,
+        "durationMs": 0,
         "passRate": "100.0%"
       },
       "highlights": [
