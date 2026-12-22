@@ -508,7 +508,7 @@
         "type": "prometheus",
         "uid": "obs-prometheus"
       },
-      "description": "Client latency for the catalog next to server memory on one timeline. BuggyBooks exposes no per-route server latency yet (needs prom-client in buggy-books), so heap is the server-side view.",
+      "description": "Client latency for the catalog next to the server view on one timeline: heap and event-loop lag. BuggyBooks exposes no per-route server latency (that needs prom-client in buggy-books), so a slow GET /api/books with a flat event loop points at the client or network side.",
       "gridPos": {
         "h": 9,
         "w": 24,
@@ -553,6 +553,15 @@
           "expr": "buggybooks_memory_heap_used_bytes / 1048576",
           "legendFormat": "backend heap used (MB)",
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "buggybooks_event_loop_lag_ms_p95",
+          "legendFormat": "backend event-loop lag p95 (ms)",
+          "refId": "C"
         }
       ]
     }

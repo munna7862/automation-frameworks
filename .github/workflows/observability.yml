@@ -193,6 +193,8 @@ jobs:
           check "k6 p95 by endpoint" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\"}")"
           check "k6 catalog p95 (correlation panel)" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\",name=\"GET /api/books\"}")"
           check "backend heap (json-exporter)" "$(prom 'buggybooks_memory_heap_used_bytes')"
+          check "backend CPU (json-exporter, /api/health)" "$(prom 'buggybooks_cpu_percent')"
+          check "backend event-loop lag (json-exporter, /api/health)" "$(prom 'buggybooks_event_loop_lag_ms_p95')"
           jm_rows="$(curl -fsS -X POST 'http://localhost:8086/api/v2/query?org=buggybooks' \
             -H 'Authorization: Token local-only-token' -H 'Accept: application/csv' -H 'Content-type: application/vnd.flux' \
             --data 'from(bucket: "jmeter") |> range(start: -2h) |> filter(fn: (r) => r._measurement == "jmeter" and r._field == "count")' \

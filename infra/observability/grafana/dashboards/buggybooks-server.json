@@ -2,7 +2,7 @@
   "id": null,
   "uid": "bb-server",
   "title": "BuggyBooks Server",
-  "description": "Backend process metrics from GET /api/metrics (json-exporter) and request rate/latency measured by k6.",
+  "description": "Backend process metrics from GET /api/metrics and GET /api/health (json-exporter), and request rate/latency measured by k6.",
   "tags": ["buggybooks", "performance", "sprint-11.3"],
   "timezone": "utc",
   "schemaVersion": 41,
@@ -198,7 +198,7 @@
         "type": "prometheus",
         "uid": "obs-prometheus"
       },
-      "description": "CPU and event-loop lag are not in /api/metrics, so they are not shown.",
+      "description": "",
       "gridPos": {
         "h": 8,
         "w": 24,
@@ -265,22 +265,134 @@
       ]
     },
     {
+      "type": "timeseries",
+      "title": "CPU",
+      "id": 7,
+      "datasource": {
+        "type": "prometheus",
+        "uid": "obs-prometheus"
+      },
+      "description": "From GET /api/health.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "buggybooks_cpu_percent",
+          "legendFormat": "process CPU %",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Event-loop lag and handles",
+      "id": 8,
+      "datasource": {
+        "type": "prometheus",
+        "uid": "obs-prometheus"
+      },
+      "description": "From GET /api/health.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": ["mean", "max"]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "buggybooks_event_loop_lag_ms_p95",
+          "legendFormat": "lag p95 (ms)",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "buggybooks_event_loop_lag_ms_mean",
+          "legendFormat": "lag mean (ms)",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "buggybooks_active_handles",
+          "legendFormat": "active handles",
+          "refId": "C"
+        }
+      ]
+    },
+    {
       "type": "row",
       "title": "Requests (client-measured by k6)",
-      "id": 7,
+      "id": 9,
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 13
+        "y": 21
       },
       "panels": []
     },
     {
       "type": "timeseries",
       "title": "Request rate by route",
-      "id": 8,
+      "id": 10,
       "datasource": {
         "type": "prometheus",
         "uid": "obs-prometheus"
@@ -290,7 +402,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 14
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -327,7 +439,7 @@
     {
       "type": "timeseries",
       "title": "p95 latency by route",
-      "id": 9,
+      "id": 11,
       "datasource": {
         "type": "prometheus",
         "uid": "obs-prometheus"
@@ -337,7 +449,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 14
+        "y": 22
       },
       "fieldConfig": {
         "defaults": {
@@ -374,7 +486,7 @@
     {
       "type": "timeseries",
       "title": "Error rate",
-      "id": 10,
+      "id": 12,
       "datasource": {
         "type": "prometheus",
         "uid": "obs-prometheus"
@@ -384,7 +496,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 30
       },
       "fieldConfig": {
         "defaults": {

@@ -19,3 +19,25 @@ modules:
           rss_bytes: '{ .rss }'
           external_bytes: '{ .external }'
           array_buffers_bytes: '{ .arrayBuffers }'
+  # GET /api/health also reports process CPU, event-loop lag and active handles (the k6 soak and
+  # breakpoint scenarios read the same fields).
+  buggybooks_health:
+    metrics:
+      - name: buggybooks_cpu_percent
+        help: Backend process CPU use in percent
+        path: '{ .cpu.percent }'
+        type: value
+        valuetype: gauge
+      - name: buggybooks_event_loop_lag_ms
+        help: Backend Node.js event-loop lag in milliseconds
+        type: object
+        path: '{ .eventLoop }'
+        valuetype: gauge
+        values:
+          p95: '{ .p95 }'
+          mean: '{ .mean }'
+      - name: buggybooks_active_handles
+        help: Backend Node.js active handles
+        path: '{ .handles.active }'
+        type: value
+        valuetype: gauge
