@@ -73,7 +73,9 @@ https://<owner>.github.io/<repo>/
     │   ├── index.html
     │   ├── history/
     │   └── ...
-    └── k6/                          # k6 Performance Benchmarking Reports
+    ├── k6/                          # k6 Performance Benchmarking Reports
+    │   └── soak/                    # Weekly soak web dashboard (Sprint 11.1)
+    └── perf/                        # Perf trend page + perf-history.json (Sprint 11.3)
 ```
 
 ---
@@ -182,6 +184,8 @@ with:
 | [`.github/workflows/wdio-ci.yml`](../../.github/workflows/wdio-ci.yml) | WebdriverIO E2E | `AutomationReports/WDIO` | Yes | `pages-deploy-allure-<namespace>` + push retry |
 | [`.github/workflows/mobile-ci.yml`](../../.github/workflows/mobile-ci.yml) | Appium 3.x Mobile | `AutomationReports/Mobile` | Yes | `pages-deploy-allure` |
 | [`.github/workflows/jmeter-performance.yaml`](../../.github/workflows/jmeter-performance.yaml) | Apache JMeter 5.6+ | `AutomationReports/JMeter` | N/A (Static HTML) | `pages-deploy-allure` |
+| [`.github/workflows/k6-soak-weekly.yml`](../../.github/workflows/k6-soak-weekly.yml) | k6 endurance soak | `AutomationReports/k6/soak` | N/A (latest run) | `k6-soak-<ref>` |
+| [`.github/workflows/observability.yml`](../../.github/workflows/observability.yml) | k6 nightly + Prometheus/Grafana snapshot | `AutomationReports/perf` | Yes (`perf-history.json`, last 30 runs) | `observability-<ref>` |
 
 ### B. Concurrency Mutex Locks & Staging Isolation
 Two distinct concurrency groups protect repository infrastructure from race conditions:
@@ -230,6 +234,12 @@ Every reusable-workflow run is also saved as data, so trends and flakiness can b
   - The page draws its chart as inline SVG instead of loading Chart.js, so the portal runs no third-party script. `npm run test:portal` checks the page against `scripts/analytics/fixtures/analytics-data.sample.json` in the PR gate.
 - **PR results comment** (`scripts/analytics/pr-comment.ts`): the PR gate's `results-comment` job normalises the smoke and burn-in `results.json`, compares them with `results-history/latest/main-Playwright.json` from Pages, and keeps one comment per PR (first line `<!-- test-results -->`) up to date: job outcomes, a results table per job, failures that are **new** compared with the main nightly (failures that also fail on main are only counted), flaky tests, and a link to the run. It uses `gh api` with `pull-requests: write` on that job only, instead of a third-party comment action, and it skips forks and Dependabot, whose tokens can't comment.
 - **Accessibility and Web Vitals artifacts** (Playwright): every `a11y.scan()` attaches the full axe result as `a11y-<name>` (JSON) to the test, so Allure shows each violation's rule, impact, selectors and help URL, and writes the scan to `playwright-e2e/reports/a11y/scans/`. `npm run a11y:summary` merges those into `reports/a11y/a11y-summary.json` (violations per page and per rule), which `compute-kpis.ts --a11y` takes for the portal. Each `vitals.measure()` attaches `web-vitals-<name>` (Markdown table of every run and the median) to the test; budgets live in `playwright-e2e/src/config/perf-budgets.json`. Lighthouse reports from `lighthouse-ci.yml` go to `gh-pages` under `AutomationReports/Lighthouse/<run id>/`.
+
+### E. Performance Observability (Sprint 11.3)
+
+- **Stack**: `infra/observability/` runs Prometheus (k6 remote-write receiver), json-exporter (BuggyBooks `GET /api/metrics`), InfluxDB v2 (JMeter Backend Listener) and Grafana with three file-provisioned dashboards (`bb-k6-load`, `bb-jmeter`, `bb-server`). `npm run obs:up` / `obs:down`; details in [its README](../../infra/observability/README.md).
+- **Nightly**: `observability.yml` pushes the k6 catalog and mixed runs to Prometheus, checks every dashboard has data, archives a Prometheus TSDB snapshot as an artifact (chosen over rendered PNGs: no renderer container, every series kept), and appends the runs to `AutomationReports/perf/perf-history.json`, which the trend page (`docs/portal/perf-trends.html`, inline SVG like the analytics page) draws.
+- **SLOs**: targets, where each is enforced (k6 thresholds, drift gate, Taurus, Web Vitals budgets) and the capacity model are in [`slo_and_capacity_model.md`](../performance/slo_and_capacity_model.md).
 
 ---
 

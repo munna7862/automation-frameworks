@@ -1,0 +1,260 @@
+name: Observability Snapshot (Nightly Perf)
+
+# Sprint 11.3 US-AF-1134: nightly, bring up Prometheus + Grafana + InfluxDB + json-exporter
+# next to the Docker app, push k6 catalog and mixed-workload runs with remote-write, check
+# that every dashboard has data, archive a Prometheus TSDB snapshot for local replay, and
+# publish the perf trend page. PRs that touch the stack run a short rehearsal (no publish).
+on:
+  schedule:
+    - cron: '0 3 * * *' # 03:00 UTC daily, after the hybrid run
+  workflow_dispatch:
+    inputs:
+      breakpoint:
+        description: 'Also run the k6 breakpoint ramp (capacity numbers for the SLO doc)'
+        required: false
+        default: false
+        type: boolean
+      breakpoint_max_vus:
+        description: 'Breakpoint peak VUs'
+        required: false
+        default: '200'
+        type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - 'infra/observability/**'
+      - 'docs/portal/perf-trends.html'
+      - '.github/workflows/observability.yml'
+
+permissions: {}
+
+concurrency:
+  group: observability-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    name: Observability Stack + k6 Remote-Write (DOCKER)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    env:
+      BASE_URL: http://localhost:4000
+      TARGET_ENV: DOCKER
+      CI: 'true'
+      K6_PROMETHEUS_RW_SERVER_URL: http://localhost:9090/api/v1/write
+      K6_PROMETHEUS_RW_TREND_STATS: 'p(95),p(99),avg'
+      K6_WEB_DASHBOARD: 'false'
+      TESTID: nightly-${{ github.run_id }}
+      MIX_RATE: '10'
+      MIX_DURATION: '60s'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Choose Rehearsal Profile
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "TESTID=pr-${PR_NUMBER}-${GITHUB_RUN_ID}"
+            echo "MIX_DURATION=20s"
+          } >> "$GITHUB_ENV"
+
+      - name: Setup Monorepo Environment
+        uses: ./.github/actions/setup-monorepo
+        with:
+          install-chrome: 'false'
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.1.0
+
+      - name: Start Ephemeral BuggyBooks Environment
+        uses: ./.github/actions/buggybooks-up
+
+      - name: Start Observability Stack
+        run: npm run obs:up
+
+      - name: Wait for Prometheus and Grafana
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:9090/-/ready >/dev/null && curl -fsS http://localhost:3000/api/health >/dev/null; then
+              echo "Prometheus and Grafana are ready"; exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f infra/observability/docker-compose.yml logs --no-color | tail -100
+          echo "::error::Observability stack did not become ready"; exit 1
+
+      - name: Pre-Flight State Reset
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: k6 Catalog Load with Remote-Write
+        id: catalog
+        working-directory: k6-performance
+        run: node scripts/run-k6.js scenarios/catalog-load.js --out experimental-prometheus-rw --tag "testid=${TESTID}"
+
+      - name: Mid-Run State Reset
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/chaos-reset
+        with:
+          api-base: http://localhost:4000
+
+      - name: k6 Mixed Workload with Remote-Write
+        id: mixed
+        if: ${{ !cancelled() }}
+        working-directory: k6-performance
+        run: node scripts/run-k6.js scenarios/mixed-workload.js --out experimental-prometheus-rw --tag "testid=${TESTID}"
+
+      - name: k6 Breakpoint Ramp with Remote-Write
+        id: breakpoint
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.breakpoint }}
+        working-directory: k6-performance
+        env:
+          MAX_VUS: ${{ inputs.breakpoint_max_vus }}
+          STEP_DURATION: '20s'
+        run: |
+          if ! [[ "$MAX_VUS" =~ ^[0-9]+$ ]]; then echo "::error::breakpoint_max_vus must be a whole number"; exit 1; fi
+          # The ramp aborts itself when p95 > 1 s or errors > 5%; that abort is the result, not a failure.
+          node scripts/run-k6.js scenarios/breakpoint-test.js --out experimental-prometheus-rw --tag "testid=${TESTID}-breakpoint" || true
+          if [ -f perf-summary-breakpoint.json ]; then
+            {
+              echo "### k6 breakpoint (peak ${MAX_VUS} VUs, 20 s steps)"
+              jq -r '.metrics as $m | [
+                ["peak VUs reached", ($m.vus_max.values.max // "n/a")],
+                ["requests/s", ($m.http_reqs.values.rate // "n/a")],
+                ["p95 (ms)", ($m.http_req_duration.values["p(95)"] // "n/a")],
+                ["failed requests", ($m.http_req_failed.values.rate // "n/a")]
+              ] | .[] | "- \(.[0]): \(.[1])"' perf-summary-breakpoint.json
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Check Every Dashboard Has Data
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          prom() { curl -fsS --get http://localhost:9090/api/v1/query --data-urlencode "query=$1" | jq '.data.result | length'; }
+          fail=0
+          check() {
+            local name="$1" count="$2"
+            if [ "$count" -gt 0 ]; then echo "✅ ${name}: ${count} series"; else echo "❌ ${name}: no data"; fail=1; fi
+          }
+          check "k6 requests for ${TESTID}" "$(prom "k6_http_reqs_total{testid=\"${TESTID}\"}")"
+          check "k6 p95 by endpoint" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\"}")"
+          check "k6 catalog p95 (correlation panel)" "$(prom "k6_http_req_duration_p95{testid=\"${TESTID}\",name=\"GET /api/books\"}")"
+          check "backend heap (json-exporter)" "$(prom 'buggybooks_memory_heap_used_bytes')"
+          for uid in bb-k6-load bb-server bb-jmeter; do
+            if curl -fsS "http://localhost:3000/api/dashboards/uid/${uid}" >/dev/null; then
+              echo "✅ Grafana dashboard ${uid} provisioned"
+            else
+              echo "❌ Grafana dashboard ${uid} missing"; fail=1
+            fi
+          done
+          exit "$fail"
+
+      - name: Archive Prometheus TSDB Snapshot
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          NAME="$(curl -fsS -X POST http://localhost:9090/api/v1/admin/tsdb/snapshot | jq -r '.data.name')"
+          mkdir -p observability-artifacts
+          docker cp "obs-prometheus:/prometheus/snapshots/${NAME}" "observability-artifacts/tsdb-snapshot"
+          tar -czf "observability-artifacts/prometheus-tsdb-${TESTID}.tar.gz" -C observability-artifacts tsdb-snapshot
+          rm -rf observability-artifacts/tsdb-snapshot
+          cp k6-performance/perf-summary-catalog.json k6-performance/perf-summary-mixed.json k6-performance/perf-summary-breakpoint.json observability-artifacts/ 2>/dev/null || true
+          {
+            echo "### Observability snapshot (${TESTID})"
+            echo ""
+            echo "Prometheus TSDB snapshot archived. Replay it locally: see infra/observability/README.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stack Logs on Failure
+        if: failure()
+        run: docker compose -f infra/observability/docker-compose.yml logs --no-color | tail -200
+
+      - name: Stop Observability Stack
+        if: always()
+        run: npm run obs:down
+
+      - name: Stop Ephemeral BuggyBooks Environment
+        if: always()
+        uses: ./.github/actions/buggybooks-down
+        with:
+          artifact-name: observability-buggybooks-container-logs
+
+      - name: Upload Snapshot
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: observability-snapshot
+          path: observability-artifacts
+          retention-days: 7
+
+  # Never on PRs, so a rehearsal can't write to the published history.
+  publish-trends:
+    name: Publish Perf Trend Page
+    needs: snapshot
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js via .nvmrc
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download Snapshot Summaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: observability-snapshot
+          path: observability-artifacts
+
+      - name: Restore Published History
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p perf-pages
+          if gh api "repos/${REPO}/contents/AutomationReports/perf/perf-history.json?ref=gh-pages" \
+              -H 'Accept: application/vnd.github.raw' > perf-pages/perf-history.json 2>/dev/null; then
+            echo "Restored $(jq '.history | length' perf-pages/perf-history.json) runs"
+          else
+            echo '{"version":"1.0.0","history":[]}' > perf-pages/perf-history.json
+            echo "No published history yet; starting a new one"
+          fi
+
+      - name: Append Tonight's Runs
+        env:
+          TARGET_ENV: DOCKER
+        run: |
+          for f in observability-artifacts/perf-summary-catalog.json observability-artifacts/perf-summary-mixed.json; do
+            [ -f "$f" ] || continue
+            # Records the run; the drift gate's exit code is not this job's concern.
+            node k6-performance/scripts/report-perf-summary.js "$f" "Nightly $(basename "$f" .json)" \
+              --history="$PWD/perf-pages/perf-history.json" --html="$PWD/perf-pages/$(basename "$f" .json).html" || true
+          done
+          cp docs/portal/perf-trends.html perf-pages/index.html
+          echo "History now holds $(jq '.history | length' perf-pages/perf-history.json) runs"
+
+      - name: Publish to gh-pages (AutomationReports/perf)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/publish-gh-pages.sh perf-pages AutomationReports/perf

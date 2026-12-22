@@ -1,0 +1,26 @@
+# Sprint 11.3: Prometheus for local performance runs.
+# k6 pushes with --out experimental-prometheus-rw to /api/v1/write (remote-write receiver on).
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # BuggyBooks has no Prometheus endpoint, so json-exporter turns GET /api/metrics into metrics.
+  # The backend runs from infra/docker-compose.test.yml and publishes :4000 on the host.
+  - job_name: buggybooks
+    metrics_path: /probe
+    params:
+      module: [buggybooks]
+    static_configs:
+      - targets: ['http://host.docker.internal:4000/api/metrics']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979

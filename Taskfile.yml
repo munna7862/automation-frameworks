@@ -80,7 +80,22 @@ tasks:
   perf:jmeter:
     desc: 'Run JMeter catalog load test headless against local DOCKER environment'
     cmds:
-      - jmeter -n -t jmeter/Tests/BuggyBooks_Catalog_Load.jmx -l jmeter/Results/catalog_report.jtl -e -o jmeter/Results/html-dashboard -Jserver.host=localhost -Jserver.port=4000
+      - npm run perf:jmeter
+
+  obs:up:
+    desc: 'Start the observability stack (Prometheus, Grafana, InfluxDB, json-exporter)'
+    cmds:
+      - npm run obs:up
+
+  obs:down:
+    desc: 'Stop the observability stack'
+    cmds:
+      - npm run obs:down
+
+  perf:smoke:obs:
+    desc: 'Run the k6 smoke with Prometheus remote-write on (needs obs:up)'
+    cmds:
+      - npm run perf:smoke:obs
 
   report:allure:
     desc: 'Generate and open Playwright Allure report'
