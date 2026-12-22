@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-10.3-SELENIUM-WDIO-PARITY`
 **Phase Mapping**: [Phase 10](../Phases/phase_10_ui_quality_web_vitals_and_framework_parity.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: Not Started
+**Sprint Status**: Done (Dec 22)
 **Branch**: `feat/sprint-10.3-framework-parity`
 **Depends On**: Sprint 7.1 (DOCKER), Sprint 7.2 (seeders), Sprint 6.4 (lint for Selenium/WDIO)
 **Sprint Goal**: Bring Selenium and WebdriverIO to a 12-test critical-journey parity set on Google Chrome, add parallelism and a Selenium Grid option, and refresh the comparison benchmark with like-for-like data.
