@@ -37,4 +37,13 @@ export class CartPage extends BasePage {
       'Expected exactly one cart item to be removed'
     );
   }
+
+  /** Sprint 10.3: leaves the cart for the checkout wizard. */
+  public async proceedToCheckout(): Promise<void> {
+    const button = By.xpath(
+      '//button[contains(normalize-space(), "Proceed to Checkout")] | //a[contains(normalize-space(), "Proceed to Checkout")]'
+    );
+    await this.waitForClickable(button);
+    await this.doClick(button, 'Proceeding to checkout');
+  }
 }
