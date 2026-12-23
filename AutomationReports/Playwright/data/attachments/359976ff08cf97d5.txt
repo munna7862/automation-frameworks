@@ -1,0 +1,32 @@
+[2026-12-23 18:03:07] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1798011187411-2e1a51ae
+[2026-12-23 18:03:07] INFO: Network interception enabled with mode: api-only
+[2026-12-23 18:03:08] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:08] INFO: Entering full name: Full profile_user_UcXCE
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Entering username: profile_user_UcXCE
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:09] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:10] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:10] INFO: Clicking on Profile navbar link
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:10] INFO: Selecting file for avatar upload: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/src/test-data/ui/Profile/invalid_file.txt
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:10] INFO: Clicking Upload Image button
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:11] INFO: Getting upload error message text
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:11] INFO: Verifying file extension filter 400 error message - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:11] INFO: Captured 12 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Profile-Test_005_ProfilePi-c3535-Validation-smoke-regression-chrome/network-log.json
+[2026-12-23 18:03:11] INFO: Cleaned up ephemeral test session: pw-w2-1-1798011187411-2e1a51ae

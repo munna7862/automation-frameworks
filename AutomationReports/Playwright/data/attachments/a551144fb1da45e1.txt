@@ -1,0 +1,22 @@
+[2026-12-23 18:03:01] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1798011181099-2327d102
+[2026-12-23 18:03:01] INFO: Network interception enabled with mode: api-only
+[2026-12-23 18:03:01] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:01] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:02] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:02] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:02] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:02] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:03] INFO: Getting book detail title
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:03] INFO: Getting book detail title
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:03] INFO: Getting book detail title
+no test runtime is found. Please check test framework configuration
+[2026-12-23 18:03:03] INFO: Captured 39 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Performance-Test_001_CoreW-4a2cd--budgets-perf-ui-regression-chrome/network-log.json
+[2026-12-23 18:03:03] INFO: Cleaned up ephemeral test session: pw-w4-3-1798011181099-2327d102
