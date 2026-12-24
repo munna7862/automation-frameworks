@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T07:38:00.776Z",
+  "generatedAt": "2026-12-24T07:43:26.166Z",
   "windowDays": 30,
-  "runCount": 72,
+  "runCount": 73,
   "frameworks": [
     "playwright",
     "selenium",
@@ -73,6 +73,14 @@
         "flaky": 0,
         "total": 75,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-23",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
       }
     ],
     "wdio": [
@@ -139,6 +147,14 @@
         "flaky": 0,
         "total": 123,
         "passRate": 0.992
+      },
+      {
+        "date": "2026-12-23",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
       }
     ],
     "playwright": [
@@ -213,6 +229,14 @@
         "flaky": 0,
         "total": 245,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-24",
+        "passed": 82,
+        "failed": 0,
+        "flaky": 0,
+        "total": 82,
+        "passRate": 1
       }
     ]
   },
@@ -256,8 +280,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 28398,
-      "runs": 6
+      "avgMs": 28035,
+      "runs": 7
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -284,8 +308,8 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 16612,
-      "runs": 3
+      "avgMs": 15429,
+      "runs": 4
     },
     {
       "id": "UI_CART_03",
