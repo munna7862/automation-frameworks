@@ -1,0 +1,11 @@
+.........Console Logs.........
+
+[32m[2026-12-24 18:10:20] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2026-12-24 18:10:20] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2026-12-24 18:10:20] INFO: Clicking Login link in navbar[39m
+[32m[2026-12-24 18:10:21] INFO: Cleared input value[39m
+[32m[2026-12-24 18:10:21] INFO: Set input value to taryn_w0_my194vp3_2df7c7_1[39m
+[32m[2026-12-24 18:10:21] INFO: Cleared input value[39m
+[32m[2026-12-24 18:10:21] INFO: Set input value to Password123![39m
+[32m[2026-12-24 18:10:21] INFO: Clicking Sign In button[39m
+[32m[2026-12-24 18:10:21] INFO: Opening the profile page[39m
