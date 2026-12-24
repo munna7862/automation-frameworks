@@ -216,7 +216,7 @@
     <header>
       <div class="header-title">
         <h1>⚡ Nightly perf-summary-catalog</h1>
-        <p>Executed: Thu, 24 Dec 2026 03:00:23 GMT | Engine: k6 v2.2.0 (Portable Node Runner)</p>
+        <p>Executed: Thu, 24 Dec 2026 10:02:06 GMT | Engine: k6 v2.2.0 (Portable Node Runner)</p>
       </div>
       <div>
         <span class="status-badge badge-pass">PASSED</span>
@@ -228,22 +228,22 @@
       <div class="kpi-card">
         <div class="kpi-label">Peak Concurrency</div>
         <div class="kpi-value">50 <span style="font-size:14px;color:var(--text-secondary)">VUs</span></div>
-        <div class="kpi-sub">2557 iterations</div>
+        <div class="kpi-sub">2552 iterations</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Total Requests</div>
-        <div class="kpi-value">7,671</div>
+        <div class="kpi-value">7,656</div>
         <div class="kpi-sub">HTTP requests</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Throughput</div>
-        <div class="kpi-value" style="color:var(--color-accent)">252.9</div>
+        <div class="kpi-value" style="color:var(--color-accent)">252.2</div>
         <div class="kpi-sub">Requests / second</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">p95 Latency</div>
         <div class="kpi-value" style="color:var(--color-pass)">
-          1.3 <span style="font-size:14px;color:var(--text-secondary)">ms</span>
+          1.5 <span style="font-size:14px;color:var(--text-secondary)">ms</span>
         </div>
         <div class="kpi-sub">Target: &lt; 300ms</div>
       </div>
@@ -265,26 +265,26 @@
           <line x1="30" y1="155" x2="480" y2="155" stroke="#334155" stroke-width="1"/>
           
       <g class="bar-group">
-        <rect x="30" y="148" width="60" height="7" rx="6" fill="#38bdf8" opacity="0.9">
-          <title>p50: 0.54 ms</title>
+        <rect x="30" y="147" width="60" height="8" rx="6" fill="#38bdf8" opacity="0.9">
+          <title>p50: 0.60 ms</title>
         </rect>
-        <text x="60" y="140" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.5ms</text>
+        <text x="60" y="139" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">0.6ms</text>
         <text x="60" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p50</text>
       </g>
     
       <g class="bar-group">
-        <rect x="125" y="140" width="60" height="15" rx="6" fill="#818cf8" opacity="0.9">
-          <title>p90: 1.09 ms</title>
+        <rect x="125" y="139" width="60" height="16" rx="6" fill="#818cf8" opacity="0.9">
+          <title>p90: 1.18 ms</title>
         </rect>
-        <text x="155" y="132" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.1ms</text>
+        <text x="155" y="131" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.2ms</text>
         <text x="155" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p90</text>
       </g>
     
       <g class="bar-group">
-        <rect x="220" y="137" width="60" height="18" rx="6" fill="#10b981" opacity="0.9">
-          <title>p95: 1.28 ms</title>
+        <rect x="220" y="134" width="60" height="21" rx="6" fill="#10b981" opacity="0.9">
+          <title>p95: 1.48 ms</title>
         </rect>
-        <text x="250" y="129" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.3ms</text>
+        <text x="250" y="126" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">1.5ms</text>
         <text x="250" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">p95</text>
       </g>
     
@@ -297,10 +297,10 @@
       </g>
     
       <g class="bar-group">
-        <rect x="410" y="20" width="60" height="135" rx="6" fill="#ec4899" opacity="0.9">
-          <title>max: 9.63 ms</title>
+        <rect x="410" y="28" width="60" height="127" rx="6" fill="#ec4899" opacity="0.9">
+          <title>max: 9.08 ms</title>
         </rect>
-        <text x="440" y="12" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">9.6ms</text>
+        <text x="440" y="20" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600">9.1ms</text>
         <text x="440" y="172" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="500">max</text>
       </g>
     
@@ -328,44 +328,44 @@
           <tr>
             <td><code>http_req_duration (avg)</code></td>
             <td><code>415.00 ms</code></td>
-            <td><strong>0.67 ms</strong></td>
-            <td><code>-99.84%</code></td>
-            <td><span class="tag badge-pass">IMPROVED (-99.84%)</span></td>
+            <td><strong>0.77 ms</strong></td>
+            <td><code>-99.82%</code></td>
+            <td><span class="tag badge-pass">IMPROVED (-99.82%)</span></td>
           </tr>
           <tr>
             <td><code>http_req_duration (p90)</code></td>
             <td><code>785.00 ms</code></td>
-            <td><strong>1.09 ms</strong></td>
-            <td><code>-99.86%</code></td>
-            <td><span class="tag badge-pass">IMPROVED (-99.86%)</span></td>
+            <td><strong>1.18 ms</strong></td>
+            <td><code>-99.85%</code></td>
+            <td><span class="tag badge-pass">IMPROVED (-99.85%)</span></td>
           </tr>
           <tr>
             <td><code>http_req_duration (p95)</code></td>
             <td><code>800.00 ms</code></td>
-            <td><strong>1.28 ms</strong></td>
-            <td><code>-99.84%</code></td>
-            <td><span class="tag badge-pass">IMPROVED (-99.84%)</span></td>
-          </tr>
-          <tr>
-            <td><code>detail_duration (p95)</code></td>
-            <td><code>700.00 ms</code></td>
-            <td><strong>1.25 ms</strong></td>
+            <td><strong>1.48 ms</strong></td>
             <td><code>-99.82%</code></td>
             <td><span class="tag badge-pass">IMPROVED (-99.82%)</span></td>
           </tr>
           <tr>
             <td><code>catalog_duration (p95)</code></td>
             <td><code>805.00 ms</code></td>
-            <td><strong>1.29 ms</strong></td>
-            <td><code>-99.84%</code></td>
-            <td><span class="tag badge-pass">IMPROVED (-99.84%)</span></td>
+            <td><strong>1.55 ms</strong></td>
+            <td><code>-99.81%</code></td>
+            <td><span class="tag badge-pass">IMPROVED (-99.81%)</span></td>
+          </tr>
+          <tr>
+            <td><code>detail_duration (p95)</code></td>
+            <td><code>700.00 ms</code></td>
+            <td><strong>1.39 ms</strong></td>
+            <td><code>-99.80%</code></td>
+            <td><span class="tag badge-pass">IMPROVED (-99.80%)</span></td>
           </tr>
           <tr>
             <td><code>search_duration (p95)</code></td>
             <td><code>690.00 ms</code></td>
-            <td><strong>1.28 ms</strong></td>
-            <td><code>-99.81%</code></td>
-            <td><span class="tag badge-pass">IMPROVED (-99.81%)</span></td>
+            <td><strong>1.49 ms</strong></td>
+            <td><code>-99.78%</code></td>
+            <td><span class="tag badge-pass">IMPROVED (-99.78%)</span></td>
           </tr>
         </tbody>
       </table>
@@ -389,7 +389,7 @@
           
             <tr>
               <td>catalog status is 200</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -401,7 +401,7 @@
             </tr>
             <tr>
               <td>catalog returns items</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -413,7 +413,7 @@
             </tr>
             <tr>
               <td>search status is 200</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -425,7 +425,7 @@
             </tr>
             <tr>
               <td>search returns results</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -437,7 +437,7 @@
             </tr>
             <tr>
               <td>detail status is 200</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -449,7 +449,7 @@
             </tr>
             <tr>
               <td>detail contains id</td>
-              <td style="color:var(--color-pass)">2557</td>
+              <td style="color:var(--color-pass)">2552</td>
               <td style="color:var(--text-muted)">0</td>
               <td>
                 100.0%
@@ -469,7 +469,7 @@
     <!-- Continuous Historical Performance Trajectory -->
     <div class="section">
       <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">
-        <span>📈 Continuous Historical Performance Trajectory (Last 5 Builds)</span>
+        <span>📈 Continuous Historical Performance Trajectory (Last 7 Builds)</span>
         
           <span class="tag badge-pass">
             STABLE TREND 🟢
@@ -493,8 +493,8 @@
         <text x="42" y="29" text-anchor="end" fill="#64748b" font-size="10">15ms</text>
         <text x="42" y="94" text-anchor="end" fill="#64748b" font-size="10">8ms</text>
         <text x="42" y="159" text-anchor="end" fill="#64748b" font-size="10">0ms</text>
-        <path d="M 50.0,136.6 L 200.0,107.8 L 350.0,144.7 L 500.0,101.5 L 650.0,143.9 L 650.0,155.0 L 50.0,155.0 Z" fill="url(#histGrad)" />
-        <path d="M 50.0,136.6 L 200.0,107.8 L 350.0,144.7 L 500.0,101.5 L 650.0,143.9" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 50.0,136.6 L 150.0,107.8 L 250.0,144.7 L 350.0,101.5 L 450.0,143.9 L 550.0,105.3 L 650.0,142.2 L 650.0,155.0 L 50.0,155.0 Z" fill="url(#histGrad)" />
+        <path d="M 50.0,136.6 L 150.0,107.8 L 250.0,144.7 L 350.0,101.5 L 450.0,143.9 L 550.0,105.3 L 650.0,142.2" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         
         <circle cx="50.0" cy="136.6" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
           <title>Build: df61f52 | p95: 2.12ms | RPS: 252.1 | Err: 0.00% | Date: 2026-12-22T05:04:50.046Z</title>
@@ -502,29 +502,41 @@
         <text x="50.0" y="128.6" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">2.1ms</text>
         <text x="50.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">df61f52</text>
       
-        <circle cx="200.0" cy="107.8" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
+        <circle cx="150.0" cy="107.8" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
           <title>Build: df61f52 | p95: 5.45ms | RPS: 29.4 | Err: 0.00% | Date: 2026-12-22T05:04:50.104Z</title>
         </circle>
-        <text x="200.0" y="99.8" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">5.5ms</text>
-        <text x="200.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">df61f52</text>
+        <text x="150.0" y="99.8" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">5.5ms</text>
+        <text x="150.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">df61f52</text>
       
-        <circle cx="350.0" cy="144.7" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
+        <circle cx="250.0" cy="144.7" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
           <title>Build: 744d81e | p95: 1.19ms | RPS: 253.1 | Err: 0.00% | Date: 2026-12-23T10:01:50.743Z</title>
         </circle>
-        <text x="350.0" y="136.7" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">1.2ms</text>
-        <text x="350.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">744d81e</text>
+        <text x="250.0" y="136.7" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">1.2ms</text>
+        <text x="250.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">744d81e</text>
       
-        <circle cx="500.0" cy="101.5" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
+        <circle cx="350.0" cy="101.5" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
           <title>Build: 744d81e | p95: 6.17ms | RPS: 29.4 | Err: 0.00% | Date: 2026-12-23T10:01:51.310Z</title>
         </circle>
-        <text x="500.0" y="93.5" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">6.2ms</text>
-        <text x="500.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">744d81e</text>
+        <text x="350.0" y="93.5" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">6.2ms</text>
+        <text x="350.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">744d81e</text>
       
-        <circle cx="650.0" cy="143.9" r="6" fill="#10b981" stroke="#1e293b" stroke-width="2">
+        <circle cx="450.0" cy="143.9" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
           <title>Build: 92cd7b7 | p95: 1.28ms | RPS: 252.9 | Err: 0.00% | Date: 2026-12-24T03:00:23.138Z</title>
         </circle>
-        <text x="650.0" y="135.9" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">1.3ms</text>
-        <text x="650.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">92cd7b7</text>
+        <text x="450.0" y="135.9" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">1.3ms</text>
+        <text x="450.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">92cd7b7</text>
+      
+        <circle cx="550.0" cy="105.3" r="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2">
+          <title>Build: 92cd7b7 | p95: 5.73ms | RPS: 29.5 | Err: 0.00% | Date: 2026-12-24T03:00:23.468Z</title>
+        </circle>
+        <text x="550.0" y="97.3" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">5.7ms</text>
+        <text x="550.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">92cd7b7</text>
+      
+        <circle cx="650.0" cy="142.2" r="6" fill="#10b981" stroke="#1e293b" stroke-width="2">
+          <title>Build: b70de2d | p95: 1.48ms | RPS: 252.2 | Err: 0.00% | Date: 2026-12-24T10:02:06.798Z</title>
+        </circle>
+        <text x="650.0" y="134.2" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">1.5ms</text>
+        <text x="650.0" y="173.0" text-anchor="middle" fill="#64748b" font-size="9">b70de2d</text>
       
       </svg>
     
@@ -589,6 +601,24 @@
             <td style="color:var(--color-pass)">0.00%</td>
             <td>—</td>
           </tr>
+          <tr>
+            <td><code>92cd7b7</code></td>
+            <td>2026-12-24 03:00:23</td>
+            <td><code>general</code></td>
+            <td>29.5 req/s</td>
+            <td><strong>5.73 ms</strong></td>
+            <td style="color:var(--color-pass)">0.00%</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>b70de2d</code></td>
+            <td>2026-12-24 10:02:06</td>
+            <td><code>catalog</code></td>
+            <td>252.2 req/s</td>
+            <td><strong>1.48 ms</strong></td>
+            <td style="color:var(--color-pass)">0.00%</td>
+            <td>—</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -608,37 +638,12 @@
         <tbody>
           
           <tr>
-            <td><code>api_error_rate</code></td>
-            <td><code>rate&lt;0.02</code></td>
+            <td><code>http_req_duration{name:GET /api/books?q}</code></td>
+            <td><code>p(95)&lt;800</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
           <tr>
             <td><code>http_req_duration{name:GET /api/books/:id}</code></td>
-            <td><code>p(95)&lt;800</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>http_req_failed</code></td>
-            <td><code>rate&lt;0.02</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>catalog_duration</code></td>
-            <td><code>p(95)&lt;800</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>http_req_duration{name:GET /api/books}</code></td>
-            <td><code>p(95)&lt;800</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>checks</code></td>
-            <td><code>rate&gt;0.99</code></td>
-            <td><span class="tag badge-pass">PASS</span></td>
-          </tr>
-          <tr>
-            <td><code>http_req_duration{name:GET /api/books?q}</code></td>
             <td><code>p(95)&lt;800</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
@@ -653,8 +658,33 @@
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
           <tr>
+            <td><code>catalog_duration</code></td>
+            <td><code>p(95)&lt;800</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>checks</code></td>
+            <td><code>rate&gt;0.99</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>api_error_rate</code></td>
+            <td><code>rate&lt;0.02</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
             <td><code>search_duration</code></td>
             <td><code>p(95)&lt;800</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_duration{name:GET /api/books}</code></td>
+            <td><code>p(95)&lt;800</code></td>
+            <td><span class="tag badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>http_req_failed</code></td>
+            <td><code>rate&lt;0.02</code></td>
             <td><span class="tag badge-pass">PASS</span></td>
           </tr>
         </tbody>
