@@ -5,6 +5,14 @@ All notable changes to the AutomationFrameworks monorepo will be documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.2.0...automation-frameworks-monorepo-v1.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ci:** [Claude Duet] nightly perf check finds k6 data after a slow step ([#183](https://github.com/munna7862/automation-frameworks/issues/183)) ([92cd7b7](https://github.com/munna7862/automation-frameworks/commit/92cd7b76df4a9bc56bad62c346defc67aea0f88c))
+* **wdio:** [Claude Duet] keep retrying payment after a stuck press ([#185](https://github.com/munna7862/automation-frameworks/issues/185)) ([b70de2d](https://github.com/munna7862/automation-frameworks/commit/b70de2d58e8e6a3c2478afb42436251ad6156ed3))
+
 ## [1.2.0](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.1.0...automation-frameworks-monorepo-v1.2.0) (2026-12-22)
 
 
