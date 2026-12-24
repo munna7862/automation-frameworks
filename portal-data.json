@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-24T07:44:41.733Z",
+  "generatedAt": "2026-12-24T08:45:39.037Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,21 +10,21 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "92cd7b7",
+    "commit": "b70de2d",
     "branch": "main",
-    "message": "fix(ci): [Claude Duet] nightly perf check finds k6 data after a slow step (#183)",
-    "ciRun": "89"
+    "message": "fix(wdio): [Claude Duet] keep retrying payment after a stuck press (#185)",
+    "ciRun": "156"
   },
   "kpis": {
     "totalTests": 835,
-    "totalPassed": 834,
-    "totalFailed": 0,
+    "totalPassed": 833,
+    "totalFailed": 1,
     "totalSkipped": 1,
-    "overallPassRate": "100.0%",
+    "overallPassRate": "99.9%",
     "activeFrameworks": 7,
-    "totalDurationMs": 376174,
+    "totalDurationMs": 371865,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "PASSED"
+    "qualityGateStatus": "ACTION REQUIRED"
   },
   "frameworks": {
     "playwright": {
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 91760,
+        "durationMs": 84027,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 38191,
+        "durationMs": 36422,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "PASSED",
+      "status": "FAILED",
       "metrics": {
         "total": 15,
-        "passed": 15,
-        "failed": 0,
+        "passed": 14,
+        "failed": 1,
         "skipped": 0,
-        "durationMs": 51223,
-        "passRate": "100.0%"
+        "durationMs": 56416,
+        "passRate": "93.3%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
