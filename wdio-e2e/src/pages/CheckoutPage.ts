@@ -198,14 +198,29 @@ export class CheckoutPage extends BasePage {
       await this.logMessage('INFO', 'The Next click placed the payment request; it failed');
       return;
     }
+    // Nightly Dec 24: after a failed payment and a retry, a Next click left the wizard with no
+    // confirmation, no error and no submit button. Leave the press there (as the Playwright page
+    // object does) so the caller's retry loop waits and presses again, instead of failing here.
+    if (nextWasClicked && (await this.visibleSubmitButtons()).length === 0) {
+      await this.logMessage(
+        'WARN',
+        `Next click led to no submit button yet; visible buttons: ${await this.describeVisibleButtons()}`
+      );
+      return;
+    }
 
     // After a failed payment the confirm step can show two matching buttons; use the visible one.
     const submitSelector =
       'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]';
-    await browser.waitUntil(
-      async () => (await $$(submitSelector).filter((b) => b.isDisplayed())).length > 0,
-      { timeout: 15000, timeoutMsg: 'No visible submit button on the confirm step' }
-    );
+    const found = await browser
+      .waitUntil(async () => (await this.visibleSubmitButtons()).length > 0, { timeout: 15000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!found) {
+      throw new Error(
+        `No visible submit button on the confirm step; visible buttons: ${await this.describeVisibleButtons()}`
+      );
+    }
     const submitBtn = (await $$(submitSelector).filter((b) => b.isDisplayed()))[0];
     await submitBtn.scrollIntoView();
 
@@ -221,6 +236,24 @@ export class CheckoutPage extends BasePage {
         (el as HTMLElement).click();
       }, submitBtn);
     }
+  }
+
+  private async visibleSubmitButtons(): Promise<WebdriverIO.Element[]> {
+    return $$('button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]').filter(
+      (b) => b.isDisplayed()
+    );
+  }
+
+  // For failure messages: the text and class of each visible button, so a log shows the step.
+  private async describeVisibleButtons(): Promise<string> {
+    const parts: string[] = await browser
+      .execute(() =>
+        Array.from(document.querySelectorAll('button'))
+          .filter((b) => b.offsetParent !== null)
+          .map((b) => `"${(b.textContent || '').trim().slice(0, 30)}" .${b.className || '-'}`)
+      )
+      .catch(() => [] as string[]);
+    return parts.length ? parts.join(', ') : 'none';
   }
 
   public async clickFinalSubmit(): Promise<void> {
@@ -316,7 +349,13 @@ export class CheckoutPage extends BasePage {
         return text.replace(/\s+/g, ' ').trim();
       }
 
-      await this.clickCompletePayment();
+      try {
+        await this.clickCompletePayment();
+      } catch (error) {
+        // One stuck press should not end the retries; the last attempt still fails loudly.
+        if (attempt === maxAttempts) throw error;
+        await this.logMessage('WARN', `Payment press failed on attempt ${attempt}: ${error}`);
+      }
 
       const confirmed = await browser
         .waitUntil(
