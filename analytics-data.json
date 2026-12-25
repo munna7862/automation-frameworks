@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:55:55.108Z",
+  "generatedAt": "2026-12-25T07:55:39.590Z",
   "windowDays": 30,
   "runCount": 75,
   "frameworks": [
@@ -171,6 +171,14 @@
         "flaky": 0,
         "total": 30,
         "passRate": 0.967
+      },
+      {
+        "date": "2026-12-25",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
       }
     ],
     "playwright": [
@@ -253,14 +261,6 @@
         "flaky": 0,
         "total": 245,
         "passRate": 1
-      },
-      {
-        "date": "2026-12-25",
-        "passed": 6,
-        "failed": 0,
-        "flaky": 0,
-        "total": 6,
-        "passRate": 1
       }
     ]
   },
@@ -273,7 +273,7 @@
       {
         "workflow": "Nightly Regression Suite",
         "redAt": "2026-12-24T07:39:26.311Z",
-        "greenAt": "2026-12-25T07:51:58.595Z",
+        "greenAt": "2026-12-25T07:51:38.991Z",
         "hours": 24.2
       }
     ]
@@ -311,8 +311,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 28847,
-      "runs": 9
+      "avgMs": 28501,
+      "runs": 10
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
