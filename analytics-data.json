@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T07:55:46.399Z",
+  "generatedAt": "2026-12-25T07:55:55.108Z",
   "windowDays": 30,
   "runCount": 75,
   "frameworks": [
@@ -84,14 +84,6 @@
       },
       {
         "date": "2026-12-24",
-        "passed": 15,
-        "failed": 0,
-        "flaky": 0,
-        "total": 15,
-        "passRate": 1
-      },
-      {
-        "date": "2026-12-25",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -261,6 +253,14 @@
         "flaky": 0,
         "total": 245,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-25",
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "total": 6,
+        "passRate": 1
       }
     ]
   },
@@ -273,7 +273,7 @@
       {
         "workflow": "Nightly Regression Suite",
         "redAt": "2026-12-24T07:39:26.311Z",
-        "greenAt": "2026-12-25T07:52:09.478Z",
+        "greenAt": "2026-12-25T07:51:58.595Z",
         "hours": 24.2
       }
     ]
@@ -339,8 +339,8 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 14147,
-      "runs": 6
+      "avgMs": 14886,
+      "runs": 5
     },
     {
       "id": "UI_CART_03",
