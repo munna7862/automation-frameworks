@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T08:45:38.913Z",
+  "generatedAt": "2026-12-25T07:55:30.771Z",
   "windowDays": 30,
-  "runCount": 74,
+  "runCount": 75,
   "frameworks": [
     "playwright",
     "selenium",
@@ -253,20 +253,28 @@
         "flaky": 0,
         "total": 245,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-25",
+        "passed": 82,
+        "failed": 0,
+        "flaky": 0,
+        "total": 82,
+        "passRate": 1
       }
     ]
   },
   "flakiness": [],
   "quarantineCandidates": [],
   "mttr": {
-    "meanHours": null,
-    "open": true,
+    "meanHours": 24.2,
+    "open": false,
     "incidents": [
       {
         "workflow": "Nightly Regression Suite",
         "redAt": "2026-12-24T07:39:26.311Z",
-        "greenAt": null,
-        "hours": null
+        "greenAt": "2026-12-25T07:51:54.920Z",
+        "hours": 24.2
       }
     ]
   },

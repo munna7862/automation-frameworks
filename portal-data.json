@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-24T08:45:39.037Z",
+  "generatedAt": "2026-12-25T07:55:30.926Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,18 +13,18 @@
     "commit": "b70de2d",
     "branch": "main",
     "message": "fix(wdio): [Claude Duet] keep retrying payment after a stuck press (#185)",
-    "ciRun": "156"
+    "ciRun": "90"
   },
   "kpis": {
     "totalTests": 835,
-    "totalPassed": 833,
-    "totalFailed": 1,
+    "totalPassed": 834,
+    "totalFailed": 0,
     "totalSkipped": 1,
-    "overallPassRate": "99.9%",
+    "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 371865,
+    "totalDurationMs": 355609,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "ACTION REQUIRED"
+    "qualityGateStatus": "PASSED"
   },
   "frameworks": {
     "playwright": {
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "FAILED",
+      "status": "PASSED",
       "metrics": {
         "total": 15,
-        "passed": 14,
-        "failed": 1,
+        "passed": 15,
+        "failed": 0,
         "skipped": 0,
-        "durationMs": 56416,
-        "passRate": "93.3%"
+        "durationMs": 40160,
+        "passRate": "100.0%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
