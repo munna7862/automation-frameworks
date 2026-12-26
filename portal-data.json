@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-26T07:37:40.653Z",
+  "generatedAt": "2026-12-26T19:28:21.000Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "b70de2d",
+    "commit": "1d0fd07",
     "branch": "main",
-    "message": "fix(wdio): [Claude Duet] keep retrying payment after a stuck press (#185)",
-    "ciRun": "91"
+    "message": "[GPT Dot] feat(infra): correlate catalog p95 across k6 and BuggyBooks (#186)",
+    "ciRun": "90"
   },
   "kpis": {
     "totalTests": 835,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 372300,
+    "totalDurationMs": 357885,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 95796,
+        "durationMs": 72056,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 33651,
+        "durationMs": 42976,
         "passRate": "100.0%"
       },
       "highlights": [
