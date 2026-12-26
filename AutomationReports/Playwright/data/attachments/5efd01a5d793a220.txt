@@ -1,0 +1,3 @@
+[2026-12-27 06:24:11] INFO: Inventory report request took: 3008 ms
+no test runtime is found. Please check test framework configuration
+[2026-12-27 06:24:11] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1798314848782-7152002b
