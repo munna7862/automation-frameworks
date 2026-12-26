@@ -29,3 +29,12 @@ module.exports = {
     'subject-case': [0]
   }
 };
+
+// Parse the owner-required attribution before validating the conventional header.
+module.exports.parserPreset = {
+  name: 'conventional-changelog-conventionalcommits',
+  parserOpts: {
+    headerPattern: /^(?:\[GPT Dot\] )?([^\s:()!]*)(?:\((.*)\))?!?: (.*)$/,
+    breakingHeaderPattern: /^(?:\[GPT Dot\] )?([^\s:()!]*)(?:\((.*)\))?!: (.*)$/
+  }
+};

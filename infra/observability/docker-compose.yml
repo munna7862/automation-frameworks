@@ -7,7 +7,7 @@
 #   grafana        :3000  dashboards provisioned from files, anonymous viewer (local only)
 #
 # Start the BuggyBooks test environment first, then this stack:
-#   docker compose -f infra/docker-compose.test.yml up -d --wait
+#   BB_METRICS=1 BUGGYBOOKS_TAG=sha-c76c02c docker compose -f infra/docker-compose.test.yml up -d --wait
 #   npm run obs:up
 #
 # Every port is bound to 127.0.0.1. Credentials are local-only defaults and can be
@@ -18,6 +18,7 @@ services:
   prometheus:
     image: prom/prometheus:v3.17.0
     container_name: obs-prometheus
+    networks: [default, buggybooks]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -85,3 +86,9 @@ services:
     depends_on:
       - prometheus
       - influxdb
+
+# Join the test stack for direct scrapes. The backend never publishes 9464.
+networks:
+  buggybooks:
+    external: true
+    name: ${BUGGYBOOKS_NETWORK:-infra_default}

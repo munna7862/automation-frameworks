@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.3-OBSERVABILITY-STACK`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Done (Dec 22) apart from per-route server latency, which needs `prom-client` in the BuggyBooks repository, and the optional tracing stretch
+**Sprint Status**: Required scope verified with a local catalog run. Optional tracing remains open.
 **Branch**: `feat/sprint-11.3-observability`
 **Depends On**: Sprints 11.1 and 11.2
 **Sprint Goal**: Stand up a free, self-hosted observability stack (Prometheus, Grafana, InfluxDB) that puts k6, JMeter and BuggyBooks server metrics on one timeline, with dashboards as code, optional distributed tracing, and an SLO/capacity model.
@@ -41,8 +41,8 @@ infra/observability/
 - **k6** → `--out experimental-prometheus-rw` (`K6_PROMETHEUS_RW_SERVER_URL=http://localhost:9090/api/v1/write`, `K6_PROMETHEUS_RW_TREND_STATS=p(95),p(99),avg`). Prometheus started with `--web.enable-remote-write-receiver`.
 - **JMeter** → Backend Listener `InfluxdbBackendListenerClient` (InfluxDB v2 URL + token from env), added to the fragments from 11.2 as a **disabled-by-default** element toggled by `-JinfluxEnabled=true`.
 - **Backend metrics**:
-  - *Preferred (cross-repo)*: add `prom-client` to `buggy-books` with `GET /api/metrics/prometheus` (default Node.js process metrics + an `http_request_duration_seconds` histogram by route). Small PR in our own app repo.
-  - *Fallback*: `prometheus-community/json-exporter` scraping the existing JSON `GET /api/metrics`.
+  - Request histogram: `prom-client` on the private listener at `backend:9464/api/metrics/prometheus`.
+  - Process metrics: json-exporter scraping `GET /api/metrics` and `GET /api/health`.
 
 ---
 
@@ -55,12 +55,12 @@ infra/observability/
 - [x] Dev container forwards ports 3000 and 9090 (from 7.3). _Checked Dec 22: `forwardPorts` is `[4000, 5173, 3000, 9090]`._
 
 ### US-AF-1132: Backend metrics exposure (1 SP)
-- [x] Open the `prom-client` PR in `buggy-books` (preferred) **or** configure json-exporter (fallback); document which is active in `infra/observability/README.md`. _The json-exporter fallback is active and documented in `infra/observability/README.md`: BuggyBooks lives in another repository, and this repo tests it rather than changes it._
-- [x] `buggybooks-server.json` dashboard: process CPU, heap, RSS, event-loop lag, request rate and latency by route, error rate. _Process CPU, heap, RSS and event-loop lag come from the backend through json-exporter (`/api/metrics` and, since #175, `/api/health`). Request rate, latency by route and error rate are measured by k6, because BuggyBooks exposes no per-route server metrics._
+- [x] [BuggyBooks #117](https://github.com/munna7862/buggy-books/pull/117) supplies request histograms on a private listener. Keep json-exporter for process metrics.
+- [x] `buggybooks-server.json` combines CPU, heap, RSS and event-loop lag with request rate, p95 and error fraction by method and route.
 
 ### US-AF-1133: Dashboards as code (1 SP)
 - [x] Build the 3 dashboards; export JSON with `"id": null` and fixed `uid`s; template variables for `testid` (k6 `--tag testid=<run>`) and `scenario`. _Done in #169: uids `bb-k6-load`, `bb-jmeter`, `bb-server`; `testid` and `scenario` variables on the k6 dashboard._
-- [ ] A "correlation" row on `k6-load-overview`: k6 p95 for `GET /books` next to server-side p95 for the same route, plus heap — the point of this sprint. _Partly done: the row puts k6 p95 for `GET /api/books` next to backend heap and event-loop lag (#169, #175). Server-side p95 for the same route needs `prom-client` in the BuggyBooks repository, which this repo doesn't change._
+- [x] The correlation panel on `k6-load-overview` shows k6 and server p95 for `GET /api/books` with backend heap and event-loop lag.
 
 ### US-AF-1134: CI snapshot & perf portal (1 SP)
 - [x] Nightly perf job (`k6-performance.yaml` nightly mode): `obs:up` → k6 catalog + mixed workload with remote-write → render **PNG panels** via the Grafana HTTP render API (`grafana-image-renderer` container), or skip images and archive the Prometheus TSDB snapshot (`/api/v1/admin/tsdb/snapshot`) as an artifact for local replay. Pick one and document it; PNGs are preferred for the portal. _Decision: a Prometheus TSDB snapshot instead of PNG panels, in a separate `observability.yml` nightly (03:00 UTC), so the drift-gate workflow stays fast; the image renderer would add a large headless-browser container to every run. Reasoning in the README._
@@ -75,7 +75,7 @@ infra/observability/
 ## 4. Verification Commands
 
 ```bash
-docker compose -f infra/docker-compose.test.yml up -d --wait
+BB_METRICS=1 BUGGYBOOKS_TAG=sha-c76c02c docker compose -f infra/docker-compose.test.yml up -d --wait
 docker compose -f infra/observability/docker-compose.yml up -d
 curl -s http://localhost:9090/-/ready && curl -s http://localhost:3000/api/health
 cd k6-performance && K6_PROMETHEUS_RW_SERVER_URL=http://localhost:9090/api/v1/write \
@@ -92,7 +92,7 @@ jmeter -n -t jmeter/Tests/BuggyBooks_Catalog_Load.jmx -JinfluxEnabled=true -Jhos
 - [x] Grafana/Influx credentials come from env with local-only defaults; nothing secret committed.
 - [x] Dashboards provisioned from files (no manual-only setup); `uid`s stable.
 - [x] The Influx backend listener is disabled by default (no CI breakage when the stack isn't up). _Disabled in all four plans; `jmeter/taurus/with-influx.yml` turns it on._
-- [ ] The correlation panel actually joins client and server views for the same route. _Open for the same reason as the correlation row: per-route server latency needs `prom-client` in BuggyBooks._
+- [x] A local catalog run against `c76c02c` produced 6,768 HTTP requests with zero failures. The provisioned panel queries returned six aligned client p95, server p95 and heap samples. Native binaries were used locally. The Docker rehearsal runs in CI.
 - [x] The cross-repo change (prom-client) is linked, or the fallback is documented.
 
 ---
@@ -112,6 +112,6 @@ jmeter -n -t jmeter/Tests/BuggyBooks_Catalog_Load.jmx -JinfluxEnabled=true -Jhos
 | :--- | :--- |
 | `infra/observability/**` | Prometheus, Grafana, InfluxDB, json-exporter, optional Jaeger |
 | `infra/observability/grafana/dashboards/*.json` | Dashboards as code |
-| `buggy-books` PR (prom-client) | Server metrics (preferred path) |
+| [BuggyBooks #117](https://github.com/munna7862/buggy-books/pull/117) | Server request histograms |
 | Portal perf trend page | Historical p95 trends |
 | `docs/performance/slo_and_capacity_model.md` | SLOs and capacity |

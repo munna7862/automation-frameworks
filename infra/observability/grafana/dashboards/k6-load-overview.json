@@ -502,13 +502,13 @@
     },
     {
       "type": "timeseries",
-      "title": "Catalog p95 (k6, GET /api/books) vs backend heap",
+      "title": "Catalog p95 · GET /api/books · k6 and server",
       "id": 13,
       "datasource": {
         "type": "prometheus",
         "uid": "obs-prometheus"
       },
-      "description": "Client latency for the catalog next to the server view on one timeline: heap and event-loop lag. BuggyBooks exposes no per-route server latency (that needs prom-client in buggy-books), so a slow GET /api/books with a flat event loop points at the client or network side.",
+      "description": "k6 catalog p95 and server histogram p95 (30s) in ms alongside heap and event-loop lag. Only k6 follows run and scenario filters. Server includes all GET /api/books traffic, including searches. Select the run time range and isolate the backend.",
       "gridPos": {
         "h": 9,
         "w": 24,
@@ -562,6 +562,15 @@
           "expr": "buggybooks_event_loop_lag_ms_p95",
           "legendFormat": "backend event-loop lag p95 (ms)",
           "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "obs-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"buggybooks-http\",method=\"GET\",route=\"/api/books\"}[30s]))) * 1000",
+          "legendFormat": "server p95 GET /api/books (ms)",
+          "refId": "D"
         }
       ]
     }

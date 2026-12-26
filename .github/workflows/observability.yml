@@ -79,6 +79,10 @@ jobs:
 
       - name: Start Ephemeral BuggyBooks Environment
         uses: ./.github/actions/buggybooks-up
+        env:
+          BB_METRICS: '1'
+        with:
+          backend-tag: sha-c76c02c
 
       - name: Start Observability Stack
         run: npm run obs:up
@@ -102,7 +106,10 @@ jobs:
       - name: k6 Catalog Load with Remote-Write
         id: catalog
         working-directory: k6-performance
-        run: node scripts/run-k6.js scenarios/catalog-load.js --out experimental-prometheus-rw --tag "testid=${TESTID}"
+        run: |
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          node scripts/run-k6.js scenarios/catalog-load.js --out experimental-prometheus-rw --tag "testid=${TESTID}"
+          echo "end=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - name: Mid-Run State Reset
         if: ${{ !cancelled() }}
@@ -190,6 +197,12 @@ jobs:
               ] | .[] | "- \(.[0]): \(.[1])"' perf-summary-breakpoint.json
             } >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Verify provisioned catalog p95 and heap over the original load window
+        env:
+          START: ${{ steps.catalog.outputs.start }}
+          END: ${{ steps.catalog.outputs.end }}
+        run: node infra/observability/check-correlation.mjs "$TESTID" "$START" "$END"
 
       - name: Check Every Dashboard Has Data
         if: ${{ !cancelled() }}

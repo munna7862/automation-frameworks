@@ -2,7 +2,7 @@
   "id": null,
   "uid": "bb-server",
   "title": "BuggyBooks Server",
-  "description": "Backend process metrics from GET /api/metrics and GET /api/health (json-exporter), and request rate/latency measured by k6.",
+  "description": "Backend process metrics from GET /api/metrics and GET /api/health (json-exporter), and request rate, latency and error fraction from the backend histogram.",
   "tags": ["buggybooks", "performance", "sprint-11.3"],
   "timezone": "utc",
   "schemaVersion": 41,
@@ -378,7 +378,7 @@
     },
     {
       "type": "row",
-      "title": "Requests (client-measured by k6)",
+      "title": "Requests (server, 30s window)",
       "id": 9,
       "collapsed": false,
       "gridPos": {
@@ -430,8 +430,8 @@
             "type": "prometheus",
             "uid": "obs-prometheus"
           },
-          "expr": "sum by (name) (rate(k6_http_reqs_total[30s]))",
-          "legendFormat": "{{name}}",
+          "expr": "sum by (method, route) (rate(http_request_duration_seconds_count{job=\"buggybooks-http\"}[30s]))",
+          "legendFormat": "{{method}} {{route}}",
           "refId": "A"
         }
       ]
@@ -477,15 +477,15 @@
             "type": "prometheus",
             "uid": "obs-prometheus"
           },
-          "expr": "max by (name) (k6_http_req_duration_p95) * 1000",
-          "legendFormat": "{{name}}",
+          "expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(http_request_duration_seconds_bucket{job=\"buggybooks-http\"}[30s]))) * 1000",
+          "legendFormat": "{{method}} {{route}}",
           "refId": "A"
         }
       ]
     },
     {
       "type": "timeseries",
-      "title": "Error rate",
+      "title": "HTTP 4xx and 5xx fraction by route",
       "id": 12,
       "datasource": {
         "type": "prometheus",
@@ -524,8 +524,8 @@
             "type": "prometheus",
             "uid": "obs-prometheus"
           },
-          "expr": "avg(k6_http_req_failed_rate)",
-          "legendFormat": "failed",
+          "expr": "(sum by (method, route) (rate(http_request_duration_seconds_count{job=\"buggybooks-http\",status=~\"[45]..\"}[30s])) or 0 * sum by (method, route) (rate(http_request_duration_seconds_count{job=\"buggybooks-http\"}[30s]))) / (sum by (method, route) (rate(http_request_duration_seconds_count{job=\"buggybooks-http\"}[30s])) > 0)",
+          "legendFormat": "{{method}} {{route}}",
           "refId": "A"
         }
       ]

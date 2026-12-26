@@ -4,7 +4,7 @@ A free, self-hosted stack that puts k6 runs, JMeter runs and BuggyBooks server m
 
 | Service       | Port (127.0.0.1) | Image                                      | Role                                                                          |
 | :------------ | :--------------- | :----------------------------------------- | :---------------------------------------------------------------------------- |
-| Prometheus    | 9090             | `prom/prometheus:v3.17.0`                  | Remote-write receiver for k6; scrapes the backend through json-exporter       |
+| Prometheus    | 9090             | `prom/prometheus:v3.17.0`                  | Remote-write receiver for k6; scrapes server histograms and json-exporter     |
 | json-exporter | 7979             | `prometheuscommunity/json-exporter:v0.8.0` | Turns `GET /api/metrics` and `GET /api/health` (JSON) into Prometheus metrics |
 | InfluxDB v2   | 8086             | `influxdb:2.10.3`                          | JMeter Backend Listener target (org `buggybooks`, bucket `jmeter`)            |
 | Grafana       | 3000             | `grafana/grafana:13.4.0`                   | Three dashboards provisioned from files; anonymous read-only viewer           |
@@ -14,7 +14,7 @@ Every port is bound to `127.0.0.1`, which is why Grafana's anonymous viewer is a
 ## Run it
 
 ```bash
-docker compose -f infra/docker-compose.test.yml up -d --wait   # BuggyBooks on :4000
+BB_METRICS=1 BUGGYBOOKS_TAG=sha-c76c02c docker compose -f infra/docker-compose.test.yml up -d --wait
 npm run obs:up                                                  # this stack
 npm run perf:smoke:obs                                          # k6 smoke with remote-write, testid=local-smoke
 # open http://localhost:3000 → BuggyBooks Performance → k6 Load Overview
@@ -40,13 +40,17 @@ bzt jmeter/taurus/catalog-load.yml jmeter/taurus/with-influx.yml \
 
 ## Dashboards (`grafana/dashboards/`, fixed uids)
 
-- **k6 Load Overview** (`bb-k6-load`): VUs, requests/s, p95 and failure rate per endpoint, dropped iterations, and a **correlation row**: k6 p95 for `GET /api/books` next to the backend's heap on one timeline.
+- **k6 Load Overview** (`bb-k6-load`): VUs, requests/s, p95 and failure rate per endpoint, dropped iterations, and a **correlation row**: k6 and server p95 for `GET /api/books` alongside heap and event-loop lag.
 - **JMeter Overview** (`bb-jmeter`): samples, errors, p95 and average per transaction (Flux queries on the `jmeter` measurement).
-- **BuggyBooks Server** (`bb-server`): scrape status, uptime, heap used and total, RSS, external memory, plus request rate, p95 and error rate per route as measured by k6.
+- **BuggyBooks Server** (`bb-server`): scrape status, uptime, heap used and total, RSS, external memory, plus request rate, p95 and error rate per route from the backend histogram.
 
 ## Which backend metrics path is active
 
-The **json-exporter fallback** is active. BuggyBooks lives in a separate repository, and adding `prom-client` there (the preferred path) is a change to that app, not to this test repo. `GET /api/metrics` reports uptime and Node.js memory, and a second json-exporter module (`buggybooks_health`) reads process CPU, event-loop lag and active handles from `GET /api/health`. The server dashboard therefore has CPU, heap, RSS and event-loop lag, but no server-side latency per route. Request rate and latency per route come from k6 instead, and the correlation row pairs client latency with server heap and event-loop lag. When `prom-client` lands in BuggyBooks with `GET /api/metrics/prometheus`, add a scrape job for it and switch the correlation panel to the server histogram.
+[BuggyBooks #117](https://github.com/munna7862/buggy-books/pull/117) adds an opt-in listener. Only the observability run enables it. Prometheus joins the test network (`infra_default`, override with `BUGGYBOOKS_NETWORK`) and scrapes `backend:9464/api/metrics/prometheus`. Keep this port unpublished and use a disposable backend. Stop the observability stack before the test stack. The json-exporter jobs still read memory and uptime from `/api/metrics` and CPU, handles and event-loop lag from `/api/health`.
+
+The server panels use 30-second histogram rates. The error fraction covers completed 4xx and 5xx responses. For correlation, set the time picker to the catalog run. Run and scenario filters apply only to k6. Server p95 includes all GETs to the route, including searches that k6 labels separately. The histogram estimate and k6 trend use different windows and populations. Do not subtract their percentiles to estimate network time.
+
+To verify a catalog run, record Unix seconds with `date +%s` immediately before and after the catalog command above. From the repository root run `node infra/observability/check-correlation.mjs my-run START END` with those numbers. Use a unique testid per run. The check reads the provisioned Grafana targets and queries Prometheus at five-second intervals inside that fixed window. It requires at least two timestamps with positive client p95, server p95 and heap, even when checked much later.
 
 ## Nightly snapshot (`.github/workflows/observability.yml`)
 

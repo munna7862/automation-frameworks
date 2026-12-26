@@ -17,6 +17,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
+      BB_METRICS: ${BB_METRICS:-0}
+      BB_METRICS_HOST: 0.0.0.0
       JWT_SECRET: ${JWT_SECRET:-ci-test-secret}
     restart: unless-stopped
     healthcheck:
