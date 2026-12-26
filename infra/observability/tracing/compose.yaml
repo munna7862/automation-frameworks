@@ -1,0 +1,26 @@
+# Standalone project. Do not inherit the normal app's published ports.
+name: buggybooks-tracing
+services:
+  jaeger:
+    profiles: [tracing]
+    image: jaegertracing/jaeger:2.23.0
+    command: ['--config=/etc/jaeger/catalog.yaml']
+    volumes:
+      - ./jaeger.yaml:/etc/jaeger/catalog.yaml:ro
+    ports:
+      - '127.0.0.1:16686:16686'
+
+  backend:
+    profiles: [tracing]
+    image: ghcr.io/munna7862/buggy-books-backend:sha-62090a2
+    environment:
+      BB_TRACING: compose
+      JWT_SECRET: synthetic-disposable-test-only
+      PORT: '4000'
+    ports:
+      - '127.0.0.1:14000:4000'
+    depends_on: [jaeger]
+
+networks:
+  default:
+    internal: true

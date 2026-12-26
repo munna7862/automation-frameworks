@@ -144,3 +144,8 @@ npx playwright test src/tests/ui/A11y/Test_007_A11yScanValidation.spec.ts src/te
 - [x] Verify the server histogram and client p95 against BuggyBooks `c76c02c` with a real catalog load and replay the fixed time range.
 - [x] Independent review of #186 identified missing catalog entries and PR evidence. Added TC-PERF-008 to both catalogs and updated the verification summary.
 - Final approval depends on independent re-review and successful hosted checks on the latest revision.
+
+## Sprint 11.3 optional tracing — US-AF-1135
+
+- [x] Independent plan review identified inherited public ports and automatic exporter settings as privacy risks. Use an isolated project, loopback publishing and the fixed transport from BuggyBooks #118.
+- [x] Verify TC-PERF-009 with a real k6 request and query Jaeger by exact trace ID. Keep Playwright and normal load runs unchanged.

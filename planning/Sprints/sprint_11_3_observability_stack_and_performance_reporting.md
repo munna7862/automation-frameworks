@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.3-OBSERVABILITY-STACK`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Required scope verified with a local catalog run. Optional tracing remains open.
+**Sprint Status**: Required scope verified with a local catalog run. Optional tracing verified with synthetic k6 traffic and local Jaeger.
 **Branch**: `feat/sprint-11.3-observability`
 **Depends On**: Sprints 11.1 and 11.2
 **Sprint Goal**: Stand up a free, self-hosted observability stack (Prometheus, Grafana, InfluxDB) that puts k6, JMeter and BuggyBooks server metrics on one timeline, with dashboards as code, optional distributed tracing, and an SLO/capacity model.
@@ -68,7 +68,7 @@ infra/observability/
 
 ### US-AF-1135: SLOs, capacity model & optional tracing (0.5 SP)
 - [x] `docs/performance/slo_and_capacity_model.md`: SLO per endpoint (p95, error rate), how SLOs map to k6 thresholds, Taurus criteria and Web Vitals budgets; breakpoint results (from `breakpoint-test.js`); capacity headroom; perf-bug triage runbook (client vs server vs network). _First breakpoint result recorded Dec 22 (#172): 200 VUs without an abort, p95 2.99 ms._
-- [ ] *Optional (profile `tracing`)*: Jaeger all-in-one + OpenTelemetry Node SDK in `buggy-books` (cross-repo, opt-in), with k6/Playwright sending `traceparent` headers → slow requests found by tests can be opened as traces. Mark as stretch. _Not done: stretch, and it needs changes in the BuggyBooks repository._
+- [x] *Optional tracing profile*: [BuggyBooks #118](https://github.com/munna7862/buggy-books/pull/118) exports a catalog server span. The [k6 probe](../../infra/observability/README.md#optional-local-tracing-us-af-1135) sends a sampled traceparent, checks the exact trace in Jaeger and prints its local link. No client span or Playwright instrumentation.
 
 ---
 
