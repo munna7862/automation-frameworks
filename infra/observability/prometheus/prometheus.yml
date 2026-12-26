@@ -9,7 +9,7 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  # BuggyBooks has no Prometheus endpoint, so json-exporter turns GET /api/metrics into metrics.
+  # json-exporter turns GET /api/metrics into metrics.
   # The backend runs from infra/docker-compose.test.yml and publishes :4000 on the host.
   - job_name: buggybooks
     metrics_path: /probe
@@ -39,3 +39,8 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: json-exporter:7979
+
+  - job_name: buggybooks-http
+    metrics_path: /api/metrics/prometheus
+    static_configs:
+      - targets: ['backend:9464']

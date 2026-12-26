@@ -63,7 +63,7 @@ When a perf gate fails, decide where the time went before touching thresholds:
 
 1. **Is it the runner?** Re-run the job once. If the drift is within the noise study's band (+2.5 ms on Docker), it's noise; the 5 ms floor should already absorb it. Never raise a threshold after one red run.
 2. **Is it the client?** Look at `dropped_iterations` (k6 ran out of VUs), `http_req_connecting` and `http_req_blocked` (connection churn), and k6's own CPU. A client bottleneck shows up as flat server memory and rising client-side waiting time.
-3. **Is it the server?** Open **k6 Load Overview** → correlation row: if catalog p95 rises with backend heap, or the **BuggyBooks Server** dashboard shows heap or RSS climbing, it's the app. Check that no chaos switch is on (`GET /api/test/config`) before filing a bug.
+3. **Is it the server?** Compare catalog client and server p95 over the same run in **k6 Load Overview**. If both rise, check CPU, event-loop lag and heap on **BuggyBooks Server**. Check chaos configuration before filing a bug. Divergence alone cannot identify the cause.
 4. **Is it the network?** Only relevant on Render: compare `http_req_waiting` (server time) with `http_req_duration`. Cold starts show as one slow first request after idle.
 5. **File it** with the run link, the `testid`, the dashboard screenshot or TSDB snapshot from the nightly artifact, and the endpoint's row from section 1.
 
@@ -71,4 +71,4 @@ When a perf gate fails, decide where the time went before touching thresholds:
 
 ## 5. Limits of the current data
 
-`GET /api/metrics` exposes only uptime and Node.js memory, so there is no server-side latency per route, CPU or event-loop lag in Prometheus. Server timing comes from the client side (k6), paired with server memory. Adding `prom-client` to BuggyBooks would close that gap; see the observability README.
+See the [observability runbook](../../infra/observability/README.md) for the private histogram scrape, json-exporter process metrics and fixed-window verification. The server includes search traffic on the same route. Only client series are filtered by testid.
