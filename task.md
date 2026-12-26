@@ -138,3 +138,9 @@ npx playwright test src/tests/ui/A11y/Test_007_A11yScanValidation.spec.ts src/te
 #   - ZAP Baseline Passive Scan (PR): pass (2m 12s)
 #   - Zizmor Workflow Security Audit: pass
 ```
+
+## Sprint 11.3 follow-up — catalog latency correlation
+
+- [x] Verify the server histogram and client p95 against BuggyBooks `c76c02c` with a real catalog load and replay the fixed time range.
+- [x] Independent review of #186 identified missing catalog entries and PR evidence. Added TC-PERF-008 to both catalogs and updated the verification summary.
+- Final approval depends on independent re-review and successful hosted checks on the latest revision.
