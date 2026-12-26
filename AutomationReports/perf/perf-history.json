@@ -100,7 +100,27 @@
       "rps": 29.44,
       "p95_latency": 5.01,
       "error_rate": 0
+    },
+    {
+      "timestamp": "2026-12-26T09:38:19.577Z",
+      "commit_sha": "b70de2d",
+      "workflow_run_id": "51928892793",
+      "test_type": "catalog",
+      "target_env": "DOCKER",
+      "rps": 252.61,
+      "p95_latency": 1.31,
+      "error_rate": 0
+    },
+    {
+      "timestamp": "2026-12-26T09:38:19.883Z",
+      "commit_sha": "b70de2d",
+      "workflow_run_id": "51928892793",
+      "test_type": "general",
+      "target_env": "DOCKER",
+      "rps": 29.43,
+      "p95_latency": 6.47,
+      "error_rate": 0
     }
   ],
-  "updated_at": "2026-12-25T10:04:14.796Z"
+  "updated_at": "2026-12-26T09:38:19.884Z"
 }
