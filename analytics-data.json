@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:36:37.612Z",
+  "generatedAt": "2026-12-26T07:36:47.335Z",
   "windowDays": 30,
   "runCount": 76,
   "frameworks": [
@@ -187,14 +187,6 @@
         "flaky": 0,
         "total": 15,
         "passRate": 1
-      },
-      {
-        "date": "2026-12-26",
-        "passed": 15,
-        "failed": 0,
-        "flaky": 0,
-        "total": 15,
-        "passRate": 1
       }
     ],
     "playwright": [
@@ -285,6 +277,14 @@
         "flaky": 0,
         "total": 245,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-26",
+        "passed": 82,
+        "failed": 0,
+        "flaky": 0,
+        "total": 82,
+        "passRate": 1
       }
     ]
   },
@@ -335,8 +335,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 28186,
-      "runs": 11
+      "avgMs": 28501,
+      "runs": 10
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
