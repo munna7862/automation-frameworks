@@ -69,3 +69,30 @@ A manual run can add the breakpoint ramp (`breakpoint=true`); its numbers feed `
 ## Tracing
 
 Distributed tracing (Jaeger + OpenTelemetry in BuggyBooks) is a stretch goal in the sprint and needs a change to the app, so it isn't part of this stack.
+
+## Optional local tracing (US-AF-1135)
+
+This standalone Compose project pairs [BuggyBooks #118](https://github.com/munna7862/buggy-books/pull/118)
+(`sha-62090a2`) with Jaeger 2.23.0. It runs only when selected. The normal performance stack and
+test scenarios do not send traces. Use Docker Compose v2, Node 22+ and k6 1.4.2 on PATH.
+
+```bash
+docker compose -f infra/observability/tracing/compose.yaml --profile tracing up -d
+npm run obs:trace
+# Open the printed Jaeger link while this project is running.
+docker compose -f infra/observability/tracing/compose.yaml --profile tracing down
+```
+
+The backend (14000) and Jaeger UI (16686) are bound to loopback. OTLP (4318) stays on
+the dedicated Compose bridge. The collector keeps at most 100 traces in memory. Use synthetic
+traffic only. The isolated backend uses a disposable test signing value.
+
+The probe generates a random trace ID and parent ID, sends one sampled catalog GET
+through k6 without redirects and polls Jaeger for that exact trace. It checks service,
+operation, parent, status and the allowed attributes. Query, baggage and tracestate
+markers must be absent. The printed duration is server handler time. k6 sends the
+parent context without exporting a client span, so Jaeger can warn that clock skew
+cannot be adjusted. This covers the k6 path. Playwright is unchanged.
+
+The optional tracing workflow runs on changes to the tracing profile or its own
+workflow and on manual dispatch. Hosted links are runner-local and expire on teardown.
