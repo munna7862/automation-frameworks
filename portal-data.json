@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-26T07:37:27.830Z",
+  "generatedAt": "2026-12-26T07:37:57.659Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 366348,
+    "totalDurationMs": 372300,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -117,7 +117,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 41901,
+        "durationMs": 47853,
         "passRate": "100.0%"
       },
       "highlights": [
