@@ -149,3 +149,4 @@ npx playwright test src/tests/ui/A11y/Test_007_A11yScanValidation.spec.ts src/te
 
 - [x] Independent plan review identified inherited public ports and automatic exporter settings as privacy risks. Use an isolated project, loopback publishing and the fixed transport from BuggyBooks #118.
 - [x] Verify TC-PERF-009 with a real k6 request and query Jaeger by exact trace ID. Keep Playwright and normal load runs unchanged.
+- Independent review of #187 confirmed the initial hosted run could not reach the backend on the internal-only network. Use a dedicated Compose bridge for host access with explicit loopback bindings and unpublished OTLP. Report service state on failure.

@@ -84,7 +84,7 @@ docker compose -f infra/observability/tracing/compose.yaml --profile tracing dow
 ```
 
 The backend (14000) and Jaeger UI (16686) are bound to loopback. OTLP (4318) stays on
-the internal network. The collector keeps at most 100 traces in memory. Use synthetic
+the dedicated Compose bridge. The collector keeps at most 100 traces in memory. Use synthetic
 traffic only. The isolated backend uses a disposable test signing value.
 
 The probe generates a random trace ID and parent ID, sends one sampled catalog GET

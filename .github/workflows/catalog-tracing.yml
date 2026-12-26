@@ -30,6 +30,9 @@ jobs:
         run: docker compose -f infra/observability/tracing/compose.yaml --profile tracing up -d
       - name: Verify trace linkage and allowlisted attributes
         run: npm run obs:trace
+      - name: Report service state and published ports on failure
+        if: failure()
+        run: docker compose -f infra/observability/tracing/compose.yaml --profile tracing ps -a
       - name: Discard in-memory traces and isolated network
         if: always()
         run: docker compose -f infra/observability/tracing/compose.yaml --profile tracing down
