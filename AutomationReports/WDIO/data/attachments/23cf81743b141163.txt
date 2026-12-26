@@ -1,0 +1,4 @@
+.........Console Logs.........
+
+[32m[2026-12-26 18:03:06] INFO: Navigating to catalog: http://localhost:5173[39m
+[32m[2026-12-26 18:03:06] INFO: Total books displayed: 8[39m
