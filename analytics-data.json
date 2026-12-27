@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T07:36:10.059Z",
+  "generatedAt": "2026-12-27T07:36:43.149Z",
   "windowDays": 30,
   "runCount": 79,
   "frameworks": [
@@ -100,14 +100,6 @@
       },
       {
         "date": "2026-12-26",
-        "passed": 15,
-        "failed": 0,
-        "flaky": 0,
-        "total": 15,
-        "passRate": 1
-      },
-      {
-        "date": "2026-12-27",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -312,10 +304,10 @@
       },
       {
         "date": "2026-12-27",
-        "passed": 6,
+        "passed": 245,
         "failed": 0,
         "flaky": 0,
-        "total": 6,
+        "total": 245,
         "passRate": 1
       }
     ]
@@ -346,15 +338,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40809,
-      "runs": 39
+      "avgMs": 40790,
+      "runs": 40
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31803,
-      "runs": 39
+      "avgMs": 31760,
+      "runs": 40
     },
     {
       "id": "UI-A11Y-03",
@@ -381,29 +373,29 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24497,
-      "runs": 39
+      "avgMs": 24480,
+      "runs": 40
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21599,
-      "runs": 39
+      "avgMs": 21601,
+      "runs": 40
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 13930,
-      "runs": 8
+      "avgMs": 14043,
+      "runs": 7
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13740,
-      "runs": 39
+      "avgMs": 13729,
+      "runs": 40
     }
   ],
   "topErrors": [
@@ -419,7 +411,7 @@
     "tests": []
   },
   "a11y": {
-    "generatedAt": "2026-12-26T19:56:39.348Z",
+    "generatedAt": "2026-12-27T07:34:10.171Z",
     "scans": 16,
     "pages": {
       "login-error": {
