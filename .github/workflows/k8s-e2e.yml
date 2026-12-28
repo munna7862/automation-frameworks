@@ -180,7 +180,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -sSfL -o /tmp/k6-operator.yaml \
+          # raw.githubusercontent.com answered 503 once on Dec 26 and failed the weekly run after
+          # all Playwright tests had passed, so retry short outages for up to 5 minutes; the
+          # checksum still guards what is applied.
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 --retry-max-time 300 \
+            --connect-timeout 20 --max-time 60 -o /tmp/k6-operator.yaml \
             "https://raw.githubusercontent.com/grafana/k6-operator/${K6_OPERATOR_VERSION}/bundle.yaml"
           echo "${K6_OPERATOR_BUNDLE_SHA256}  /tmp/k6-operator.yaml" | sha256sum -c -
           kubectl apply --server-side -f /tmp/k6-operator.yaml
@@ -196,6 +200,12 @@ jobs:
           helm upgrade --install buggybooks "$CHART" \
             --set frontend.replicas=0 \
             --set-string "jwt.secret=$(openssl rand -hex 24)" --wait --timeout 300s
+          # Pulled after the Playwright shards, so a short Docker Hub outage gets retries too.
+          for i in 1 2 3 4 5; do
+            docker pull -q "$K6_IMAGE" && break
+            if [ "$i" = 5 ]; then exit 1; fi
+            sleep 15
+          done
           # One archive holds the scenario and the config/ and utils/ files it imports.
           mkdir -p /tmp/k6-archive
           docker run --rm -u "$(id -u):$(id -g)" -v "$PWD/k6-performance:/src:ro" -v /tmp/k6-archive:/out \
