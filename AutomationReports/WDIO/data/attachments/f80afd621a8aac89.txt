@@ -1,0 +1,11 @@
+.........Console Logs.........
+
+[32m[2026-12-28 19:01:34] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2026-12-28 19:01:35] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2026-12-28 19:01:35] INFO: Clicking Login link in navbar[39m
+[32m[2026-12-28 19:01:35] INFO: Cleared input value[39m
+[32m[2026-12-28 19:01:36] INFO: Set input value to brown_w0_my70q6xa_0c4560_1[39m
+[32m[2026-12-28 19:01:36] INFO: Cleared input value[39m
+[32m[2026-12-28 19:01:36] INFO: Set input value to Password123![39m
+[32m[2026-12-28 19:01:36] INFO: Clicking Sign In button[39m
+[32m[2026-12-28 19:01:36] INFO: Total books displayed: 8[39m
