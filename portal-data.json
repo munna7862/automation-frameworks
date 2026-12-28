@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2026-12-27T07:36:43.259Z",
+  "generatedAt": "2026-12-28T08:34:08.669Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "b6a3cf8",
     "branch": "main",
     "message": "[GPT Dot] feat(infra): verify opt-in catalog traces with k6 and Jaeger (#187)",
-    "ciRun": "92"
+    "ciRun": "93"
   },
   "kpis": {
     "totalTests": 835,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 362052,
+    "totalDurationMs": 369437,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 76223,
+        "durationMs": 83468,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 42976,
+        "durationMs": 42701,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 47853,
+        "durationMs": 48268,
         "passRate": "100.0%"
       },
       "highlights": [
