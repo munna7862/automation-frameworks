@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T08:35:01.527Z",
+  "generatedAt": "2026-12-28T08:35:39.486Z",
   "windowDays": 30,
   "runCount": 80,
   "frameworks": [
@@ -108,6 +108,14 @@
       },
       {
         "date": "2026-12-27",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-28",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -328,10 +336,10 @@
       },
       {
         "date": "2026-12-28",
-        "passed": 6,
+        "passed": 82,
         "failed": 0,
         "flaky": 0,
-        "total": 6,
+        "total": 82,
         "passRate": 1
       }
     ]
@@ -408,18 +416,18 @@
       "runs": 40
     },
     {
-      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
-      "framework": "selenium",
-      "avgMs": 13930,
-      "runs": 8
-    },
-    {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
       "avgMs": 13729,
       "runs": 40
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
+      "framework": "selenium",
+      "avgMs": 13619,
+      "runs": 9
     }
   ],
   "topErrors": [
