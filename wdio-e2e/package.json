@@ -33,7 +33,7 @@
     "eslint-plugin-mocha": "^12.0.2",
     "eslint-plugin-wdio": "^10.2.0",
     "globals": "^17.15.0",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3",
