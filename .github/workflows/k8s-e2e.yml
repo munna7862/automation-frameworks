@@ -180,7 +180,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -sSfL -o /tmp/k6-operator.yaml \
+          # raw.githubusercontent.com answered 503 once on Dec 26 and failed the weekly run after
+          # all 246 Playwright tests had passed, so retry short outages; the checksum still guards it.
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 10 \
+            --connect-timeout 20 --max-time 120 -o /tmp/k6-operator.yaml \
             "https://raw.githubusercontent.com/grafana/k6-operator/${K6_OPERATOR_VERSION}/bundle.yaml"
           echo "${K6_OPERATOR_BUNDLE_SHA256}  /tmp/k6-operator.yaml" | sha256sum -c -
           kubectl apply --server-side -f /tmp/k6-operator.yaml
