@@ -1,0 +1,6 @@
+[2026-12-28 19:00:57] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w6-1-1798446657425-cf7abbbe
+[2026-12-28 19:00:57] INFO: Network interception enabled with mode: api-only
+[2026-12-28 19:01:00] INFO: Verifying Axe detects missing image alt text under chaos mode - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2026-12-28 19:01:01] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_007_A11yScanVali-9f589-ilure-regression-chaos-a11y-chrome/network-log.json
+[2026-12-28 19:01:01] INFO: Cleaned up ephemeral test session: pw-w6-1-1798446657425-cf7abbbe
