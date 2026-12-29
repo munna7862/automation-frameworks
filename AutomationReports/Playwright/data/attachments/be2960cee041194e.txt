@@ -1,0 +1,6 @@
+[2026-12-29 19:08:09] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w8-3-1798533489239-a9ad6756
+[2026-12-29 19:08:09] INFO: Network interception enabled with mode: api-only
+[2026-12-29 19:08:09] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2026-12-29 19:08:14] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_012_KeyboardNavi-ea75c-board-traps-regression-a11y-chrome/network-log.json
+[2026-12-29 19:08:14] INFO: Cleaned up ephemeral test session: pw-w8-3-1798533489239-a9ad6756
