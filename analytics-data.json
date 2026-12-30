@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T08:16:51.020Z",
+  "generatedAt": "2026-12-30T08:17:21.118Z",
   "windowDays": 30,
   "runCount": 82,
   "frameworks": [
@@ -129,6 +129,14 @@
         "flaky": 0,
         "total": 15,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-30",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
       }
     ],
     "wdio": [
@@ -246,14 +254,6 @@
       },
       {
         "date": "2026-12-29",
-        "passed": 15,
-        "failed": 0,
-        "flaky": 0,
-        "total": 15,
-        "passRate": 1
-      },
-      {
-        "date": "2026-12-30",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -431,8 +431,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 27399,
-      "runs": 15
+      "avgMs": 27562,
+      "runs": 14
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -466,8 +466,8 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 13437,
-      "runs": 10
+      "avgMs": 13478,
+      "runs": 11
     }
   ],
   "topErrors": [
