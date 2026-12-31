@@ -47,7 +47,7 @@ docker pull "$image"
 test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")" = "$sha"
 docker run -d --name buggybooks-android-backend -p 127.0.0.1:4000:4000 \
   -e NODE_ENV=production -e PORT=4000 -e JWT_SECRET=ci-test-secret-only-not-for-production "$image"
-curl --fail http://127.0.0.1:4000/api/health
+curl --fail --retry 30 --retry-all-errors --retry-delay 2 --retry-max-time 60 --max-time 5 http://127.0.0.1:4000/api/health
 # Start a fresh API 34 x86_64 emulator with no BuggyBooks install first; adb devices must show it.
 export ANDROID_SERIAL=$(adb get-serialno)
 export API_BASE_URL=http://127.0.0.1:4000

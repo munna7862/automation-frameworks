@@ -166,7 +166,10 @@ jobs:
             -p 127.0.0.1:4000:4000 \
             -e NODE_ENV=production -e PORT=4000 \
             -e JWT_SECRET=ci-test-secret-only-not-for-production "$image"
-          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 --max-time 5 "$API_BASE_URL/api/health"
+          # Docker may accept then reset TCP before the Node process starts.
+          # Retry readiness only within a bounded window; never retry the tests.
+          curl --fail --silent --show-error --retry 30 --retry-all-errors \
+            --retry-delay 2 --retry-max-time 60 --max-time 5 "$API_BASE_URL/api/health"
 
       - name: Enable KVM for the emulator
         run: |
