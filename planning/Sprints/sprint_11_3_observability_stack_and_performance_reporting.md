@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-11.3-OBSERVABILITY-STACK`
 **Phase Mapping**: [Phase 11](../Phases/phase_11_performance_engineering_and_observability.md)
 **Estimated Velocity**: 5 Story Points
-**Sprint Status**: Required scope verified with a local catalog run. Optional tracing verified with synthetic k6 traffic and local Jaeger.
+**Sprint Status**: Done. Required scope verified with a local catalog run. Optional tracing verified with synthetic k6 traffic and local Jaeger.
 **Branch**: `feat/sprint-11.3-observability`
 **Depends On**: Sprints 11.1 and 11.2
 **Sprint Goal**: Stand up a free, self-hosted observability stack (Prometheus, Grafana, InfluxDB) that puts k6, JMeter and BuggyBooks server metrics on one timeline, with dashboards as code, optional distributed tracing, and an SLO/capacity model.
