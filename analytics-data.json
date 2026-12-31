@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T08:18:02.173Z",
+  "generatedAt": "2026-12-31T08:18:22.967Z",
   "windowDays": 30,
   "runCount": 83,
   "frameworks": [
@@ -132,6 +132,14 @@
       },
       {
         "date": "2026-12-30",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-31",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -400,11 +408,11 @@
       },
       {
         "date": "2026-12-31",
-        "passed": 6,
+        "passed": 0,
         "failed": 0,
         "flaky": 0,
-        "total": 6,
-        "passRate": 1
+        "total": 0,
+        "passRate": 0
       }
     ]
   },
@@ -490,8 +498,8 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 13478,
-      "runs": 11
+      "avgMs": 13288,
+      "runs": 12
     }
   ],
   "topErrors": [
