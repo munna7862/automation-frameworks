@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T08:16:42.935Z",
+  "generatedAt": "2026-12-31T08:17:01.245Z",
   "windowDays": 30,
-  "runCount": 82,
+  "runCount": 83,
   "frameworks": [
     "playwright",
     "selenium",
@@ -129,6 +129,14 @@
         "flaky": 0,
         "total": 15,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-30",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
       }
     ],
     "wdio": [
@@ -246,6 +254,14 @@
       },
       {
         "date": "2026-12-29",
+        "passed": 15,
+        "failed": 0,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 1
+      },
+      {
+        "date": "2026-12-30",
         "passed": 15,
         "failed": 0,
         "flaky": 0,
@@ -376,11 +392,19 @@
       },
       {
         "date": "2026-12-30",
-        "passed": 82,
+        "passed": 245,
         "failed": 0,
         "flaky": 0,
-        "total": 82,
+        "total": 245,
         "passRate": 1
+      },
+      {
+        "date": "2026-12-31",
+        "passed": 0,
+        "failed": 0,
+        "flaky": 0,
+        "total": 0,
+        "passRate": 0
       }
     ]
   },
@@ -410,15 +434,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40816,
-      "runs": 42
+      "avgMs": 40801,
+      "runs": 43
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31976,
-      "runs": 42
+      "avgMs": 31935,
+      "runs": 43
     },
     {
       "id": "UI-A11Y-03",
@@ -431,8 +455,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 27562,
-      "runs": 14
+      "avgMs": 27399,
+      "runs": 15
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -445,29 +469,29 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24506,
-      "runs": 42
+      "avgMs": 24485,
+      "runs": 43
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21576,
-      "runs": 42
+      "avgMs": 21547,
+      "runs": 43
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13740,
-      "runs": 42
+      "avgMs": 13711,
+      "runs": 43
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 13437,
-      "runs": 10
+      "avgMs": 13478,
+      "runs": 11
     }
   ],
   "topErrors": [
