@@ -25,39 +25,6 @@ reason = "Transitive test tooling dependency (glob): abort signal walk not explo
 id = "GHSA-3g3m-2fjr-6pw4"
 reason = "Transitive test tooling dependency (glob): abort signal walk not exploitable in test execution."
 
-# fast-uri: URI validation in Appium / AJV driver internals
-[[IgnoredVulns]]
-id = "CVE-2026-110095"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "GHSA-xhq7-xmqj-769h"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "CVE-2026-110180"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "GHSA-wjr9-j795-jxcr"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "CVE-2026-110306"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "GHSA-w74x-v6f9-j3xg"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "CVE-2026-110725"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
-[[IgnoredVulns]]
-id = "GHSA-333x-w4r6-6crp"
-reason = "Transitive validation dependency in Appium ajv (fast-uri): test execution only, no untrusted URI inputs."
-
 # zod: Oversized constrained collections in test-data configuration schema
 [[IgnoredVulns]]
 id = "CVE-2023-54404"
@@ -66,31 +33,6 @@ reason = "Configuration validation schema in test-data (zod v3): parses local pr
 [[IgnoredVulns]]
 id = "GHSA-mrhx-c7xc-m3w5"
 reason = "Configuration validation schema in test-data (zod v3): parses local process.env only, no untrusted array input."
-
-# lodash: Prototype pollution in legacy test reporters
-[[IgnoredVulns]]
-id = "CVE-2026-4800"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
-
-[[IgnoredVulns]]
-id = "GHSA-r5fr-rjxr-66jc"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
-
-[[IgnoredVulns]]
-id = "CVE-2026-2950"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
-
-[[IgnoredVulns]]
-id = "GHSA-f23m-r3pf-42rh"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
-
-[[IgnoredVulns]]
-id = "CVE-2025-13465"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
-
-[[IgnoredVulns]]
-id = "GHSA-xxjr-mmjv-4gpg"
-reason = "Transitive test tooling dependency (lodash 4.17.21): accepted development risk in test runners."
 
 # extract-zip: Directory traversal in browser binary extraction
 [[IgnoredVulns]]
