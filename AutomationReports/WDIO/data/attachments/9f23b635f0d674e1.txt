@@ -1,0 +1,8 @@
+.........Console Logs.........
+
+[32m[2026-12-31 18:44:10] INFO: Entering full name[39m
+[32m[2026-12-31 18:44:11] INFO: Entering username[39m
+[32m[2026-12-31 18:44:11] INFO: Entering test password[39m
+[32m[2026-12-31 18:44:11] INFO: Confirming test password[39m
+[32m[2026-12-31 18:44:11] INFO: Creating test account[39m
+[32m[2026-12-31 18:44:12] INFO: Clicking Logout button[39m
