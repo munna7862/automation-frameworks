@@ -99,7 +99,7 @@ kind delete cluster --name buggybooks
 ## 6. Definition of Done
 
 - [x] `k8s-e2e.yml` green: Helm deploy, 4-shard Playwright Job, merged report, k6-operator run summary. *(Run 49638946441 on `main`: 244 passed, 0 failed, 1 skipped; k6 TestRun finished with 3 runners, all exit 0.)*
-- [x] Architecture doc published; planning README updated with Roadmap v2 completion status. *(Sprints 12.1 to 12.3 rows updated; the 45/95 SP total is left for the sprint owner to recount.)*
+- [x] Architecture doc published; planning README updated with Roadmap v2 completion status. *(Sprints 12.1 to 12.3 rows updated; the total was recounted to 95/95 SP on 2026-12-31.)*
 - [x] Catalog header notes the K8s execution mode.
 
 ---

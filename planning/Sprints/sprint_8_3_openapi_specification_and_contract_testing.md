@@ -5,7 +5,7 @@
 **Sprint Identifier**: `SPRINT-8.3-OPENAPI-AND-CONTRACT-TESTING`
 **Phase Mapping**: [Phase 8](../Phases/phase_8_api_depth_typed_clients_schemas_and_contracts.md)
 **Estimated Velocity**: 4 Story Points
-**Sprint Status**: In Progress
+**Sprint Status**: Done
 **Branch**: `feat/sprint-8.3-contract-testing`
 **Depends On**: Sprint 8.1 (zod schemas)
 **Sprint Goal**: Produce an OpenAPI 3.1 spec from the zod schemas, fuzz the API with Schemathesis, and add consumer-driven contract tests with Pact (file-based, no paid broker).
