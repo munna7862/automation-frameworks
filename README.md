@@ -11,11 +11,11 @@ A test automation monorepo that tests one application, [BuggyBooks](https://gith
 
 ## Status
 
-Monorepo version **1.1.0** (Release Please, see [CHANGELOG.md](CHANGELOG.md)).
+Monorepo version **1.2.0** (Release Please, see [CHANGELOG.md](CHANGELOG.md)).
 
 - Roadmap v1, Phases 1-5 (15 sprints, 63 SP): complete.
-- Roadmap v2, Phases 6-12: Phases 6-9 and Sprint 10.1 are done (CI integrity and supply-chain security, hermetic Docker environments and test data, typed API clients and contract tests, DAST and AppSec tests). Sprints 10.2-12.3 (accessibility and Web Vitals, Selenium/WDIO parity, k6 and JMeter maturity, observability, test analytics) are not started.
-- The Appium mobile suite is quarantined: no BuggyBooks mobile build exists yet, so `mobile-ci.yml` runs on manual dispatch only.
+- Roadmap v2, Phases 6-12 (21 sprints, 95 SP): every sprint is done. It covers CI integrity and supply-chain security, hermetic Docker environments and test data, typed API clients and contract tests, DAST and AppSec tests, accessibility and Web Vitals, Selenium/WDIO parity, k6 and JMeter maturity, observability, test analytics with rule-based failure triage, and a Kubernetes (kind) test run. In Sprint 12.2 the GitHub Models part was dropped because GitHub retired the service.
+- The Appium mobile suite is quarantined: it was written before BuggyBooks had an Android app. [buggy-books](https://github.com/munna7862/buggy-books) now builds one, but this suite is not connected to it yet, so `mobile-ci.yml` runs on manual dispatch only.
 
 Plans: [planning/README.md](planning/README.md), [master plan](planning/Master/master_plan.md), [roadmap v2](planning/Master/enhancement_roadmap_v2.md).
 

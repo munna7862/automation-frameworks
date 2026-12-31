@@ -1,6 +1,6 @@
 # AutomationFrameworks — Enhancement Roadmap v2 (Phases 6–12)
 
-**Status**: Approved by PO 2026-10-05 — phase and sprint specs authored, implementation not started
+**Status**: Approved by PO 2026-10-05 — all 21 sprints done as of 2026-12-28 (see the [sprint table](../README.md))
 **Baseline**: `main` @ `1de55ad` (Sprint 5.3 closed — all 15 sprints / 63 SP of the [Master Plan](master_plan.md) delivered)
 **Author context**: Repository-wide review of all frameworks, CI workflows, perf suites, docs, and the BuggyBooks source (`../buggy-books`)
 **Goal**: Move the monorepo from "broad multi-framework showcase" to a **production-grade quality-engineering platform** — trustworthy CI, hermetic environments, contract and security testing, real performance engineering with observability, and AI-assisted triage.
