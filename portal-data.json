@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-01T11:08:18.743Z",
+  "generatedAt": "2027-01-01T11:08:29.260Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "4ac3261",
     "branch": "main",
     "message": "feat(playwright): group test failures by cause with Triageline (#195)",
-    "ciRun": "92"
+    "ciRun": "167"
   },
   "kpis": {
     "totalTests": 835,
