@@ -1,0 +1,6 @@
+[2027-01-01 21:33:46] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w5-0-1798801426470-0e517b5e
+[2027-01-01 21:33:46] INFO: Network interception enabled with mode: api-only
+[2027-01-01 21:33:50] INFO: Verifying zero image-alt and label violations in standard compliance mode - Matched: [0]
+no test runtime is found. Please check test framework configuration
+[2027-01-01 21:33:50] INFO: Captured 7 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/A11y-Test_007_A11yScanVali-23a1e-iance-smoke-regression-a11y-chrome/network-log.json
+[2027-01-01 21:33:50] INFO: Cleaned up ephemeral test session: pw-w5-0-1798801426470-0e517b5e
