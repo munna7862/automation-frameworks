@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "runId": "52929336888",
+  "runId": "53114407348",
   "runAttempt": 1,
   "workflow": "Nightly Regression Suite",
   "project": "all",
@@ -9,8 +9,8 @@
   "branch": "main",
   "event": "schedule",
   "framework": "playwright",
-  "startedAt": "2026-12-31T08:14:18.559Z",
-  "durationMs": 11392,
+  "startedAt": "2027-01-01T08:41:38.209Z",
+  "durationMs": 12656,
   "tests": [
     {
       "id": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts::Testcase 1: GET /api/books?page=1&limit=8 - should return a paged book list with valid contract for page 1 @smoke @regression @staging-contract",
@@ -18,23 +18,7 @@
       "file": "playwright-e2e.BookCatalog.Test_001_BooksApi.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 669
-    },
-    {
-      "id": "API_COV_09",
-      "title": "API_COV_09: GET /api/health returns server health and diagnostic status @smoke @regression @staging-contract",
-      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 370
-    },
-    {
-      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
-      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
-      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
-      "status": "passed",
-      "retries": 0,
-      "durationMs": 2686
+      "durationMs": 535
     },
     {
       "id": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts::Verify Books Count in pagination @smoke @regression @staging-contract",
@@ -42,7 +26,7 @@
       "file": "playwright-e2e.BookCatalog.Test_001_InitialCatalog.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 1910
+      "durationMs": 2194
     },
     {
       "id": "playwright-e2e.auth.setup.ts::authenticate seed user and cache storage state",
@@ -50,7 +34,7 @@
       "file": "playwright-e2e.auth.setup.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 3717
+      "durationMs": 4455
     },
     {
       "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 7: Positive and Contract: POST /api/login should login a registered user successfully @smoke @regression @staging-contract",
@@ -58,7 +42,23 @@
       "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
       "status": "passed",
       "retries": 0,
-      "durationMs": 2199
+      "durationMs": 1967
+    },
+    {
+      "id": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts::Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "title": "Testcase 1: Positive and Contract: POST /api/register should register a user and allow login @smoke @regression @staging-contract",
+      "file": "playwright-e2e.UserManagement.Test_001_RegisterAndLoginUser.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1905
+    },
+    {
+      "id": "API_COV_09",
+      "title": "API_COV_09: GET /api/health returns server health and diagnostic status @smoke @regression @staging-contract",
+      "file": "playwright-e2e.System.Test_001_MetricsAndCsrfApi.spec.ts",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 443
     }
   ]
 }
