@@ -1,0 +1,24 @@
+[2027-01-02 03:08:38] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1798821518220-6c7b8d0e
+[2027-01-02 03:08:38] INFO: Network interception enabled with mode: api-only
+[2027-01-02 03:08:39] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:39] INFO: Entering full name: autoTestUserafnxQ
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:39] INFO: Entering username: autoTestUserwcvqI
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:39] INFO: Entering password: AutoTest@123
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:39] INFO: Entering confirming password: AutoTest@123
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:39] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:40] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:40] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:40] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:40] INFO: Verifying if user registered successfully - Matched: [true]
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:08:40] INFO: Captured 8 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/UserManagement-Test_001_Re-35c76-r-New-User-smoke-regression-chrome/network-log.json
+[2027-01-02 03:08:40] INFO: Cleaned up ephemeral test session: pw-w4-3-1798821518220-6c7b8d0e

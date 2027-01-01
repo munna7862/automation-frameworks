@@ -1,0 +1,3 @@
+[2027-01-02 03:07:13] INFO: Verifying 400 Bad Request returned for invalid data type
+no test runtime is found. Please check test framework configuration
+[2027-01-02 03:07:13] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1798821433715-fccbc9ae
