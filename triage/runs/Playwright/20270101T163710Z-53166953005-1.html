@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IOcfLkn/ECY1WHlciBfuWS7RkROaOU3paQjIXeyTKNQ='; script-src 'sha256-IlJ+3NA71tLWx390+gus6jzmvkcY1US6wJKoxzy68K4='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passed: Playwright</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--card:#fff;--ink:#1f2328;--soft:#59616b;--line:#dedbd5;--code:#f3f1ec;--link:#0b5cad;
+--product:#a3261b;--product-bg:#fdecea;--environment:#7a4b00;--environment-bg:#fdf1dc;--test:#5b3a9e;--test-bg:#f0eafb;--unknown:#40505f;--unknown-bg:#e8edf1;--good:#1a6b37;--good-bg:#e4f4e9}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1d2024;--ink:#e6e8ea;--soft:#a3abb4;--line:#343940;--code:#262a2f;--link:#7db8f5;
+--product:#ff9d92;--product-bg:#43211e;--environment:#f0bd6a;--environment-bg:#3c2e14;--test:#c5acf7;--test-bg:#322a47;--unknown:#b9c6d2;--unknown-bg:#2b333b;--good:#86d6a0;--good-bg:#1c3525}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main,footer{max-width:62rem;margin:0 auto;padding:0 1rem}
+main{padding-top:1.5rem}
+footer{padding-top:2rem;padding-bottom:2rem;color:var(--soft);font-size:.875rem}
+h1,h2,h3,p,ul,dl,pre{margin:0}
+h1{font-size:1.5rem;line-height:1.25}
+h2{font-size:1.125rem;margin:2.25rem 0 .75rem}
+h3{font-size:1.0625rem;line-height:1.4;flex:1 1 16rem}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+code,pre{font:.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:6px;padding:.625rem .75rem;white-space:pre-wrap}
+.meta{color:var(--soft);font-size:.875rem;margin-top:.375rem}
+.verdict{margin-top:1.25rem;padding:.875rem 1rem;border-radius:8px;border-left:6px solid var(--tone);background:var(--tone-bg)}
+.verdict strong{font-size:1.125rem;color:var(--tone)}
+.verdict ul{padding-left:1.125rem;margin-top:.25rem}
+.good{--tone:var(--good);--tone-bg:var(--good-bg)}
+.product{--tone:var(--product);--tone-bg:var(--product-bg)}
+.environment{--tone:var(--environment);--tone-bg:var(--environment-bg)}
+.test-code,.test-data{--tone:var(--test);--tone-bg:var(--test-bg)}
+.unknown{--tone:var(--unknown);--tone-bg:var(--unknown-bg)}
+.counts{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem;padding:0;list-style:none}
+.counts b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.counts li{color:var(--soft)}
+.counts b{color:var(--ink)}
+.filter{display:block;margin:0 0 .75rem;font-size:.875rem;color:var(--soft)}
+.filter input{display:block;width:100%;max-width:24rem;margin-top:.25rem;padding:.5rem .625rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.75rem}
+.head{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:baseline}
+.badge{border-radius:999px;padding:.125rem .625rem;font-size:.875rem;font-weight:600;color:var(--tone);background:var(--tone-bg)}
+.size{color:var(--soft);font-size:.875rem;white-space:nowrap}
+.why{margin-top:.5rem}
+.next,.clue{margin-top:.25rem}
+.again{margin:.625rem 0 .25rem;font-size:.875rem;color:var(--soft)}
+.note{color:var(--soft);font-size:.875rem;margin-top:.25rem}
+h2+.note{margin:-.5rem 0 .75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+button{font:inherit;font-size:.875rem;padding:.3125rem .75rem;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px;cursor:pointer}
+button:hover{background:var(--code)}
+[hidden]{display:none!important}
+details{margin-top:.75rem}
+summary{cursor:pointer;font-size:.9375rem;padding:.125rem 0}
+.tests{list-style:none;padding:0}
+.tests>li{padding:.75rem 0;border-top:1px solid var(--line)}
+.tests>li:first-child{margin-top:.5rem}
+.tests .title{font-weight:600}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.5rem 0}
+.facts dt{color:var(--soft);font-size:.875rem}
+.facts dd{margin:0;min-width:0}
+.facts dd ul{padding-left:1.125rem}
+.plain{padding-left:1.125rem}
+.rows{list-style:none;padding:0}
+.rows>li{padding:.75rem 0;border-top:1px solid var(--line)}
+.rows .name{font-weight:600;font-size:1.0625rem}
+.crumbs{font-size:.875rem;margin-bottom:.75rem}
+.chart{display:grid;grid-template-columns:auto 1fr;gap:0 .5rem;margin-top:.75rem;font-size:.875rem;color:var(--soft)}
+.chart svg{display:block;width:100%;height:auto;grid-row:1/3;grid-column:2;overflow:visible}
+.chart .low{align-self:end}
+.chart .days{grid-column:2;display:flex;justify-content:space-between}
+.chart .grid{stroke:var(--line);vector-effect:non-scaling-stroke}
+.chart .line{fill:none;vector-effect:non-scaling-stroke;stroke:var(--link);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart circle{fill:var(--link);stroke:var(--card);stroke-width:2}
+.chart .hit{fill:transparent;stroke:none}
+@media (max-width:30rem){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:.375rem}}
+@media print{.filter,.actions{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<nav class="crumbs" aria-label="Pages"><a href="../../index.html">All suites</a> · <a href="../../suites/Playwright.html">Playwright</a></nav>
+<h1>Test run: Playwright</h1>
+<p class="meta">2027-01-01 16:37 UTC · took 3 min 36 s · 4 shards · branch main · commit <a href="https://github.com/munna7862/automation-frameworks/commit/9001a6aa3221370f9f432be772c2875d85f76460">9001a6a</a> · Playwright 1.66.1 · <a href="https://github.com/munna7862/automation-frameworks/actions/runs/53166953005">CI run 95</a></p>
+<div class="verdict good"><strong>Passed</strong>
+</div>
+<ul class="counts" aria-label="Number of tests"><li><b>0</b> failed</li><li><b>0</b> flaky</li><li><b>0</b> blocked</li><li><b>0</b> did not run</li><li><b>0</b> interrupted</li><li><b>1</b> skipped</li><li><b>245</b> passed</li>
+<li><b>246</b> in total</li></ul>
+
+
+<h2>Failures</h2><p>No test failed.</p>
+
+
+
+
+
+</main>
+<footer>Made by Triageline 0.1.0. A cause is only named when there is evidence for it.</footer>
+<script>
+const filter = document.querySelector('.filter');
+if (filter) {
+  const input = filter.querySelector('input');
+  const state = document.getElementById('filter-state');
+  const cards = [...document.querySelectorAll('[data-filter]')].map((card) => [card, card.textContent.toLowerCase()]);
+  filter.hidden = false;
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const [card, text] of cards) {
+      card.hidden = !words.every((word) => text.includes(word));
+      if (!card.hidden) shown += 1;
+    }
+    state.textContent = words.length ? shown + ' of ' + cards.length + ' shown' : '';
+  });
+}
+function copyOldWay(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  document.body.append(area);
+  area.select();
+  const done = document.execCommand('copy');
+  area.remove();
+  return done;
+}
+for (const button of document.querySelectorAll('button[data-copy]')) {
+  const label = button.textContent;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy;
+    let done;
+    try { await navigator.clipboard.writeText(text); done = true; } catch { done = copyOldWay(text); button.focus(); }
+    button.textContent = done ? 'Copied' : 'Could not copy';
+    setTimeout(() => { button.textContent = label; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
