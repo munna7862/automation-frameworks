@@ -1,0 +1,7 @@
+[2027-01-01 19:11:56] INFO: Verifying POST /api/test/config status is 200
+no test runtime is found. Please check test framework configuration
+[2027-01-01 19:11:56] INFO: Verifying visualChaos saved as true
+no test runtime is found. Please check test framework configuration
+[2027-01-01 19:11:56] INFO: Verifying checkoutFailureRate saved as 0.5
+no test runtime is found. Please check test framework configuration
+[2027-01-01 19:11:56] INFO: Cleaned up ephemeral API test session: pw-api-w0-0-1798792916893-4e2133d9

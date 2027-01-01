@@ -1,0 +1,4 @@
+[2027-01-01 19:11:58] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w3-2-1798792918373-088512a6
+[2027-01-01 19:11:58] INFO: Network interception enabled with mode: api-only
+[2027-01-01 19:12:00] INFO: Captured 5 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Performance-Test_001_CoreW-89d16-reported-perf-ui-regression-chrome/network-log.json
+[2027-01-01 19:12:00] INFO: Cleaned up ephemeral test session: pw-w3-2-1798792918373-088512a6
