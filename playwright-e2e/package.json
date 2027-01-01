@@ -51,7 +51,7 @@
     "rimraf": "^6.1.5",
     "socket.io-client": "^4.8.4",
     "testcontainers": "^12.2.3",
-    "triageline": "github:munna7862/triageline#998b5bc72e05aab605b9c87e49b3440b374f1551",
+    "triageline": "github:munna7862/triageline#c719560d0f38262f8af9869a0a836948ce21d552",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0"
