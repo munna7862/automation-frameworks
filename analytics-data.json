@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T08:49:31.975Z",
+  "generatedAt": "2027-01-01T11:07:28.446Z",
   "windowDays": 30,
-  "runCount": 84,
+  "runCount": 85,
   "frameworks": [
     "playwright",
     "selenium",
@@ -148,10 +148,10 @@
       },
       {
         "date": "2027-01-01",
-        "passed": 15,
+        "passed": 30,
         "failed": 0,
         "flaky": 0,
-        "total": 15,
+        "total": 30,
         "passRate": 1
       }
     ],
@@ -530,8 +530,8 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 13269,
-      "runs": 13
+      "avgMs": 12732,
+      "runs": 14
     }
   ],
   "topErrors": [

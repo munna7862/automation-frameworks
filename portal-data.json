@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-01T08:49:32.098Z",
+  "generatedAt": "2027-01-01T11:07:28.559Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "2d5b2b3",
+    "commit": "4ac3261",
     "branch": "main",
-    "message": "fix(deps): patch vulnerable transitive packages (#193)",
-    "ciRun": "97"
+    "message": "feat(playwright): group test failures by cause with Triageline (#195)",
+    "ciRun": "46"
   },
   "kpis": {
     "totalTests": 835,
