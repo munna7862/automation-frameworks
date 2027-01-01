@@ -15,7 +15,7 @@ Monorepo version **1.2.0** (Release Please, see [CHANGELOG.md](CHANGELOG.md)).
 
 - Roadmap v1, Phases 1-5 (15 sprints, 63 SP): complete.
 - Roadmap v2, Phases 6-12 (21 sprints, 95 SP): every sprint is done. It covers CI integrity and supply-chain security, hermetic Docker environments and test data, typed API clients and contract tests, DAST and AppSec tests, accessibility and Web Vitals, Selenium/WDIO parity, k6 and JMeter maturity, observability, test analytics with rule-based failure triage, and a Kubernetes (kind) test run. In Sprint 12.2 the GitHub Models part was dropped because GitHub retired the service.
-- The Appium mobile suite is quarantined: it was written before BuggyBooks had an Android app. [buggy-books](https://github.com/munna7862/buggy-books) now builds one, but this suite is not connected to it yet, so `mobile-ci.yml` runs on manual dispatch only.
+- Android has a focused, native Appium baseline against a pinned [BuggyBooks](https://github.com/munna7862/buggy-books) APK and disposable same-revision backend. It exercises invalid login, seeded catalog search/detail and session restoration/logout on a Pixel 6 API 34 emulator. The pre-app legacy specs and iOS remain quarantined. See [the mobile baseline](mobile-automation/README.md) for setup and scope; CI is path-filtered plus manual, with artifact-only reports.
 
 Plans: [planning/README.md](planning/README.md), [master plan](planning/Master/master_plan.md), [roadmap v2](planning/Master/enhancement_roadmap_v2.md).
 
@@ -26,7 +26,7 @@ Plans: [planning/README.md](planning/README.md), [master plan](planning/Master/m
 | `playwright-e2e/`            | Playwright, TypeScript, Allure, Monocart    | Main suite: 230 tests in 3 projects (1 auth setup, 167 API, 62 UI in Google Chrome), plus Pact contract tests and AppSec tests |
 | `selenium-e2e/`              | Selenium WebDriver, TypeScript, Mocha, Chai | UI tests in Chrome, including Shadow DOM                                                                                       |
 | `wdio-e2e/`                  | WebdriverIO, TypeScript, Mocha, Allure      | UI tests in Chrome using `shadow$` selectors                                                                                   |
-| `mobile-automation/`         | Appium 3, WebdriverIO                       | Android (UiAutomator2) and iOS (XCUITest) screen objects; quarantined                                                          |
+| `mobile-automation/`         | Appium 3, WebdriverIO                       | Native Android UiAutomator2 baseline (3 focused tests); legacy specs and iOS quarantined                                       |
 | `k6-performance/`            | k6                                          | PR performance baseline with a 20% drift gate                                                                                  |
 | `jmeter/`                    | Apache JMeter 5.6+                          | Catalog load, auth stress, e-commerce journey and inventory stress plans with HTML dashboards                                  |
 | `packages/playwright-utils/` | `@automationframeworks/playwright-utils`    | Shared base page, logger and assertion helpers                                                                                 |
@@ -146,7 +146,7 @@ Workflows live in `.github/workflows/` and share composite actions in `.github/a
 | `security-dast.yml`                                                | pull request (path filtered), nightly          | OWASP ZAP baseline and API scans against Docker                                                                                           |
 | `security-codeql.yml`, `security-deps.yml`, `security-secrets.yml` | push and pull request to `main`, weekly        | CodeQL, dependency scanning, secret detection                                                                                             |
 | `lint-workflows.yml`                                               | push and pull request to `main`                | `actionlint` and `zizmor` on the workflows                                                                                                |
-| `mobile-ci.yml`                                                    | manual only                                    | Appium Android emulator run (quarantined)                                                                                                 |
+| `mobile-ci.yml`                                                    | pull request/push (path filtered), manual      | Build pinned Android APK, exercise on emulator with Appium; artifact-only results                                                         |
 | `release.yml`                                                      | push to `main`                                 | Release Please versioning and changelog                                                                                                   |
 
 ## Project rules

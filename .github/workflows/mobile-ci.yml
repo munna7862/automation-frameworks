@@ -1,230 +1,212 @@
-# ==============================================================================
-# QUARANTINED (2026-10-31): nightly schedule disabled, workflow_dispatch only.
-#
-# This suite (Screen Objects, specs, this CI pipeline) was ported from the sibling
-# `buggy-books` repo's mobile-automation framework before BuggyBooks had an Android
-# app. buggy-books now builds one (its `mobile-ci.yml` uploads `buggybooks-android-apk`),
-# but this workflow does not install it, so the Android Appium E2E Specs job cannot
-# succeed: the emulator has nothing to launch. It is not test flakiness
-# (docs/quarantine_lifecycle_guide.md's @quarantine tag + weekly stability audit does
-# not apply here) -- it is a missing application artifact.
-#
-# Re-enable the `schedule:` trigger below once the buggy-books APK is wired into this workflow ahead of "Run Android
-# Emulator Tests". Until then this runs only via manual workflow_dispatch, so it
-# stops reporting a false nightly failure for a job that was never runnable.
-# ==============================================================================
+# Native Android smoke, independent of the quarantined pre-app specs.
+# The APK is built from the source pin; the same revision's existing published
+# backend image is pulled by immutable OCI digest. Nothing deploys to Pages.
 name: Mobile Appium Automation CI
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mobile-automation/**'
+      - '.github/workflows/mobile-ci.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+  push:
+    branches: [main]
+    paths:
+      - 'mobile-automation/**'
+      - '.github/workflows/mobile-ci.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
   workflow_dispatch:
-  # schedule:
-  #   - cron: '0 3 * * *'
 
 concurrency:
   group: mobile-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  android-test:
-    name: Android Appium E2E Specs
-    concurrency:
-      group: buggybooks-staging-state
-      cancel-in-progress: false
+  build-apk:
+    name: Build pinned BuggyBooks Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
-    permissions:
-      contents: read
-
-    env:
-      CI: 'true'
-      BASE_URL: https://buggy-books-fe.onrender.com/
-      API_BASE_URL: https://buggy-books.onrender.com
-      ANDROID_DEVICE_NAME: 'pixel_6'
-      ANDROID_PLATFORM_VERSION: '12.0'
-      USER_NAME: ${{ secrets.E2E_USER_NAME }}
-      PASSWORD: ${{ secrets.E2E_PASSWORD }}
-
+    timeout-minutes: 60
     steps:
-      - name: Checkout repository
+      - name: Checkout AutomationFrameworks
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
         with:
           persist-credentials: false
 
-      - name: Enable KVM group perms
+      - name: Read immutable BuggyBooks source pin
+        id: source
+        run: |
+          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' mobile-automation/buggybooks-android.lock.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout pinned BuggyBooks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          repository: munna7862/buggy-books
+          ref: ${{ steps.source.outputs.sha }}
+          path: buggybooks-source
+          persist-credentials: false
+
+      - name: Setup BuggyBooks Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Verify source pin and fixture contract
+        run: node --experimental-strip-types mobile-automation/scripts/check-android-contract.mjs buggybooks-source
+
+      - name: Setup Java 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-disabled: true
+
+      - name: Install pinned app dependencies
+        working-directory: buggybooks-source
+        run: npm ci
+
+      - name: Generate native Android project
+        working-directory: buggybooks-source/mobile
+        run: npm run prebuild:android
+
+      - name: Build self-contained test APK for x86_64
+        working-directory: buggybooks-source/mobile/android
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
+        env:
+          EXPO_PUBLIC_API_URL: http://localhost:4000
+
+      - name: Record APK provenance and checksum
+        working-directory: buggybooks-source/mobile/android/app/build/outputs/apk/release
+        run: |
+          sha256sum app-release.apk > app-release.apk.sha256
+          git rev-parse HEAD > source-revision.txt
+
+      - name: Upload test-only APK and provenance
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: buggybooks-android-baseline-apk
+          path: |
+            buggybooks-source/mobile/android/app/build/outputs/apk/release/app-release.apk
+            buggybooks-source/mobile/android/app/build/outputs/apk/release/app-release.apk.sha256
+            buggybooks-source/mobile/android/app/build/outputs/apk/release/source-revision.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  android-test:
+    name: Android Appium Baseline (API 34)
+    needs: build-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      API_BASE_URL: http://127.0.0.1:4000
+
+    steps:
+      - name: Checkout AutomationFrameworks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup framework Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Setup Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install lockfile-pinned framework dependencies
+        run: npm ci
+
+      - name: Check Android result gate and Appium driver
+        working-directory: mobile-automation
+        run: |
+          npm run test:baseline-gate
+          npx --no-install appium --version
+          npx --no-install appium driver list --installed 2>&1 | tee appium-drivers.txt
+          grep -q 'uiautomator2@' appium-drivers.txt
+
+      - name: Download pinned APK from this workflow
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: buggybooks-android-baseline-apk
+          path: apk
+
+      - name: Verify artifact provenance
+        run: |
+          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' mobile-automation/buggybooks-android.lock.json)
+          test "$(cat apk/source-revision.txt)" = "$sha"
+          cd apk
+          sha256sum -c app-release.apk.sha256
+
+      - name: Start pinned disposable BuggyBooks backend on loopback
+        run: |
+          pin=mobile-automation/buggybooks-android.lock.json
+          image=$(jq -er '.backendImage | select(test("^ghcr\\.io/munna7862/buggy-books-backend@sha256:[a-f0-9]{64}$"))' "$pin")
+          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' "$pin")
+          docker pull "$image"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")" = "$sha"
+          docker run -d --name buggybooks-android-backend \
+            -p 127.0.0.1:4000:4000 \
+            -e NODE_ENV=production -e PORT=4000 \
+            -e JWT_SECRET=ci-test-secret-only-not-for-production "$image"
+          # Docker may accept then reset TCP before the Node process starts.
+          # Retry readiness only within a bounded window; never retry the tests.
+          curl --fail --silent --show-error --retry 30 --retry-all-errors \
+            --retry-delay 2 --retry-max-time 60 --max-time 5 "$API_BASE_URL/api/health"
+
+      - name: Enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Run the real Android APK through Appium
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          node-version-file: .nvmrc
-          cache: 'npm'
-
-      - name: Setup Java JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Install dependencies
-        run: npm ci
-
-      # Appium and its drivers are lockfile-pinned devDependencies of mobile-automation;
-      # Appium 3 discovers them from the workspace, so no global or ad-hoc install is needed.
-      - name: Verify Lockfile-Pinned Appium & UiAutomator2 Driver
-        working-directory: mobile-automation
-        run: |
-          npx --no-install appium --version
-          npx --no-install appium driver list --installed 2>&1 | tee /dev/stderr | grep -q 'uiautomator2@'
-
-      - name: Render Staging Warm-Up Pre-Flight Probe
-        uses: ./.github/actions/staging-warmup
-
-      - name: Run Android Emulator Tests
-        id: tests
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.33.0
-        with:
-          api-level: 31
-          target: google_apis
+          api-level: 34
           arch: x86_64
+          target: google_apis
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: npm run test:mobile:smoke
-        continue-on-error: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash mobile-automation/scripts/run-ci-android.sh
 
-      - name: Generate Standardized Allure Environment Metadata
+      - name: Stop disposable backend and collect synthetic diagnostics
         if: always()
         run: |
-          node scripts/generate-allure-environment.js --framework=mobile
+          if docker container inspect buggybooks-android-backend >/dev/null 2>&1; then
+            docker logs buggybooks-android-backend > android-backend.log 2>&1
+            docker rm -f buggybooks-android-backend
+          fi
 
-      - name: Upload Mobile Allure Results
+      - name: Upload Android results and diagnostics (no report deployment)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
         with:
-          name: mobile-allure-results
-          path: mobile-automation/allure-results
+          name: android-baseline-results
+          path: |
+            mobile-automation/allure-results/android-baseline/
+            mobile-automation/logs/android-baseline/
+            mobile-automation/appium-drivers.txt
+            android-backend.log
+            apk/source-revision.txt
+            apk/app-release.apk.sha256
+          if-no-files-found: warn
           retention-days: 7
-          if-no-files-found: ignore
-
-      - name: Fail job if tests failed
-        if: always() && steps.tests.outcome == 'failure'
-        run: |
-          echo "::error::Test execution failed — see Allure report"
-          exit 1
-
-      - name: Generate Mobile CI Summary
-        if: always()
-        env:
-          JOB_STATUS: ${{ job.status }}
-        run: |
-          echo "### 📱 Mobile Appium CI Execution Summary" >> $GITHUB_STEP_SUMMARY
-          echo "- **Runner**: ubuntu-latest (Hardware Accelerated KVM)" >> $GITHUB_STEP_SUMMARY
-          echo "- **Target Device**: Pixel 6 (API Level 31, x86_64)" >> $GITHUB_STEP_SUMMARY
-          echo "- **Appium Driver**: UiAutomator2" >> $GITHUB_STEP_SUMMARY
-          echo "- **Test Command**: \`npm run test:mobile:smoke\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Outcome**: $JOB_STATUS" >> $GITHUB_STEP_SUMMARY
-
-  deploy-report:
-    name: Deploy Mobile Allure Report
-    concurrency:
-      group: pages-deploy-allure
-      cancel-in-progress: false
-    needs: [android-test]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-        with:
-          persist-credentials: false
-
-      - name: Setup Java JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-
-      - name: Install Allure CLI
-        run: npm install -g allure-commandline
-
-      - name: Checkout gh-pages for Historical Trend Data
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-        continue-on-error: true
-        with:
-          ref: gh-pages
-          path: gh-pages-branch
-          persist-credentials: false
-
-      - name: Download Mobile Allure Results Artifact
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: mobile-allure-results
-          path: mobile-allure-results
-
-      - name: Inject Previous Allure History
-        run: |
-          if [ -d "gh-pages-branch/AutomationReports/Mobile/history" ]; then
-            echo "Found existing Allure history for Mobile. Injecting into results..."
-            mkdir -p mobile-allure-results/history
-            cp -r gh-pages-branch/AutomationReports/Mobile/history/* mobile-allure-results/history/
-          else
-            echo "No previous history found for Mobile. Starting fresh trend baseline."
-          fi
-
-      - name: Generate Allure Report
-        run: |
-          allure generate mobile-allure-results --clean -o mobile-allure-report
-
-      - name: Summarize Test Results
-        if: always()
-        run: |
-          node scripts/summarize-test-results.js mobile-allure-report/widgets/summary.json
-
-      - name: Deploy Allure Report to GitHub Pages
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: mobile-allure-report
-          destination_dir: AutomationReports/Mobile
-          keep_files: true
-
-      - name: Generate Portal Metadata
-        run: |
-          node scripts/generate-portal-metadata.js --gh-pages-dir=gh-pages-branch --output=docs/portal/portal-data.json
-
-      - name: Deploy Executive Portal to GitHub Pages Root
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: docs/portal
-          keep_files: true
-
-      - name: Append Quality Gate Step Summary
-        env:
-          REPO_NAME: ${{ github.event.repository.name }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          REPORT_URL="https://${OWNER}.github.io/${REPO_NAME}/AutomationReports/Mobile/"
-          PORTAL_URL="https://${OWNER}.github.io/${REPO_NAME}/"
-          echo "## 📊 Mobile Allure Report & Executive Portal Published" >> $GITHUB_STEP_SUMMARY
-          echo "- **Executive Portal**: [BuggyBooks Quality Portal](${PORTAL_URL})" >> $GITHUB_STEP_SUMMARY
-          echo "- **Mobile Dashboard**: [View Mobile Allure Dashboard](${REPORT_URL})" >> $GITHUB_STEP_SUMMARY
-          echo "- **Namespace**: \`AutomationReports/Mobile\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **History Preservation**: Enabled (Trend charts preserved on \`gh-pages\`)" >> $GITHUB_STEP_SUMMARY

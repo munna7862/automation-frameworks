@@ -1,0 +1,35 @@
+{
+  "commit": "2783a6c304f4d898daa227c5cc08441a7a7656ac",
+  "backendImage": "ghcr.io/munna7862/buggy-books-backend@sha256:18872c607a8ea1cbd45a1689da0ca4a7fd6ad8fe7353d2f04518a93716a8e2eb",
+  "appId": "com.buggybooks.app",
+  "user": {
+    "username": "testuser",
+    "password": "buggybooks"
+  },
+  "book": {
+    "id": "3",
+    "title": "1984 Bugs",
+    "query": "1984"
+  },
+  "testIds": {
+    "login": {
+      "screen": "login-screen",
+      "username": "login-username",
+      "password": "login-password",
+      "submit": "login-submit",
+      "error": "login-error"
+    },
+    "catalog": {
+      "screen": "catalog-screen",
+      "welcome": "catalog-welcome",
+      "bookCount": "catalog-book-count",
+      "search": "catalog-search",
+      "logout": "catalog-logout"
+    },
+    "bookDetail": {
+      "screen": "book-detail-screen",
+      "title": "book-detail-title"
+    },
+    "bookRow": "catalog-book-3"
+  }
+}
