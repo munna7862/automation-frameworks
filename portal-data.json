@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-01T13:59:55.698Z",
+  "generatedAt": "2027-01-01T16:40:17.516Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "c0dd011",
+    "commit": "c40310f",
     "branch": "main",
-    "message": "chore(ci): bump the github-actions group across 1 directory with 6 updates (#189)",
-    "ciRun": "94"
+    "message": "chore: release main (#184)",
+    "ciRun": "47"
   },
   "kpis": {
     "totalTests": 835,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 352116,
+    "totalDurationMs": 368590,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 86111,
+        "durationMs": 102585,
         "passRate": "99.6%"
       },
       "highlights": [
