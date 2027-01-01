@@ -1,0 +1,14 @@
+.........Console Logs.........
+
+[32m[2027-01-02 03:08:04] INFO: Entering full name[39m
+[32m[2027-01-02 03:08:05] INFO: Entering username[39m
+[32m[2027-01-02 03:08:06] INFO: Entering test password[39m
+[32m[2027-01-02 03:08:06] INFO: Confirming test password[39m
+[32m[2027-01-02 03:08:06] INFO: Creating test account[39m
+[32m[2027-01-02 03:08:07] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2027-01-02 03:08:08] INFO: Cleared input value[39m
+[32m[2027-01-02 03:08:08] INFO: Set input value to Mockingbird[39m
+[32m[2027-01-02 03:08:08] INFO: Clicking Search button[39m
+[32m[2027-01-02 03:08:09] INFO: Books count reached expected: 1[39m
+[32m[2027-01-02 03:08:09] INFO: Adding the matching book to the cart[39m
+[32m[2027-01-02 03:08:10] INFO: Clicking Cart navigation link[39m
