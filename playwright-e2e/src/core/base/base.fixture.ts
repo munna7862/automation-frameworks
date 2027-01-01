@@ -17,6 +17,7 @@ import { captureFailureState } from './failure-hook';
 import { dataTest } from './data.fixture';
 import { webVitalsTest } from '../perf/web-vitals.fixture';
 import { a11yTest } from '../a11y/a11y.fixture';
+import { test as triagelineTest } from 'triageline/playwright';
 import axios from 'axios';
 
 export { expect };
@@ -146,7 +147,7 @@ const baseTest = base.extend<TestFixtures>({
   }
 });
 
-export const test = mergeTests(baseTest, dataTest, webVitalsTest, a11yTest);
+export const test = mergeTests(baseTest, dataTest, webVitalsTest, a11yTest, triagelineTest);
 
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status !== testInfo.expectedStatus) {

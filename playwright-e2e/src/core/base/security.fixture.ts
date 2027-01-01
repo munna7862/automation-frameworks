@@ -3,6 +3,7 @@ import { randomBytes } from 'crypto';
 import { envConfig } from '../../config/env.config';
 import { logger } from '@automationframeworks/playwright-utils';
 import { dataTest } from './data.fixture';
+import { test as triagelineTest } from 'triageline/playwright';
 import { createApiClient, type ApiClientHub } from '../../api/clients';
 import '../../api/matchers/api.matchers';
 
@@ -84,4 +85,4 @@ const securityBaseTest = base.extend<SecurityFixtureType>({
   }
 });
 
-export const test = mergeTests(securityBaseTest, dataTest);
+export const test = mergeTests(securityBaseTest, dataTest, triagelineTest);
