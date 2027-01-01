@@ -104,7 +104,9 @@ export default defineConfig({
           }
         }
       }
-    ]
+    ],
+    // Groups the failures by cause (report.html). In CI the suite name comes from TRIAGELINE_SUITE.
+    ['triageline/reporter', { outputDir: path.resolve(__dirname, '../../triageline-results') }]
   ],
 
   webServer:

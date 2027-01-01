@@ -209,6 +209,8 @@ Generate and open Allure report:
 npm run report
 ```
 
+[Triageline](https://github.com/munna7862/TriageLine) groups the failures of a run by cause. After a run, open `triageline-results/report.html`. On GitHub, the workflow artifact `triage-report-<suite>` holds the same page, and runs on `main` are added to the history at <https://munna7862.github.io/automation-frameworks/triage/>.
+
 Clean generated reports, logs, and test artifacts:
 
 ```bash
@@ -225,6 +227,7 @@ Generated output:
 | `reports/monocart-report/`  | Monocart single-file HTML report                              |
 | `reports/test-artifacts/`   | Screenshots, videos, traces, and attachments                  |
 | `test-results/results.json` | JSON reporter output                                          |
+| `triageline-results/`       | Triageline report and run file                                |
 | `logs/framework.log`        | Framework execution logs                                      |
 | `logs/errors.log`           | Error-level framework logs                                    |
 

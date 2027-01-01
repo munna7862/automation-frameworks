@@ -197,6 +197,8 @@ jobs:
       - name: Execute Test Suite
         id: tests
         shell: bash
+        env:
+          TRIAGELINE_SUITE: ${{ inputs.allure-namespace }}
         run: |
           if [ "$FRAMEWORK" = "selenium" ]; then
             echo "Executing Selenium E2E Suite"
@@ -276,6 +278,16 @@ jobs:
           path: |
             playwright-e2e/reports/monocart-shard-${{ matrix.shardIndex }}
             playwright-e2e/reports/monocart-report
+          retention-days: 7
+
+      - name: Upload Triageline Results (Playwright)
+        if: always() && inputs.framework == 'playwright'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: triageline-${{ inputs.allure-namespace }}-${{ matrix.shardIndex }}
+          path: playwright-e2e/triageline-results
+          overwrite: true
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Upload Failure Traces & Artifacts
@@ -390,6 +402,8 @@ jobs:
       - name: Execute Test Suite
         id: tests
         shell: bash
+        env:
+          TRIAGELINE_SUITE: ${{ inputs.allure-namespace }}
         run: |
           if [ "$FRAMEWORK" = "selenium" ]; then
             echo "Executing Selenium E2E Suite"
@@ -469,6 +483,16 @@ jobs:
           path: |
             playwright-e2e/reports/monocart-shard-${{ matrix.shardIndex }}
             playwright-e2e/reports/monocart-report
+          retention-days: 7
+
+      - name: Upload Triageline Results (Playwright)
+        if: always() && inputs.framework == 'playwright'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: triageline-${{ inputs.allure-namespace }}-${{ matrix.shardIndex }}
+          path: playwright-e2e/triageline-results
+          overwrite: true
+          if-no-files-found: ignore
           retention-days: 7
 
       - name: Upload Failure Traces & Artifacts
@@ -857,6 +881,44 @@ jobs:
           echo "- **Framework Dashboard**: [View ${ALLURE_NS} Allure Dashboard](${REPORT_URL})" >> $GITHUB_STEP_SUMMARY
           echo "- **Namespace**: \`AutomationReports/${ALLURE_NS}\`" >> $GITHUB_STEP_SUMMARY
           echo "- **History Preservation**: Enabled (Trend charts preserved on \`gh-pages\`)" >> $GITHUB_STEP_SUMMARY
+
+      # Failures grouped by cause, with history, on <pages>/triage/. Last, so that a problem
+      # here never holds back the Allure report or the portal. Without results (for example when
+      # the test job was cancelled) the merge fails and the run is published as incomplete.
+      - name: Download Triageline Results (Playwright)
+        if: always() && inputs.framework == 'playwright'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: triageline-${{ inputs.allure-namespace }}-*
+          path: playwright-e2e/triageline-shards
+
+      - name: Merge Triageline Shards (Playwright)
+        if: always() && inputs.framework == 'playwright'
+        continue-on-error: true
+        shell: bash
+        working-directory: playwright-e2e
+        run: npx --no-install triageline merge triageline-shards
+
+      - name: Upload Triageline Report (Playwright)
+        if: always() && inputs.framework == 'playwright'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: triage-report-${{ inputs.allure-namespace }}
+          path: playwright-e2e/triageline-results/report.html
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Publish Triage Page to GitHub Pages (Playwright)
+        if: always() && inputs.framework == 'playwright' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        shell: bash
+        working-directory: playwright-e2e
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TRIAGELINE_SUITE: ${{ inputs.allure-namespace }}
+        run: npx --no-install triageline publish --suite "$TRIAGELINE_SUITE"
 
       - name: Fail workflow if test jobs failed
         if: always() && (needs.test-host.result == 'failure' || needs.test-docker.result == 'failure')
