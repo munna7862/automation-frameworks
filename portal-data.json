@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-01T11:08:29.260Z",
+  "generatedAt": "2027-01-01T13:48:56.880Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,10 +10,10 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "4ac3261",
+    "commit": "e1deca9",
     "branch": "main",
-    "message": "feat(playwright): group test failures by cause with Triageline (#195)",
-    "ciRun": "167"
+    "message": "build(deps): use triageline 0.1.0 from npm (#197)",
+    "ciRun": "93"
   },
   "kpis": {
     "totalTests": 835,
@@ -22,7 +22,7 @@
     "totalSkipped": 1,
     "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 349361,
+    "totalDurationMs": 343668,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "PASSED"
   },
@@ -42,7 +42,7 @@
         "passed": 245,
         "failed": 0,
         "skipped": 1,
-        "durationMs": 66049,
+        "durationMs": 77663,
         "passRate": "99.6%"
       },
       "highlights": [
@@ -93,7 +93,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 40550,
+        "durationMs": 29501,
         "passRate": "100.0%"
       },
       "highlights": [
@@ -117,7 +117,7 @@
         "passed": 15,
         "failed": 0,
         "skipped": 0,
-        "durationMs": 47762,
+        "durationMs": 41504,
         "passRate": "100.0%"
       },
       "highlights": [
