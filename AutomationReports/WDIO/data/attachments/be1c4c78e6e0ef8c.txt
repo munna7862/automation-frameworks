@@ -1,0 +1,11 @@
+.........Console Logs.........
+
+[32m[2027-01-01 19:12:19] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2027-01-01 19:12:20] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2027-01-01 19:12:20] INFO: Clicking Login link in navbar[39m
+[32m[2027-01-01 19:12:20] INFO: Cleared input value[39m
+[32m[2027-01-01 19:12:20] INFO: Set input value to alek_w0_mycqvf26_238eaa_1[39m
+[32m[2027-01-01 19:12:21] INFO: Cleared input value[39m
+[32m[2027-01-01 19:12:21] INFO: Set input value to Password123![39m
+[32m[2027-01-01 19:12:21] INFO: Clicking Sign In button[39m
+[32m[2027-01-01 19:12:21] INFO: Opening the profile page[39m
