@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IOcfLkn/ECY1WHlciBfuWS7RkROaOU3paQjIXeyTKNQ='; script-src 'sha256-IlJ+3NA71tLWx390+gus6jzmvkcY1US6wJKoxzy68K4='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needs attention: Playwright</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--card:#fff;--ink:#1f2328;--soft:#59616b;--line:#dedbd5;--code:#f3f1ec;--link:#0b5cad;
+--product:#a3261b;--product-bg:#fdecea;--environment:#7a4b00;--environment-bg:#fdf1dc;--test:#5b3a9e;--test-bg:#f0eafb;--unknown:#40505f;--unknown-bg:#e8edf1;--good:#1a6b37;--good-bg:#e4f4e9}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1d2024;--ink:#e6e8ea;--soft:#a3abb4;--line:#343940;--code:#262a2f;--link:#7db8f5;
+--product:#ff9d92;--product-bg:#43211e;--environment:#f0bd6a;--environment-bg:#3c2e14;--test:#c5acf7;--test-bg:#322a47;--unknown:#b9c6d2;--unknown-bg:#2b333b;--good:#86d6a0;--good-bg:#1c3525}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main,footer{max-width:62rem;margin:0 auto;padding:0 1rem}
+main{padding-top:1.5rem}
+footer{padding-top:2rem;padding-bottom:2rem;color:var(--soft);font-size:.875rem}
+h1,h2,h3,p,ul,dl,pre{margin:0}
+h1{font-size:1.5rem;line-height:1.25}
+h2{font-size:1.125rem;margin:2.25rem 0 .75rem}
+h3{font-size:1.0625rem;line-height:1.4;flex:1 1 16rem}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+code,pre{font:.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:6px;padding:.625rem .75rem;white-space:pre-wrap}
+.meta{color:var(--soft);font-size:.875rem;margin-top:.375rem}
+.verdict{margin-top:1.25rem;padding:.875rem 1rem;border-radius:8px;border-left:6px solid var(--tone);background:var(--tone-bg)}
+.verdict strong{font-size:1.125rem;color:var(--tone)}
+.verdict ul{padding-left:1.125rem;margin-top:.25rem}
+.good{--tone:var(--good);--tone-bg:var(--good-bg)}
+.product{--tone:var(--product);--tone-bg:var(--product-bg)}
+.environment{--tone:var(--environment);--tone-bg:var(--environment-bg)}
+.test-code,.test-data{--tone:var(--test);--tone-bg:var(--test-bg)}
+.unknown{--tone:var(--unknown);--tone-bg:var(--unknown-bg)}
+.counts{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem;padding:0;list-style:none}
+.counts b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.counts li{color:var(--soft)}
+.counts b{color:var(--ink)}
+.filter{display:block;margin:0 0 .75rem;font-size:.875rem;color:var(--soft)}
+.filter input{display:block;width:100%;max-width:24rem;margin-top:.25rem;padding:.5rem .625rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:.75rem}
+.head{display:flex;flex-wrap:wrap;gap:.375rem .75rem;align-items:baseline}
+.badge{border-radius:999px;padding:.125rem .625rem;font-size:.875rem;font-weight:600;color:var(--tone);background:var(--tone-bg)}
+.size{color:var(--soft);font-size:.875rem;white-space:nowrap}
+.why{margin-top:.5rem}
+.next,.clue{margin-top:.25rem}
+.again{margin:.625rem 0 .25rem;font-size:.875rem;color:var(--soft)}
+.note{color:var(--soft);font-size:.875rem;margin-top:.25rem}
+h2+.note{margin:-.5rem 0 .75rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+button{font:inherit;font-size:.875rem;padding:.3125rem .75rem;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px;cursor:pointer}
+button:hover{background:var(--code)}
+[hidden]{display:none!important}
+details{margin-top:.75rem}
+summary{cursor:pointer;font-size:.9375rem;padding:.125rem 0}
+.tests{list-style:none;padding:0}
+.tests>li{padding:.75rem 0;border-top:1px solid var(--line)}
+.tests>li:first-child{margin-top:.5rem}
+.tests .title{font-weight:600}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;margin:.5rem 0}
+.facts dt{color:var(--soft);font-size:.875rem}
+.facts dd{margin:0;min-width:0}
+.facts dd ul{padding-left:1.125rem}
+.plain{padding-left:1.125rem}
+.rows{list-style:none;padding:0}
+.rows>li{padding:.75rem 0;border-top:1px solid var(--line)}
+.rows .name{font-weight:600;font-size:1.0625rem}
+.crumbs{font-size:.875rem;margin-bottom:.75rem}
+.chart{display:grid;grid-template-columns:auto 1fr;gap:0 .5rem;margin-top:.75rem;font-size:.875rem;color:var(--soft)}
+.chart svg{display:block;width:100%;height:auto;grid-row:1/3;grid-column:2;overflow:visible}
+.chart .low{align-self:end}
+.chart .days{grid-column:2;display:flex;justify-content:space-between}
+.chart .grid{stroke:var(--line);vector-effect:non-scaling-stroke}
+.chart .line{fill:none;vector-effect:non-scaling-stroke;stroke:var(--link);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart circle{fill:var(--link);stroke:var(--card);stroke-width:2}
+.chart .hit{fill:transparent;stroke:none}
+@media (max-width:30rem){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:.375rem}}
+@media print{.filter,.actions{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+<nav class="crumbs" aria-label="Pages"><a href="../../index.html">All suites</a> · <a href="../../suites/Playwright.html">Playwright</a></nav>
+<h1>Test run: Playwright</h1>
+<p class="meta">2027-01-02 08:00 UTC · took 1 min 45 s · 4 shards · branch main · commit <a href="https://github.com/munna7862/automation-frameworks/commit/c40310fc2625a51f4b4796090e16a313477f43c6">c40310f</a> · Playwright 1.66.1 · <a href="https://github.com/munna7862/automation-frameworks/actions/runs/53269321189">CI run 98</a></p>
+<div class="verdict product"><strong>Needs attention</strong>
+<ul><li>3 failed tests in 3 groups without a known issue</li></ul></div>
+<ul class="counts" aria-label="Number of tests"><li><b>3</b> failed</li><li><b>0</b> flaky</li><li><b>0</b> blocked</li><li><b>0</b> did not run</li><li><b>0</b> interrupted</li><li><b>1</b> skipped</li><li><b>242</b> passed</li>
+<li><b>246</b> in total</li></ul>
+<p class="note">Retries used 51 s of test time: 51 s on failed tests.</p>
+
+<h2>3 failed tests in 3 groups</h2>
+
+<label class="filter" hidden>Filter by title, file, error or cause <input type="search" autocomplete="off" aria-describedby="filter-state"><span id="filter-state" role="status"></span></label>
+<article class="card" data-filter id="g-57d09bd065">
+<div class="head"><h3>Error: expect(received).toBe(expected) // Object.is equality</h3><span class="badge unknown">To investigate</span><span class="size">1 test</span></div>
+<p class="note">In: Checkout chaos resilience › UI_CHAOS_01: A failed payment shows an error and a retry succeeds @regression</p>
+
+<p class="why">The test got false but expected true, and no API call of the page failed.</p>
+<p class="note">New: not seen in the last 4 complete runs</p>
+
+
+<p class="next"><strong>Next:</strong> Check the data first, then the code that shows it.</p>
+<p class="again">Run in <code>playwright-e2e</code>:</p><pre>npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts:17</pre>
+<div class="actions"><button type="button" hidden data-copy="### Error: expect\(received\).toBe\(expected\) // Object.is equality
+
+**Cause:** To investigate
+**Why:** The test got false but expected true, and no API call of the page failed.
+**Next step:** Check the data first, then the code that shows it.
+
+**1 failed test:**
+
+- `Checkout chaos resilience › UI_CHAOS_01: A failed payment shows an error and a retry succeeds @regression` (`chrome`) at `playwright-e2e/src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts:52`
+
+```text
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+Run in `playwright-e2e`:
+
+```bash
+npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts:17
+```
+
+[CI run](https://github.com/munna7862/automation-frameworks/actions/runs/53269321189)
+">Copy as Markdown</button>
+<button type="button" hidden data-copy="npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts:17">Copy command</button></div>
+<details><summary>Show the test and the evidence</summary>
+<ul class="tests"><li><p class="title">Checkout chaos resilience › UI_CHAOS_01: A failed payment shows an error and a retry succeeds @regression</p>
+<p class="meta">chrome · <a href="https://github.com/munna7862/automation-frameworks/blob/c40310fc2625a51f4b4796090e16a313477f43c6/playwright-e2e/src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts#L52">playwright-e2e/src/tests/ui/Checkout/Test_008_CheckoutChaosRetry.spec.ts:52</a> · 2 attempts, 54 s · <a href="https://github.com/munna7862/automation-frameworks/actions/runs/53269321189">CI run</a></p>
+<dl class="facts">
+<dt>Expected</dt><dd><code>true</code></dd><dt>Received</dt><dd><code>false</code></dd>
+<dt>API calls</dt><dd>No API call failed.</dd>
+<dt>Steps before it</dt><dd><ul><li>Register, add a book and open checkout</li><li>Fill shipping and payment</li><li>Pay while the gateway fails: the error banner shows</li></ul></dd>
+
+</dl>
+<pre>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false</pre></li></ul></details>
+</article><article class="card" data-filter id="g-fa825af052">
+<div class="head"><h3>toBeVisible locator(&#39;.error-banner&#39;)</h3><span class="badge unknown">To investigate, possibly test code</span><span class="size">1 test</span></div>
+<p class="note">In: Mock-Driven Edge States UI Suite › UI-EDGE-02: Checkout 500 Failure Resilience and Retry @regression @mock</p>
+
+<p class="why">locator(&#39;.error-banner&#39;) never appeared, and no API call of the page failed.</p>
+<p class="note">New: not seen in the last 4 complete runs</p>
+
+<p class="clue">The test was on &#34;Checkout&#34; (/checkout).</p>
+<p class="next"><strong>Next:</strong> Open the page and check whether the element was renamed or is missing.</p>
+<p class="again">Run in <code>playwright-e2e</code>:</p><pre>npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts:40</pre>
+<div class="actions"><button type="button" hidden data-copy="### toBeVisible locator\(&#39;.error-banner&#39;\)
+
+**Cause:** To investigate, possibly test code
+**Why:** locator\(&#39;.error-banner&#39;\) never appeared, and no API call of the page failed.
+**Page:** The test was on &#34;Checkout&#34; \(/checkout\).
+**Next step:** Open the page and check whether the element was renamed or is missing.
+
+**1 failed test:**
+
+- `Mock-Driven Edge States UI Suite › UI-EDGE-02: Checkout 500 Failure Resilience and Retry @regression @mock` (`chrome`) at `playwright-e2e/src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts:93`
+
+```text
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator(&#39;.error-banner&#39;)
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+```
+
+Run in `playwright-e2e`:
+
+```bash
+npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts:40
+```
+
+[CI run](https://github.com/munna7862/automation-frameworks/actions/runs/53269321189)
+">Copy as Markdown</button>
+<button type="button" hidden data-copy="npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts:40">Copy command</button></div>
+<details><summary>Show the test and the evidence</summary>
+<ul class="tests"><li><p class="title">Mock-Driven Edge States UI Suite › UI-EDGE-02: Checkout 500 Failure Resilience and Retry @regression @mock</p>
+<p class="meta">chrome · <a href="https://github.com/munna7862/automation-frameworks/blob/c40310fc2625a51f4b4796090e16a313477f43c6/playwright-e2e/src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts#L93">playwright-e2e/src/tests/ui/EdgeStates/Test_001_MockedEdgeStates.spec.ts:93</a> · 2 attempts, 41 s · <a href="https://github.com/munna7862/automation-frameworks/actions/runs/53269321189">CI run</a></p>
+<dl class="facts">
+<dt>Expected</dt><dd><code>visible</code></dd><dt>Received</dt><dd><code>not known</code></dd>
+<dt>API calls</dt><dd>No API call failed.</dd>
+<dt>Steps before it</dt><dd><ul><li>Navigate to catalog and add first book to cart</li><li>Mock POST /api/checkout/process with 500 on attempt 1, 200 on retry</li><li>Navigate to checkout page and fill details</li><li>Submit payment on attempt 1 and assert user-facing failure handling</li></ul></dd>
+
+</dl>
+<pre>Error: expect(locator).toBeVisible() failed
+
+Locator: locator(&#39;.error-banner&#39;)
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found</pre></li></ul></details>
+</article><article class="card" data-filter id="g-8242beb390">
+<div class="head"><h3>toHaveScreenshot locator(&#39;.complex-item-box-alpha&#39;).filter({ has: locator(&#39;#add-to-cart-2&#39;) })</h3><span class="badge unknown">To investigate</span><span class="size">1 test</span></div>
+<p class="note">In: Visual Regression: component snapshots › VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual</p>
+
+<p class="why">A screenshot or snapshot is different, or there is none to compare with yet.</p>
+<p class="note">New: not seen in the last 4 complete runs</p>
+
+
+<p class="next"><strong>Next:</strong> Compare the images in the Playwright report of this run.</p>
+<p class="again">Run in <code>playwright-e2e</code>:</p><pre>npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts:72</pre>
+<div class="actions"><button type="button" hidden data-copy="### toHaveScreenshot locator\(&#39;.complex-item-box-alpha&#39;\).filter\(\{ has: locator\(&#39;\#add-to-cart-2&#39;\) \}\)
+
+**Cause:** To investigate
+**Why:** A screenshot or snapshot is different, or there is none to compare with yet.
+**Next step:** Compare the images in the Playwright report of this run.
+
+**1 failed test:**
+
+- `Visual Regression: component snapshots › VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual` (`chrome`) at `playwright-e2e/src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts:96`
+
+```text
+Error: expect(locator).toHaveScreenshot(expected) failed
+
+Locator: locator(&#39;.complex-item-box-alpha&#39;).filter({ has: locator(&#39;#add-to-cart-2&#39;) })
+  Expected an image 354px by 526px, received 354px by 569px. 
+
+  Snapshot: book-card.png
+```
+
+Run in `playwright-e2e`:
+
+```bash
+npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts:72
+```
+
+[CI run](https://github.com/munna7862/automation-frameworks/actions/runs/53269321189)
+">Copy as Markdown</button>
+<button type="button" hidden data-copy="npx playwright test -c src/config/playwright.config.ts --project=&#34;chrome&#34; src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts:72">Copy command</button></div>
+<details><summary>Show the test and the evidence</summary>
+<ul class="tests"><li><p class="title">Visual Regression: component snapshots › VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual</p>
+<p class="meta">chrome · <a href="https://github.com/munna7862/automation-frameworks/blob/c40310fc2625a51f4b4796090e16a313477f43c6/playwright-e2e/src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts#L96">playwright-e2e/src/tests/ui/VisualRegression/Test_011_ComponentSnapshots.spec.ts:96</a> · 2 attempts, 7 s · <a href="https://github.com/munna7862/automation-frameworks/actions/runs/53269321189">CI run</a></p>
+<dl class="facts">
+
+<dt>API calls</dt><dd>No API call failed.</dd>
+<dt>Steps before it</dt><dd><ul><li>Ensure visualChaos is off and sign in a fresh user</li><li>Book card matches its baseline</li></ul></dd>
+
+</dl>
+<pre>Error: expect(locator).toHaveScreenshot(expected) failed
+
+Locator: locator(&#39;.complex-item-box-alpha&#39;).filter({ has: locator(&#39;#add-to-cart-2&#39;) })
+  Expected an image 354px by 526px, received 354px by 569px. 
+
+  Snapshot: book-card.png</pre></li></ul></details>
+</article>
+
+
+
+
+
+</main>
+<footer>Made by Triageline 0.1.0. A cause is only named when there is evidence for it.</footer>
+<script>
+const filter = document.querySelector('.filter');
+if (filter) {
+  const input = filter.querySelector('input');
+  const state = document.getElementById('filter-state');
+  const cards = [...document.querySelectorAll('[data-filter]')].map((card) => [card, card.textContent.toLowerCase()]);
+  filter.hidden = false;
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const [card, text] of cards) {
+      card.hidden = !words.every((word) => text.includes(word));
+      if (!card.hidden) shown += 1;
+    }
+    state.textContent = words.length ? shown + ' of ' + cards.length + ' shown' : '';
+  });
+}
+function copyOldWay(text) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  document.body.append(area);
+  area.select();
+  const done = document.execCommand('copy');
+  area.remove();
+  return done;
+}
+for (const button of document.querySelectorAll('button[data-copy]')) {
+  const label = button.textContent;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy;
+    let done;
+    try { await navigator.clipboard.writeText(text); done = true; } catch { done = copyOldWay(text); button.focus(); }
+    button.textContent = done ? 'Copied' : 'Could not copy';
+    setTimeout(() => { button.textContent = label; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
