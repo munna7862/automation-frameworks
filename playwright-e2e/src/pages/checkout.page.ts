@@ -222,17 +222,22 @@ export class CheckoutPage extends BasePage {
     return await this.cvvInput.inputValue();
   }
 
+  /** Goes from the payment step to the confirm step. Only Complete Payment places the order. */
+  private async advanceToConfirmStep(): Promise<void> {
+    await this.doClick(this.nextStepButton, 'Clicking on Next Step button on Payment page');
+    await this.finalSubmitButton.waitFor({ state: 'visible', timeout: 15000 });
+  }
+
   public async clickFinalSubmit(): Promise<void> {
     if (
       await this.doesElementExist(this.nextStepButton, 'Checking if Next Step button is visible')
     ) {
-      await this.doClick(this.nextStepButton, 'Clicking on Next Step button on Payment page');
-    } else {
-      await this.doClick(
-        this.finalSubmitButton,
-        'Clicking on Complete Payment button on Confirm page'
-      );
+      await this.advanceToConfirmStep();
     }
+    await this.doClick(
+      this.finalSubmitButton,
+      'Clicking on Complete Payment button on Confirm page'
+    );
   }
 
   public get errorBanner(): Locator {
@@ -311,20 +316,6 @@ export class CheckoutPage extends BasePage {
   ): Promise<void> {
     await this.fillShippingDetails(firstName, lastName);
     await this.fillPaymentDetails(cardNumber);
-    if (
-      await this.doesElementExist(
-        this.nextStepButton,
-        'Checking if Next Step button is visible on Payment Step'
-      )
-    ) {
-      await this.doClick(
-        this.nextStepButton,
-        'Clicking on Next Step button on Payment page to advance to Confirm step'
-      );
-      await this.finalSubmitButton
-        .waitFor({ state: 'visible', timeout: 15000 })
-        .catch(() => undefined);
-    }
     await this.submitPaymentUntilConfirmation(
       expectedMessage,
       maxAttempts,
@@ -344,31 +335,13 @@ export class CheckoutPage extends BasePage {
     await this.enterCardNumber(invalidCardNumber);
     await this.enterExpiry('12/30');
     await this.enterCvv('123');
-    if (
-      await this.doesElementExist(this.nextStepButton, 'Checking if Next Step button is visible')
-    ) {
-      await this.doClick(
-        this.nextStepButton,
-        'Clicking on Next Step button to advance to Confirm step'
-      );
-      await this.finalSubmitButton
-        .waitFor({ state: 'visible', timeout: 15000 })
-        .catch(() => undefined);
-    }
-    await this.clickFinalSubmit();
-    await this.logMessage('WARN', 'Invalid card entered; retrying with valid card number');
+    await this.clickNextStepWithoutValidationWait();
+    const fieldErrors = await this.getFieldErrors();
+    await this.logMessage(
+      'WARN',
+      `Invalid card rejected (${fieldErrors.join(', ')}); retrying with valid card number`
+    );
     await this.fillPaymentDetails(validCardNumber);
-    if (
-      await this.doesElementExist(this.nextStepButton, 'Checking if Next Step button is visible')
-    ) {
-      await this.doClick(
-        this.nextStepButton,
-        'Clicking on Next Step button to advance to Confirm step'
-      );
-      await this.finalSubmitButton
-        .waitFor({ state: 'visible', timeout: 15000 })
-        .catch(() => undefined);
-    }
     await this.submitPaymentUntilConfirmation(
       expectedMessage,
       retryAttempts,
