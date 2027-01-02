@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-02T14:55:05.566Z",
+  "generatedAt": "2027-01-02T17:07:55.206Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,21 +10,21 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "a4cdbb1",
+    "commit": "bf268e1",
     "branch": "main",
-    "message": "fix: place the order with Complete Payment, not Next Step (#198)",
-    "ciRun": "96"
+    "message": "test(playwright): never save the distorted catalog as the baseline (#200)",
+    "ciRun": "97"
   },
   "kpis": {
     "totalTests": 835,
-    "totalPassed": 829,
-    "totalFailed": 5,
+    "totalPassed": 834,
+    "totalFailed": 0,
     "totalSkipped": 1,
-    "overallPassRate": "99.4%",
+    "overallPassRate": "100.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 399676,
+    "totalDurationMs": 336085,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "ACTION REQUIRED"
+    "qualityGateStatus": "PASSED"
   },
   "frameworks": {
     "playwright": {
@@ -36,14 +36,14 @@
       "runner": "Playwright Test Runner",
       "target": "Google Chrome (UI) + RequestContext (API)",
       "reportPath": "./AutomationReports/Playwright/",
-      "status": "FAILED",
+      "status": "PASSED",
       "metrics": {
         "total": 246,
-        "passed": 242,
-        "failed": 3,
+        "passed": 245,
+        "failed": 0,
         "skipped": 1,
-        "durationMs": 102669,
-        "passRate": "98.4%"
+        "durationMs": 87668,
+        "passRate": "99.6%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "FAILED",
+      "status": "PASSED",
       "metrics": {
         "total": 15,
-        "passed": 13,
-        "failed": 2,
+        "passed": 15,
+        "failed": 0,
         "skipped": 0,
-        "durationMs": 74690,
-        "passRate": "86.7%"
+        "durationMs": 26100,
+        "passRate": "100.0%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
