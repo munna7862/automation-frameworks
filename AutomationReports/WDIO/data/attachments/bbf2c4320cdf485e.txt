@@ -1,0 +1,36 @@
+.........Console Logs.........
+
+[32m[2027-01-03 01:21:00] INFO: Navigating to login page: http://localhost:5173/login[39m
+[32m[2027-01-03 01:21:01] INFO: Checking if user is logged in - Element is not visible[39m
+[32m[2027-01-03 01:21:01] INFO: Clicking Login link in navbar[39m
+[32m[2027-01-03 01:21:01] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:01] INFO: Set input value to wesley_w0_myejhehh_714df3_1[39m
+[32m[2027-01-03 01:21:02] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:02] INFO: Set input value to Password123![39m
+[32m[2027-01-03 01:21:02] INFO: Clicking Sign In button[39m
+[32m[2027-01-03 01:21:02] INFO: Searching catalog for: "Mockingbird"[39m
+[32m[2027-01-03 01:21:02] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:02] INFO: Set input value to Mockingbird[39m
+[32m[2027-01-03 01:21:02] INFO: Clicking Search button[39m
+[32m[2027-01-03 01:21:02] INFO: Books count reached expected: 1[39m
+[32m[2027-01-03 01:21:02] INFO: Adding the matching book to the cart[39m
+[32m[2027-01-03 01:21:03] INFO: Clicking Cart navigation link[39m
+[32m[2027-01-03 01:21:04] INFO: Clicking Proceed to Checkout button[39m
+[32m[2027-01-03 01:21:04] INFO: Entering shipping details for Chaos Tester[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to Chaos[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to Tester[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to 123 Buggy Lane[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to Stack City[39m
+[32m[2027-01-03 01:21:04] INFO: Clicking Next Step button in checkout wizard[39m
+[32m[2027-01-03 01:21:04] INFO: Entering payment details[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to 4532015112830366[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:04] INFO: Set input value to 12/30[39m
+[32m[2027-01-03 01:21:04] INFO: Cleared input value[39m
+[32m[2027-01-03 01:21:05] INFO: Set input value to 123[39m
+[32m[2027-01-03 01:21:05] INFO: Clicking Next Step button in checkout wizard[39m
