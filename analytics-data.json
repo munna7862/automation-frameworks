@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:04:16.202Z",
+  "generatedAt": "2027-01-02T08:06:16.995Z",
   "windowDays": 30,
   "runCount": 93,
   "frameworks": [
@@ -448,11 +448,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 82,
-        "failed": 0,
+        "passed": 242,
+        "failed": 3,
         "flaky": 0,
-        "total": 82,
-        "passRate": 1
+        "total": 245,
+        "passRate": 0.988
       }
     ]
   },
@@ -460,13 +460,19 @@
   "quarantineCandidates": [],
   "mttr": {
     "meanHours": 24.2,
-    "open": false,
+    "open": true,
     "incidents": [
       {
         "workflow": "Nightly Regression Suite",
         "redAt": "2026-12-24T07:39:26.311Z",
         "greenAt": "2026-12-25T07:51:38.991Z",
         "hours": 24.2
+      },
+      {
+        "workflow": "Nightly Regression Suite",
+        "redAt": "2027-01-02T08:00:42.097Z",
+        "greenAt": null,
+        "hours": null
       }
     ]
   },
@@ -482,15 +488,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40807,
-      "runs": 49
+      "avgMs": 40527,
+      "runs": 50
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31899,
-      "runs": 49
+      "avgMs": 31698,
+      "runs": 50
     },
     {
       "id": "UI-A11Y-03",
@@ -517,22 +523,22 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24521,
-      "runs": 49
+      "avgMs": 24251,
+      "runs": 50
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21493,
-      "runs": 49
+      "avgMs": 21206,
+      "runs": 50
     },
     {
       "id": "UI_CART_03",
       "title": "UI_CART_03: User Cart Isolation @regression",
       "framework": "playwright",
-      "avgMs": 13686,
-      "runs": 49
+      "avgMs": 13691,
+      "runs": 50
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
@@ -548,6 +554,24 @@
       "category": "product-defect",
       "count": 2,
       "tests": 1
+    },
+    {
+      "signature": "Error: expect(locator).toBeVisible() failed#3ebd70",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "Error: expect(locator).toHaveScreenshot(expected) failed#229bbe",
+      "category": "test-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "Error: expect(received).toBe(expected) // Object.is equality#a4ae3c",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
     }
   ],
   "quarantine": {
@@ -555,7 +579,7 @@
     "tests": []
   },
   "a11y": {
-    "generatedAt": "2027-01-01T16:42:25.480Z",
+    "generatedAt": "2027-01-02T08:04:06.385Z",
     "scans": 16,
     "pages": {
       "login-error": {
