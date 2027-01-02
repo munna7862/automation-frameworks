@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-02T14:54:09.467Z",
+  "generatedAt": "2027-01-02T14:54:18.676Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,7 +13,7 @@
     "commit": "a4cdbb1",
     "branch": "main",
     "message": "fix: place the order with Complete Payment, not Next Step (#198)",
-    "ciRun": "176"
+    "ciRun": "48"
   },
   "kpis": {
     "totalTests": 835,

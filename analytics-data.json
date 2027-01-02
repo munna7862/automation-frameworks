@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T14:54:09.326Z",
+  "generatedAt": "2027-01-02T14:54:18.558Z",
   "windowDays": 30,
   "runCount": 94,
   "frameworks": [
@@ -156,11 +156,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 12,
+        "passed": 27,
         "failed": 3,
         "flaky": 0,
-        "total": 15,
-        "passRate": 0.8
+        "total": 30,
+        "passRate": 0.9
       }
     ],
     "wdio": [
@@ -310,11 +310,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 28,
+        "passed": 13,
         "failed": 2,
         "flaky": 0,
-        "total": 30,
-        "passRate": 0.933
+        "total": 15,
+        "passRate": 0.867
       }
     ],
     "playwright": [
@@ -525,8 +525,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 25745,
-      "runs": 21
+      "avgMs": 26719,
+      "runs": 20
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -553,15 +553,15 @@
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 16140,
-      "runs": 16
+      "avgMs": 15593,
+      "runs": 17
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "selenium",
-      "avgMs": 15902,
-      "runs": 16
+      "avgMs": 15274,
+      "runs": 17
     }
   ],
   "topErrors": [
