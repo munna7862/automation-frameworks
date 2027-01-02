@@ -5,6 +5,13 @@ All notable changes to the AutomationFrameworks monorepo will be documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.3.0...automation-frameworks-monorepo-v1.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* place the order with Complete Payment, not Next Step ([#198](https://github.com/munna7862/automation-frameworks/issues/198)) ([a4cdbb1](https://github.com/munna7862/automation-frameworks/commit/a4cdbb1547a621476c6319bb862b39bac2dde823))
+
 ## [1.3.0](https://github.com/munna7862/automation-frameworks/compare/automation-frameworks-monorepo-v1.2.0...automation-frameworks-monorepo-v1.3.0) (2027-01-01)
 
 
