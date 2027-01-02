@@ -79,6 +79,13 @@ test.describe('Visual Regression & Layout Chaos Suite', () => {
     request,
     catalogPage
   }) => {
+    // This test compares the distorted page with the real baseline and expects a difference.
+    // In an update run Playwright would save the distorted page as that baseline instead.
+    const updateMode = test.info().config.updateSnapshots;
+    test.skip(
+      updateMode === 'changed' || updateMode === 'all',
+      'Baselines are being updated, and this test must never write one'
+    );
     let diffDetected = false;
     await test.step('Enable visualChaos', async () => {
       await syncVisualChaos(request, true);
