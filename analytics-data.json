@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:06:23.255Z",
+  "generatedAt": "2027-01-02T14:54:09.326Z",
   "windowDays": 30,
-  "runCount": 93,
+  "runCount": 94,
   "frameworks": [
     "playwright",
     "selenium",
@@ -153,6 +153,14 @@
         "flaky": 0,
         "total": 45,
         "passRate": 1
+      },
+      {
+        "date": "2027-01-02",
+        "passed": 12,
+        "failed": 3,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 0.8
       }
     ],
     "wdio": [
@@ -302,11 +310,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 13,
+        "passed": 28,
         "failed": 2,
         "flaky": 0,
-        "total": 15,
-        "passRate": 0.867
+        "total": 30,
+        "passRate": 0.933
       }
     ],
     "playwright": [
@@ -456,11 +464,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 82,
-        "failed": 0,
+        "passed": 242,
+        "failed": 3,
         "flaky": 0,
-        "total": 82,
-        "passRate": 1
+        "total": 245,
+        "passRate": 0.988
       }
     ]
   },
@@ -478,7 +486,7 @@
       },
       {
         "workflow": "Nightly Regression Suite",
-        "redAt": "2027-01-02T08:00:47.120Z",
+        "redAt": "2027-01-02T08:00:42.097Z",
         "greenAt": null,
         "hours": null
       }
@@ -496,15 +504,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40807,
-      "runs": 49
+      "avgMs": 40527,
+      "runs": 50
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31899,
-      "runs": 49
+      "avgMs": 31698,
+      "runs": 50
     },
     {
       "id": "UI-A11Y-03",
@@ -517,8 +525,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 26719,
-      "runs": 20
+      "avgMs": 25745,
+      "runs": 21
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -531,29 +539,29 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24521,
-      "runs": 49
+      "avgMs": 24251,
+      "runs": 50
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21493,
-      "runs": 49
-    },
-    {
-      "id": "UI_CART_03",
-      "title": "UI_CART_03: User Cart Isolation @regression",
-      "framework": "playwright",
-      "avgMs": 13686,
-      "runs": 49
+      "avgMs": 21206,
+      "runs": 50
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 12371,
-      "runs": 15
+      "avgMs": 16140,
+      "runs": 16
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "framework": "selenium",
+      "avgMs": 15902,
+      "runs": 16
     }
   ],
   "topErrors": [
@@ -567,6 +575,42 @@
       "signature": "No visible submit button on the confirm step#17355b",
       "category": "product-defect",
       "count": 2,
+      "tests": 1
+    },
+    {
+      "signature": "Error: expect(locator).toBeVisible() failed#3ebd70",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "Error: expect(locator).toHaveScreenshot(expected) failed#229bbe",
+      "category": "test-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "Error: expect(received).toBe(expected) // Object.is equality#a4ae3c",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "expected 'Checkout <n> Shipping <n> Payment <n> Confi…' to match /Payment Successful|Thank you for your order/#6db661",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "payment error banner after a forced gateway failure: expected false to equal true#b03ae0",
+      "category": "product-defect",
+      "count": 1,
+      "tests": 1
+    },
+    {
+      "signature": "This driver instance does not have a valid session ID (did you call WebDriver.quit()?) and may no longer be used.#5f302d",
+      "category": "product-defect",
+      "count": 1,
       "tests": 1
     }
   ],

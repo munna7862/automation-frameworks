@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-02T08:06:23.404Z",
+  "generatedAt": "2027-01-02T14:54:09.467Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -10,21 +10,21 @@
     "healthStatus": "HEALTHY"
   },
   "git": {
-    "commit": "c40310f",
+    "commit": "a4cdbb1",
     "branch": "main",
-    "message": "chore: release main (#184)",
-    "ciRun": "98"
+    "message": "fix: place the order with Complete Payment, not Next Step (#198)",
+    "ciRun": "176"
   },
   "kpis": {
     "totalTests": 835,
-    "totalPassed": 834,
-    "totalFailed": 0,
+    "totalPassed": 826,
+    "totalFailed": 8,
     "totalSkipped": 1,
-    "overallPassRate": "100.0%",
+    "overallPassRate": "99.0%",
     "activeFrameworks": 7,
-    "totalDurationMs": 479456,
+    "totalDurationMs": 489013,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
-    "qualityGateStatus": "PASSED"
+    "qualityGateStatus": "ACTION REQUIRED"
   },
   "frameworks": {
     "playwright": {
@@ -36,14 +36,14 @@
       "runner": "Playwright Test Runner",
       "target": "Google Chrome (UI) + RequestContext (API)",
       "reportPath": "./AutomationReports/Playwright/",
-      "status": "PASSED",
+      "status": "FAILED",
       "metrics": {
         "total": 246,
-        "passed": 245,
-        "failed": 0,
+        "passed": 242,
+        "failed": 3,
         "skipped": 1,
-        "durationMs": 213550,
-        "passRate": "99.6%"
+        "durationMs": 102669,
+        "passRate": "98.4%"
       },
       "highlights": [
         "55 REST API tests with JWT session reuse",
@@ -87,14 +87,14 @@
       "runner": "TypeScript + Mocha + Chai",
       "target": "Google Chrome (ChromeDriver Headless)",
       "reportPath": "./AutomationReports/Selenium/",
-      "status": "PASSED",
+      "status": "FAILED",
       "metrics": {
         "total": 15,
-        "passed": 15,
-        "failed": 0,
+        "passed": 12,
+        "failed": 3,
         "skipped": 0,
-        "durationMs": 20649,
-        "passRate": "100.0%"
+        "durationMs": 116654,
+        "passRate": "80.0%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
@@ -111,14 +111,14 @@
       "runner": "TypeScript + Mocha",
       "target": "Google Chrome (DevTools / WebDriver)",
       "reportPath": "./AutomationReports/WDIO/",
-      "status": "PASSED",
+      "status": "FAILED",
       "metrics": {
         "total": 15,
-        "passed": 15,
-        "failed": 0,
+        "passed": 13,
+        "failed": 2,
         "skipped": 0,
-        "durationMs": 50257,
-        "passRate": "100.0%"
+        "durationMs": 74690,
+        "passRate": "86.7%"
       },
       "highlights": [
         "Deep shadow root locator piercing (>>> syntax)",
