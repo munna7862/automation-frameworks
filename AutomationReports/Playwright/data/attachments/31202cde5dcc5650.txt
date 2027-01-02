@@ -1,0 +1,26 @@
+[2027-01-02 18:32:16] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1798876936925-d48d9512
+[2027-01-02 18:32:16] INFO: Network interception enabled with mode: api-only
+[2027-01-02 18:32:17] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:17] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:18] INFO: Entering username: visual_1798876937122_e4be40
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:18] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:18] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Clicking on Catalog link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:19] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:20] INFO: Captured 12 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_011_-2412d-snapshots-regression-visual-chrome/network-log.json
+[2027-01-02 18:32:20] INFO: Cleaned up ephemeral test session: pw-w4-3-1798876936925-d48d9512

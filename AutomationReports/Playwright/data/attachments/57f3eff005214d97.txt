@@ -1,0 +1,34 @@
+[2027-01-02 18:32:22] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w8-0-1798876942188-da7262bf
+[2027-01-02 18:32:22] INFO: Network interception enabled with mode: api-only
+[2027-01-02 18:32:22] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:22] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:22] INFO: Entering username: visual_1798876942379_86e92c
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:22] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:22] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:23] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:23] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:24] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:24] INFO: Clicking on Catalog link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:24] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:32:24] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+
+[Failure Hook] Capturing state for failing test: "VIS_COMP_01: Book card, cart summary and order summary box snapshots @regression @visual"...
+[Failure Hook] Failure state successfully captured and written to:
+  DOM Snapshot:  file:////home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/snapshots/failure-dom.html
+  ARIA Snapshot: file:////home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/snapshots/failure-aria.yaml
+  Context JSON:  file:////home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/snapshots/failure-context.json
+[Failure Hook] You can now ask Antigravity to heal this test using these failure reports.
+
+[2027-01-02 18:32:24] INFO: Captured 11 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_011_-2412d-snapshots-regression-visual-chrome-retry1/network-log.json
+[2027-01-02 18:32:24] INFO: Cleaned up ephemeral test session: pw-w8-0-1798876942188-da7262bf

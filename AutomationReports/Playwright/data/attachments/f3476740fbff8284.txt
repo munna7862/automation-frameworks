@@ -1,0 +1,20 @@
+[2027-01-02 18:31:22] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w6-2-1798876882516-a9107e00
+[2027-01-02 18:31:22] INFO: Network interception enabled with mode: api-only
+[2027-01-02 18:31:23] INFO: Total Books displayed in Catalog page are: 8
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Verifying if Books count in Catalog page is correct - Matched: [8]
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Clicking on Pagination button number 2
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Total Books displayed in Catalog page are: 7
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Verifying if Books count in Catalog page is correct - Matched: [7]
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Clicking on Pagination button number 1
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:24] INFO: Total Books displayed in Catalog page are: 8
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:24] INFO: Verifying if Books count in Catalog page is correct - Matched: [8]
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:24] INFO: Captured 10 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/BookCatalog-Test_001_Initi-648d9-regression-staging-contract-chrome/network-log.json
+[2027-01-02 18:31:24] INFO: Cleaned up ephemeral test session: pw-w6-2-1798876882516-a9107e00

@@ -1,0 +1,7 @@
+[2027-01-02 18:30:56] INFO: Verifying Set-Cookie contains access token
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:30:56] INFO: Verifying Set-Cookie contains refresh token
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:30:56] INFO: Verifying Set-Cookie includes HttpOnly security flag
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:30:56] INFO: Cleaned up ephemeral API test session: pw-api-w2-2-1798876856759-837ad517

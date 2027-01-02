@@ -1,0 +1,56 @@
+[2027-01-02 18:31:20] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1798876880914-e8e1f3b4
+[2027-01-02 18:31:20] INFO: Network interception enabled with mode: api-only
+[2027-01-02 18:31:21] INFO: Clicking on Sign Up link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:22] INFO: Entering full name: Full chaos_user_uvtGOW
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:22] INFO: Entering username: chaos_user_uvtGOW
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:22] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:22] INFO: Entering confirming password: Password123!
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:22] INFO: Clicking on Create Account button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:23] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:24] INFO: Total Books displayed in Catalog page are: 8
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:24] INFO: Clicking on Add to Cart button for book id: 1
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:25] INFO: Waiting for cart status message: added to cart
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:25] INFO: Cart status message "added to cart" is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:25] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Clicking on Proceed to Checkout button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Entering first name: Chaos
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Entering last name: Tester
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Entering shipping address: 123 Buggy Lane
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Entering city: Stack City
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:26] INFO: Clicking on Next Step button
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:27] INFO: Entering card number
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:27] INFO: Entering card expiry: 12/30
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:27] INFO: Entering card CVV: 123
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:27] INFO: Checking if Next Step button is visible - Element is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:27] INFO: Clicking on Next Step button on Payment page
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:31:46] INFO: Captured 30 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/Checkout-Test_008_Checkout-c50a3-a-retry-succeeds-regression-chrome/network-log.json
+[2027-01-02 18:31:46] INFO: Cleaned up ephemeral test session: pw-w2-1-1798876880914-e8e1f3b4

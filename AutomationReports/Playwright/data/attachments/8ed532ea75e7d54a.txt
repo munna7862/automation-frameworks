@@ -1,0 +1,3 @@
+[2027-01-02 18:30:58] INFO: Verifying GET /api/orders returns 200 OK and non-empty array of placed orders
+no test runtime is found. Please check test framework configuration
+[2027-01-02 18:30:58] INFO: Cleaned up ephemeral API test session: pw-api-w3-3-1798876858422-112b0ce7
