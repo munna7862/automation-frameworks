@@ -1,0 +1,6 @@
+[2027-01-03 03:34:40] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w2-1-1798909480420-47b10ae2
+[2027-01-03 03:34:40] INFO: Network interception enabled with mode: api-only
+[2027-01-03 03:34:41] INFO: Asserting book cover has blur filter, actual: blur(1.5px) - Condition met (true)
+no test runtime is found. Please check test framework configuration
+[2027-01-03 03:34:41] INFO: Captured 6 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_010_-1d482--Assertion-regression-chaos-chrome/network-log.json
+[2027-01-03 03:34:41] INFO: Cleaned up ephemeral test session: pw-w2-1-1798909480420-47b10ae2
