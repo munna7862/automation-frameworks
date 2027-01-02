@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "title": "BuggyBooks Quality Engineering Executive Portal",
-  "generatedAt": "2027-01-02T14:54:18.676Z",
+  "generatedAt": "2027-01-02T14:55:05.566Z",
   "environment": {
     "name": "STAGING",
     "targetApp": "BuggyBooks Full-Stack E-Commerce",
@@ -13,16 +13,16 @@
     "commit": "a4cdbb1",
     "branch": "main",
     "message": "fix: place the order with Complete Payment, not Next Step (#198)",
-    "ciRun": "48"
+    "ciRun": "96"
   },
   "kpis": {
     "totalTests": 835,
-    "totalPassed": 826,
-    "totalFailed": 8,
+    "totalPassed": 829,
+    "totalFailed": 5,
     "totalSkipped": 1,
-    "overallPassRate": "99.0%",
+    "overallPassRate": "99.4%",
     "activeFrameworks": 7,
-    "totalDurationMs": 489013,
+    "totalDurationMs": 399676,
     "p95SlaStatus": "HEALTHY (< 3000ms SLA)",
     "qualityGateStatus": "ACTION REQUIRED"
   },
@@ -87,14 +87,14 @@
       "runner": "TypeScript + Mocha + Chai",
       "target": "Google Chrome (ChromeDriver Headless)",
       "reportPath": "./AutomationReports/Selenium/",
-      "status": "FAILED",
+      "status": "PASSED",
       "metrics": {
         "total": 15,
-        "passed": 12,
-        "failed": 3,
+        "passed": 15,
+        "failed": 0,
         "skipped": 0,
-        "durationMs": 116654,
-        "passRate": "80.0%"
+        "durationMs": 27317,
+        "passRate": "100.0%"
       },
       "highlights": [
         "W3C standardized browser automation commands",
