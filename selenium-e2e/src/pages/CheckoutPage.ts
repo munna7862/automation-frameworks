@@ -22,9 +22,8 @@ export class CheckoutPage extends BasePage {
   private readonly expiry = By.css('input[name="txt_exp_56"], input[placeholder="MM/YY"]');
   private readonly cvv = By.css('input[name="txt_cvv_78"], input[placeholder="3 digits"]');
   private readonly nextButton = By.css('button#wizard-next-btn');
-  private readonly submitButton = By.css(
-    'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]'
-  );
+  // By name only: Back and Next Step share the submit button's classes.
+  private readonly submitButton = By.css('button[name="btn_submit_rnd"]');
   private readonly fieldErrors = By.css('.field-error-msg');
   private readonly errorBanner = By.css('.error-banner');
   private readonly orderSummaryHost = By.css('order-summary-box');
@@ -120,27 +119,19 @@ export class CheckoutPage extends BasePage {
   }
 
   /**
-   * Presses the wizard's next or submit button once. BuggyBooks puts Next and Complete Payment
-   * in the same slot, so the Next press on the payment step can itself place the order.
+   * Presses Complete Payment once, going from the payment step to the confirm step first if
+   * needed. Only Complete Payment places the order.
    */
   public async submitPaymentOnce(): Promise<void> {
     await this.driver.executeScript(
       'document.querySelectorAll(\'div[role="status"], .react-hot-toast\').forEach((el) => el.remove());'
     );
+    if (await this.isOrderConfirmed()) return;
     if (await this.doesElementExist(this.nextButton)) {
       await this.clickNextStep();
-      await this.driver
-        .wait(
-          async () =>
-            (await this.isOrderConfirmed()) || (await this.doesElementExist(this.submitButton)),
-          5000
-        )
-        .catch(() => undefined);
     }
-    if (await this.isOrderConfirmed()) return;
-    if (await this.doesElementExist(this.submitButton)) {
-      await this.clickSubmit();
-    }
+    await this.waitForVisible(this.submitButton, 15000);
+    await this.clickSubmit();
   }
 
   public async waitForConfirmation(timeoutMs = 20000): Promise<boolean> {

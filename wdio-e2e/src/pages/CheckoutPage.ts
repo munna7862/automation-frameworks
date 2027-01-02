@@ -153,65 +153,26 @@ export class CheckoutPage extends BasePage {
       }
     });
 
-    const nextBtn = $('button#wizard-next-btn');
-    const submitSel = 'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]';
     // After a failed payment the wizard briefly shows neither button while it re-renders, so
     // wait for one of them (or the confirmation) before choosing what to press.
     await browser
       .waitUntil(
         async () =>
           (await this.isOrderConfirmed()) ||
-          (await nextBtn.isDisplayed().catch(() => false)) ||
-          (await $$(submitSel)
-            .filter((b) => b.isDisplayed())
-            .then((visible) => visible.length > 0)),
+          (await this.btnNextStep.isDisplayed().catch(() => false)) ||
+          (await this.visibleSubmitButtons()).length > 0,
         { timeout: 15000 }
       )
       .catch(() => undefined);
-    let nextWasClicked = false;
-    if (await nextBtn.isDisplayed().catch(() => false)) {
-      await this.doClick(nextBtn, 'Clicking Next Step button in checkout wizard');
-      nextWasClicked = true;
-      // Sprint 10.3: wait for what the click leads to instead of a fixed pause.
-      await browser
-        .waitUntil(
-          async () =>
-            (await this.isOrderConfirmed()) ||
-            (await this.isPaymentErrorVisible()) ||
-            (await $$('button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]')
-              .filter((b) => b.isDisplayed())
-              .then((visible) => visible.length > 0)),
-          { timeout: 5000 }
-        )
-        .catch(() => undefined);
-    }
-
-    // BuggyBooks renders Next and Submit in the same slot, so React flips the clicked button's
-    // type to "submit" mid-click and the Next click itself places the order. On a fast backend
-    // the success screen (with no submit button) is already showing by now.
     if (await this.isOrderConfirmed()) {
-      await this.logMessage('INFO', 'Order already confirmed by the Next click');
+      await this.logMessage('INFO', 'Order already confirmed; nothing left to press');
       return;
     }
-    // Same reason: when the gateway fails, the Next click already made the payment request.
-    if (nextWasClicked && (await this.isPaymentErrorVisible())) {
-      await this.logMessage('INFO', 'The Next click placed the payment request; it failed');
-      return;
-    }
-    // Nightly Dec 24: after a failed payment and a retry, a Next click left the wizard with no
-    // confirmation, no error and no submit button. Leave the press there (as the Playwright page
-    // object does) so the caller's retry loop waits and presses again, instead of failing here.
-    if (nextWasClicked && (await this.visibleSubmitButtons()).length === 0) {
-      await this.logMessage(
-        'WARN',
-        `Next click led to no submit button yet; visible buttons: ${await this.describeVisibleButtons()}`
-      );
-      return;
+    // On the payment step, go to the confirm step first. Only Complete Payment places the order.
+    if (await this.btnNextStep.isDisplayed().catch(() => false)) {
+      await this.clickNextStep();
     }
 
-    // After a failed payment the confirm step can show two matching buttons; use the visible one.
-    const submitSelector =
-      'button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]';
     const found = await browser
       .waitUntil(async () => (await this.visibleSubmitButtons()).length > 0, { timeout: 15000 })
       .then(() => true)
@@ -221,7 +182,7 @@ export class CheckoutPage extends BasePage {
         `No visible submit button on the confirm step; visible buttons: ${await this.describeVisibleButtons()}`
       );
     }
-    const submitBtn = (await $$(submitSelector).filter((b) => b.isDisplayed()))[0];
+    const submitBtn = (await this.visibleSubmitButtons())[0];
     await submitBtn.scrollIntoView();
 
     try {
@@ -239,9 +200,8 @@ export class CheckoutPage extends BasePage {
   }
 
   private async visibleSubmitButtons(): Promise<WebdriverIO.Element[]> {
-    return $$('button.primary-x2, button.submit-action-btn, button[name="btn_submit_rnd"]').filter(
-      (b) => b.isDisplayed()
-    );
+    // By name only: Back and Next Step share the submit button's classes.
+    return $$('button[name="btn_submit_rnd"]').filter((b) => b.isDisplayed());
   }
 
   // For failure messages: the text and class of each visible button, so a log shows the step.
