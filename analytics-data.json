@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:06:17.271Z",
+  "generatedAt": "2027-01-02T08:06:23.255Z",
   "windowDays": 30,
   "runCount": 93,
   "frameworks": [
@@ -153,14 +153,6 @@
         "flaky": 0,
         "total": 45,
         "passRate": 1
-      },
-      {
-        "date": "2027-01-02",
-        "passed": 12,
-        "failed": 3,
-        "flaky": 0,
-        "total": 15,
-        "passRate": 0.8
       }
     ],
     "wdio": [
@@ -307,6 +299,14 @@
         "flaky": 0,
         "total": 45,
         "passRate": 1
+      },
+      {
+        "date": "2027-01-02",
+        "passed": 13,
+        "failed": 2,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 0.867
       }
     ],
     "playwright": [
@@ -517,8 +517,8 @@
       "id": "src.tests.ui.Test_010_WDIO_CheckoutChaosRetry.spec.ts::TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "title": "TC-WDIO-015 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
       "framework": "wdio",
-      "avgMs": 26853,
-      "runs": 19
+      "avgMs": 26719,
+      "runs": 20
     },
     {
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
@@ -542,43 +542,31 @@
       "runs": 49
     },
     {
+      "id": "UI_CART_03",
+      "title": "UI_CART_03: User Cart Isolation @regression",
+      "framework": "playwright",
+      "avgMs": 13686,
+      "runs": 49
+    },
+    {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 16140,
-      "runs": 16
-    },
-    {
-      "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
-      "framework": "selenium",
-      "avgMs": 15902,
-      "runs": 16
+      "avgMs": 12371,
+      "runs": 15
     }
   ],
   "topErrors": [
     {
+      "signature": "expect(received).toBe(expected) // Object.is equality#321f88",
+      "category": "product-defect",
+      "count": 2,
+      "tests": 2
+    },
+    {
       "signature": "No visible submit button on the confirm step#17355b",
       "category": "product-defect",
       "count": 2,
-      "tests": 1
-    },
-    {
-      "signature": "expected 'Checkout <n> Shipping <n> Payment <n> Confi…' to match /Payment Successful|Thank you for your order/#6db661",
-      "category": "product-defect",
-      "count": 1,
-      "tests": 1
-    },
-    {
-      "signature": "payment error banner after a forced gateway failure: expected false to equal true#b03ae0",
-      "category": "product-defect",
-      "count": 1,
-      "tests": 1
-    },
-    {
-      "signature": "This driver instance does not have a valid session ID (did you call WebDriver.quit()?) and may no longer be used.#5f302d",
-      "category": "product-defect",
-      "count": 1,
       "tests": 1
     }
   ],
