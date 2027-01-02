@@ -1,0 +1,46 @@
+[2027-01-03 01:21:34] INFO: Session isolation fixture active for worker with x-test-session-id: pw-w4-3-1798901494829-45b511b5
+[2027-01-03 01:21:34] INFO: Network interception enabled with mode: api-only
+[2027-01-03 01:21:35] INFO: Navigating to catalog page: http://localhost:5173
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:35] INFO: Clicking on Login link
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:36] INFO: Entering username: visual_1798901495120_38bdfa
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:36] INFO: Entering password: Password123!
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:36] INFO: Clicking on Sign In button
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Verifying landing on Checkout Page
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Checking if Checkout label is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Landed on Checkout Page successfully and Text is: Checkout
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Clicking on Catalog link
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Filling search input with: Mockingbird
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:37] INFO: Clicking Search button
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:38] INFO: Clicking on Add to Cart button for book id: 2
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:39] INFO: Waiting for cart status message: added to cart
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:39] INFO: Cart status message "added to cart" is visible
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:39] INFO: Clicking on Cart link
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:39] INFO: Clicking on Proceed to Checkout button
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Entering first name: Alex
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Entering last name: Rivera
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Entering shipping address: 123 Buggy Lane
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Entering city: Stack City
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Clicking on Next Step button
+no test runtime is found. Please check test framework configuration
+[2027-01-03 01:21:40] INFO: Captured 17 network calls. Artifact: /home/runner/work/automation-frameworks/automation-frameworks/playwright-e2e/reports/test-artifacts/VisualRegression-Test_011_-2412d-snapshots-regression-visual-chrome/network-log.json
+[2027-01-03 01:21:40] INFO: Cleaned up ephemeral test session: pw-w4-3-1798901494829-45b511b5
