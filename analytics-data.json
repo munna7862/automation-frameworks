@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T08:06:16.995Z",
+  "generatedAt": "2027-01-02T08:06:17.271Z",
   "windowDays": 30,
   "runCount": 93,
   "frameworks": [
@@ -153,6 +153,14 @@
         "flaky": 0,
         "total": 45,
         "passRate": 1
+      },
+      {
+        "date": "2027-01-02",
+        "passed": 12,
+        "failed": 3,
+        "flaky": 0,
+        "total": 15,
+        "passRate": 0.8
       }
     ],
     "wdio": [
@@ -448,11 +456,11 @@
       },
       {
         "date": "2027-01-02",
-        "passed": 242,
-        "failed": 3,
+        "passed": 82,
+        "failed": 0,
         "flaky": 0,
-        "total": 245,
-        "passRate": 0.988
+        "total": 82,
+        "passRate": 1
       }
     ]
   },
@@ -470,7 +478,7 @@
       },
       {
         "workflow": "Nightly Regression Suite",
-        "redAt": "2027-01-02T08:00:42.097Z",
+        "redAt": "2027-01-02T08:00:47.120Z",
         "greenAt": null,
         "hours": null
       }
@@ -488,15 +496,15 @@
       "id": "playwright-e2e.Checkout.Test_002_CartPersistenceCheckout.spec.ts::Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "title": "Testcase 1: Complete checkout after cart persists across logout and login @smoke @regression",
       "framework": "playwright",
-      "avgMs": 40527,
-      "runs": 50
+      "avgMs": 40807,
+      "runs": 49
     },
     {
       "id": "UI-A11Y-03",
       "title": "UI-A11Y-03: Cart and checkout states pass WCAG 2.2 AA scan @regression @a11y",
       "framework": "playwright",
-      "avgMs": 31698,
-      "runs": 50
+      "avgMs": 31899,
+      "runs": 49
     },
     {
       "id": "UI-A11Y-03",
@@ -523,29 +531,29 @@
       "id": "playwright-e2e.Checkout.Test_001_CompleteBookPurchase.spec.ts::Testcase 1: Complete book purchase successfully @smoke @regression",
       "title": "Testcase 1: Complete book purchase successfully @smoke @regression",
       "framework": "playwright",
-      "avgMs": 24251,
-      "runs": 50
+      "avgMs": 24521,
+      "runs": 49
     },
     {
       "id": "playwright-e2e.Checkout.Test_005_EndToEndNewCustomerJourney.spec.ts::Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "title": "Testcase 1: Complete New Customer E2E Journey from Registration to Checkout @smoke @regression",
       "framework": "playwright",
-      "avgMs": 21206,
-      "runs": 50
-    },
-    {
-      "id": "UI_CART_03",
-      "title": "UI_CART_03: User Cart Isolation @regression",
-      "framework": "playwright",
-      "avgMs": 13691,
-      "runs": 50
+      "avgMs": 21493,
+      "runs": 49
     },
     {
       "id": "selenium-e2e.src.tests.ui.Test_009_Selenium_CompletePurchase.spec.ts::TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "title": "TC-SEL-012 PAR-09: Complete a purchase and read the Shadow DOM order summary @smoke @checkout @shadow-dom",
       "framework": "selenium",
-      "avgMs": 12371,
-      "runs": 15
+      "avgMs": 16140,
+      "runs": 16
+    },
+    {
+      "id": "selenium-e2e.src.tests.ui.Test_011_Selenium_CheckoutChaosRetry.spec.ts::TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "title": "TC-SEL-014 PAR-12: A failed payment shows an error and a retry succeeds @regression @checkout",
+      "framework": "selenium",
+      "avgMs": 15902,
+      "runs": 16
     }
   ],
   "topErrors": [
@@ -556,19 +564,19 @@
       "tests": 1
     },
     {
-      "signature": "Error: expect(locator).toBeVisible() failed#3ebd70",
+      "signature": "expected 'Checkout <n> Shipping <n> Payment <n> Confi…' to match /Payment Successful|Thank you for your order/#6db661",
       "category": "product-defect",
       "count": 1,
       "tests": 1
     },
     {
-      "signature": "Error: expect(locator).toHaveScreenshot(expected) failed#229bbe",
-      "category": "test-defect",
+      "signature": "payment error banner after a forced gateway failure: expected false to equal true#b03ae0",
+      "category": "product-defect",
       "count": 1,
       "tests": 1
     },
     {
-      "signature": "Error: expect(received).toBe(expected) // Object.is equality#a4ae3c",
+      "signature": "This driver instance does not have a valid session ID (did you call WebDriver.quit()?) and may no longer be used.#5f302d",
       "category": "product-defect",
       "count": 1,
       "tests": 1
@@ -579,7 +587,7 @@
     "tests": []
   },
   "a11y": {
-    "generatedAt": "2027-01-02T08:04:06.385Z",
+    "generatedAt": "2027-01-01T16:42:25.480Z",
     "scans": 16,
     "pages": {
       "login-error": {
